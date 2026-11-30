@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import os, re, json, hashlib, datetime, html
+import logging
 from pathlib import Path
 import requests
 from bs4 import BeautifulSoup
@@ -17,6 +18,7 @@ API_KEY = os.environ.get("OPENROUTER_API_KEY", "")
 MODEL = os.environ.get("OPENROUTER_MODEL", "openrouter/free")
 BASE_URL = os.environ.get("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1")
 TODAY = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=2))).date().isoformat()
+logger = logging.getLogger(__name__)
 
 def fetch(url):
     r = requests.get(url, timeout=40, headers={"User-Agent":"GreekMusicDirectory/1.0 (+daily public-data refresh)"})
@@ -93,11 +95,17 @@ def main():
     fetched=[]
     failures=[]
     for url in SOURCES:
-        try: fetched.append(f"\nSOURCE {url}\n{fetch(url)}")
-        except Exception as e: failures.append(f"{url}: {e}")
+        logger.info("Fetching source: %s", url)
+        try:
+            fetched.append(f"\nSOURCE {url}\n{fetch(url)}")
+        except requests.RequestException as e:
+            failures.append(f"{url}: {e}")
+            logger.warning("Source fetch failed: %s", failures[-1])
     if len(fetched)<2: raise RuntimeError("Too few sources fetched: "+"; ".join(failures))
     source_text="\n".join(fetched)
+    logger.info("Calling OpenRouter model %s with %d sources", MODEL, len(fetched))
     result=call_llm(existing, source_text)
+    logger.info("Reconciling listings and writing update")
     updated,changed,added=reconcile(existing,result)
     new_json=json.dumps(updated,ensure_ascii=False,separators=(",",":"))
     page=page[:match.start(1)]+new_json+page[match.end(1):]
@@ -108,4 +116,6 @@ def main():
             "dataSha256":hashlib.sha256(new_json.encode()).hexdigest()}
     REPORT.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
     print(json.dumps(report,ensure_ascii=False,indent=2))
-if __name__=="__main__": main()
+if __name__=="__main__":
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
+    main()

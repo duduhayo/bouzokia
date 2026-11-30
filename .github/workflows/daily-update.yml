@@ -23,7 +23,7 @@ jobs:
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           OPENROUTER_MODEL: openrouter/free
-        run: python update.py
+        run: timeout --verbose --kill-after=10s 7m python -u update.py
       - name: Commit only when data changed
         run: |
           git config user.name "venue-update-bot"

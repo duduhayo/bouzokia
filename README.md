@@ -9,3 +9,5 @@
 7. Optional: enable GitHub Pages from main/root.
 
 The workflow uses `openrouter/free` once daily and keeps the existing site unchanged if fetching or inference fails.
+
+The updater logs each source fetch and the start of OpenRouter inference. If it runs longer than seven minutes, the workflow stops it and skips the commit.
