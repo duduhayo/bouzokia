@@ -11,6 +11,10 @@ def index():
 def last_update():
     return send_from_directory(".", "last-update.json")
 
+@app.get("/venues.json")
+def venues():
+    return send_from_directory(".", "venues.json")
+
 @app.get("/health")
 def health():
     return {"status": "ok"}

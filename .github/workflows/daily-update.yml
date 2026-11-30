@@ -32,7 +32,7 @@ jobs:
         run: |
           git config user.name "venue-update-bot"
           git config user.email "venue-update-bot@users.noreply.github.com"
-          git add index.html last-update.json
+          git add venues.json last-update.json
           git diff --cached --quiet && exit 0
           git commit -m "chore: daily venue refresh $(date -u +%F)"
           git push

@@ -13,6 +13,8 @@ The workflow uses `openrouter/free` once daily and keeps the existing site uncha
 
 Edit [updater-instructions.md](./updater-instructions.md) to change what the AI proposes and how it verifies evidence. Use the **Live Tavernas** header tab to see tavernas and meze venues with verified live shows. This view shares the directory's search, city, day, and status filters.
 
+The website and updater both use [venues.json](./venues.json). It contains `updated` (an ISO date) and `venues` (the array of listing records). The report's `dataSha256` hashes the exact file bytes. For a local preview, run `python server.py` and open <http://localhost:10000>; opening the HTML directly will not load the JSON.
+
 The updater logs each source fetch and the start of OpenRouter inference. If it runs longer than seven minutes, the workflow stops it and skips the commit.
 
 The updater retries once if OpenRouter returns an empty or malformed completion. If the retry is also unusable, or OpenRouter reports an API error, the workflow fails without publishing.

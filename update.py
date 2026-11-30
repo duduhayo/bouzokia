@@ -7,7 +7,7 @@ import requests
 from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).parent
-INDEX = ROOT / "index.html"
+VENUES = ROOT / "venues.json"
 REPORT = ROOT / "last-update.json"
 INSTRUCTIONS = ROOT / "updater-instructions.md"
 SOURCES = [
@@ -32,11 +32,6 @@ def fetch(url):
     for tag in soup(["script","style","noscript","svg"]): tag.decompose()
     text = " ".join(soup.get_text(" ", strip=True).split())
     return text[:55000]
-
-def current_data(page):
-    m = re.search(r"const DATA=(\[.*?\]);let day=", page, re.S)
-    if not m: raise RuntimeError("Could not find const DATA in index.html")
-    return json.loads(m.group(1)), m
 
 def parse_completion(response, sections):
     if not isinstance(response, dict):
@@ -231,8 +226,10 @@ def main():
     if not TAVILY_KEY:
         raise RuntimeError("TAVILY_API_KEY is missing; web verification is required")
     proposal_instructions, verification_instructions = load_instructions()
-    page=INDEX.read_text(encoding="utf-8")
-    existing, match=current_data(page)
+    directory = json.loads(VENUES.read_text(encoding="utf-8"))
+    if not isinstance(directory, dict) or not isinstance(directory.get("venues"), list):
+        raise RuntimeError(f"{VENUES.name} must contain a venues array")
+    existing = directory["venues"]
     fetched=[]
     failures=[]
     for url in SOURCES:
@@ -249,13 +246,11 @@ def main():
     result,research=research_changes(existing, proposed, verification_instructions)
     logger.info("Reconciling listings and writing update")
     updated,changed,added=reconcile(existing,result)
-    new_json=json.dumps(updated,ensure_ascii=False,separators=(",",":")).replace("<", r"\u003c")
-    page=page[:match.start(1)]+new_json+page[match.end(1):]
-    page=re.sub(r"FULL SOURCE SCAN · UPDATED [^<]+",f"AUTO UPDATED · {TODAY} · {len(updated)} LISTINGS",page, count=1)
-    INDEX.write_text(page,encoding="utf-8")
+    venue_bytes = (json.dumps({"updated": TODAY, "venues": updated}, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    VENUES.write_bytes(venue_bytes)
     report={"updated":TODAY,"model":MODEL,"sources":SOURCES,"sourceFailures":failures,
             "changedIds":changed,"addedIds":added,"warnings":result.get("warnings",[]),"research":research,
-            "dataSha256":hashlib.sha256(new_json.encode()).hexdigest()}
+            "dataSha256":hashlib.sha256(venue_bytes).hexdigest()}
     REPORT.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
     print(json.dumps(report,ensure_ascii=False,indent=2))
 if __name__=="__main__":

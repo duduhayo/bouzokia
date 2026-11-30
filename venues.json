@@ -1,0 +1,1130 @@
+{
+  "updated": "29",
+  "venues": [
+    {
+      "id": 1,
+      "venue": "Sanremo Live",
+      "area": "Elliniko",
+      "artists": "No current programme confirmed",
+      "days": [
+        "TBA"
+      ],
+      "price": "TBA",
+      "status": "Closed",
+      "note": "OutNow lists Sanremo Live among closed venues. Thanos Petrelis left the production on 24 Nov 2026. Do not rely on older future event pages.",
+      "confidence": "Closed / programme withdrawn",
+      "city": "Athens",
+      "type": "Bouzoukia / Live Stage",
+      "image": "",
+      "sourceName": "OutNow weekly schedule",
+      "sourceUrl": "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 2,
+      "venue": "Enastron",
+      "area": "Tavros",
+      "artists": "Sakis Rouvas & Katerina Lioliou",
+      "days": [
+        "Fri",
+        "Sat"
+      ],
+      "price": "Call venue",
+      "status": "Open",
+      "note": "Opened 30 Oct 2026.",
+      "confidence": "Open; current weekly programme",
+      "city": "Athens",
+      "type": "Bouzoukia / Live Stage",
+      "image": "https://ts1.mm.bing.net/th?id=OIF.QvPUrJouFMaxrYDMpaH3RA&pid=15.1",
+      "sourceName": "OutNow + Kleise Trapezi",
+      "sourceUrl": "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 3,
+      "venue": "Akti Pirews",
+      "area": "Tavros",
+      "artists": "Panos Kiamos, Lefteris Pantazis, Tania Karra, Natasha Kay & Elena Tsagrinou",
+      "days": [
+        "Fri",
+        "Sat"
+      ],
+      "price": "Standard €200 / 4; student €180 / 6",
+      "status": "Open",
+      "note": "Every Friday and Saturday from 23 Oct 2026; arrival around 23:00.",
+      "confidence": "Confirmed by Kleise Trapezi",
+      "city": "Athens",
+      "type": "Bouzoukia / Live Stage",
+      "image": "https://ts4.mm.bing.net/th?id=OIF.AcNDQXgMA9AUMBZ58K%2FTaA&pid=15.1",
+      "sourceName": "Kleise Trapezi",
+      "sourceUrl": "https://kleisetrapezi.gr/en/nightclubs/akti-peiraios-athina/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 4,
+      "venue": "Votanikos",
+      "area": "Iera Odos",
+      "artists": "Giorgos Sabanis & Nikos Makropoulos",
+      "days": [
+        "Fri",
+        "Sat"
+      ],
+      "price": "From €200 / 4",
+      "status": "Open",
+      "note": "",
+      "confidence": "Confirmed",
+      "city": "Athens",
+      "type": "Bouzoukia / Live Stage",
+      "image": "https://ts2.mm.bing.net/th?id=OIP.uzbf1NYxzHJA1FQ2tvokJQHaEt&pid=15.1",
+      "sourceName": "OutNow + Kleise Trapezi",
+      "sourceUrl": "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 5,
+      "venue": "Fantasia Live",
+      "area": "Paraliaki",
+      "artists": "Petros Iakovidis & Elli Kokkinou",
+      "days": [
+        "Fri",
+        "Sat"
+      ],
+      "price": "From €180 / 4",
+      "status": "Open",
+      "note": "",
+      "confidence": "Confirmed",
+      "city": "Athens",
+      "type": "Bouzoukia / Live Stage",
+      "image": "https://ts4.mm.bing.net/th?id=OIP.XiV2-dcyZUm4JPP_TE11hwAAAA&pid=15.1",
+      "sourceName": "OutNow + Kleise Trapezi",
+      "sourceUrl": "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 6,
+      "venue": "VOG Club Athens",
+      "area": "Paraliaki",
+      "artists": "Stamatis Gonidis, Lena Zevgara & Lefteris Krikis",
+      "days": [
+        "Fri",
+        "Sat"
+      ],
+      "price": "From €180 / 4",
+      "status": "Open",
+      "note": "",
+      "confidence": "Confirmed in current U-Pass listing",
+      "city": "Athens",
+      "type": "Club / Music Hall",
+      "image": "",
+      "sourceName": "OutNow + Kleise Trapezi",
+      "sourceUrl": "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 7,
+      "venue": "Lux Stage Athens",
+      "area": "Syngrou",
+      "artists": "Giorgos Kakosaios, Achilleas Angelopoulos, Ioanna Stringa & Chrysa Bandeli",
+      "days": [
+        "Fri",
+        "Sat"
+      ],
+      "price": "From €180 / 4",
+      "status": "Open",
+      "note": "",
+      "confidence": "Confirmed",
+      "city": "Athens",
+      "type": "Bouzoukia / Live Stage",
+      "image": "",
+      "sourceName": "OutNow + Kleise Trapezi",
+      "sourceUrl": "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 8,
+      "venue": "Hotel Music Hall",
+      "area": "Pireos",
+      "artists": "Paola & Dimos Anastasiadis",
+      "days": [
+        "Fri",
+        "Sat"
+      ],
+      "price": "From €180 / 4",
+      "status": "Open",
+      "note": "",
+      "confidence": "Confirmed",
+      "city": "Athens",
+      "type": "Bouzoukia / Live Stage",
+      "image": "https://ts1.mm.bing.net/th?id=OIF.LswICRysXxiqu%2FbRhygLgw&pid=15.1",
+      "sourceName": "OutNow + Kleise Trapezi",
+      "sourceUrl": "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 9,
+      "venue": "Tokyo Theater",
+      "area": "Gazi",
+      "artists": "Ioulia Kallimani & Josephine",
+      "days": [
+        "Fri",
+        "Sat"
+      ],
+      "price": "From €160 / 4",
+      "status": "Open",
+      "note": "",
+      "confidence": "Confirmed in current U-Pass listing",
+      "city": "Athens",
+      "type": "Bouzoukia / Live Stage",
+      "image": "https://ts3.mm.bing.net/th?id=OIF.zLGkWLn4jZL96gYEaJodtw&pid=15.1",
+      "sourceName": "OutNow + Kleise Trapezi",
+      "sourceUrl": "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 10,
+      "venue": "Rox Music Hall",
+      "area": "Tavros",
+      "artists": "Themis Adamantidis, Vasilis Terlegas & Alekos Zazopoulos",
+      "days": [
+        "Fri",
+        "Sat"
+      ],
+      "price": "From €100 / 4",
+      "status": "Open",
+      "note": "Price sources vary.",
+      "confidence": "Confirmed in current U-Pass listing",
+      "city": "Athens",
+      "type": "Bouzoukia / Live Stage",
+      "image": "",
+      "sourceName": "OutNow + Kleise Trapezi",
+      "sourceUrl": "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 11,
+      "venue": "Posidonio Music Hall",
+      "area": "Paraliaki",
+      "artists": "Thodoris Ferris & Stella Kalli; Sunday programme may include Haris Varthakouris",
+      "days": [
+        "Fri",
+        "Sat",
+        "Sun"
+      ],
+      "price": "From €160–€200 / 4",
+      "status": "Open",
+      "note": "Sunday programme may differ; prices conflict across guides.",
+      "confidence": "Open; verify Sunday lineup",
+      "city": "Athens",
+      "type": "Bouzoukia / Live Stage",
+      "image": "https://ts4.mm.bing.net/th?id=OIF.nVVnalrTyh97Yz%2Ba4goGLw&pid=15.1",
+      "sourceName": "OutNow + Kleise Trapezi",
+      "sourceUrl": "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 12,
+      "venue": "Mezzo Athens",
+      "area": "Thiseio",
+      "artists": "Peggy Zina & Christos Tsilopoulos",
+      "days": [
+        "Wed",
+        "Sat"
+      ],
+      "price": "From €180 / 4",
+      "status": "Open",
+      "note": "",
+      "confidence": "Confirmed",
+      "city": "Athens",
+      "type": "Bouzoukia / Live Stage",
+      "image": "",
+      "sourceName": "OutNow + Kleise Trapezi",
+      "sourceUrl": "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 13,
+      "venue": "Autokinisi Club",
+      "area": "Marousi",
+      "artists": "Dionysis Schoinas & Giorgos Tsalikis",
+      "days": [
+        "Tue",
+        "Fri",
+        "Sat"
+      ],
+      "price": "From €170 / 4",
+      "status": "Open",
+      "note": "",
+      "confidence": "Confirmed by Athens24",
+      "city": "Athens",
+      "type": "Club / Music Hall",
+      "image": "",
+      "sourceName": "OutNow + Kleise Trapezi",
+      "sourceUrl": "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 14,
+      "venue": "Cabaret Athens",
+      "area": "Marousi",
+      "artists": "Nikos Apergis, Christina Miliou & Haris Savva",
+      "days": [
+        "Sat",
+        "Sun"
+      ],
+      "price": "From €160 / 5",
+      "status": "Open",
+      "note": "Sunday programme starts earlier in some listings.",
+      "confidence": "Confirmed",
+      "city": "Athens",
+      "type": "Bouzoukia / Live Stage",
+      "image": "",
+      "sourceName": "OutNow + Kleise Trapezi",
+      "sourceUrl": "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 15,
+      "venue": "Romeo Club",
+      "area": "Paraliaki",
+      "artists": "Christos Santikai, Evi Koulkouvini & Athena Manoukian",
+      "days": [
+        "Fri",
+        "Sat"
+      ],
+      "price": "From €160 / 4",
+      "status": "Open",
+      "note": "OutNow currently lists Friday and Saturday; earlier sources also showed Thursday.",
+      "confidence": "Current OutNow schedule",
+      "city": "Athens",
+      "type": "Club / Music Hall",
+      "image": "",
+      "sourceName": "OutNow + Kleise Trapezi",
+      "sourceUrl": "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 16,
+      "venue": "Athinaia",
+      "area": "Thiseio",
+      "artists": "Antypas & Kelly Kelekidou",
+      "days": [
+        "Thu",
+        "Sat"
+      ],
+      "price": "From €160 / 4",
+      "status": "Open",
+      "note": "",
+      "confidence": "Confirmed",
+      "city": "Athens",
+      "type": "Bouzoukia / Live Stage",
+      "image": "",
+      "sourceName": "OutNow + Kleise Trapezi",
+      "sourceUrl": "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 17,
+      "venue": "NOX Athens",
+      "area": "Gazi",
+      "artists": "Natasa Theodoridou, Despina Vandi & The Wedding Singers",
+      "days": [
+        "Fri",
+        "Sat",
+        "Sun"
+      ],
+      "price": "From €200 / 4",
+      "status": "Temporarily closed",
+      "note": "Sealed by the City of Athens on 20 Nov. Kleise Trapezi expected reopening on Fri 4 Dec; call before booking.",
+      "confidence": "Temporarily closed; reopening unconfirmed",
+      "city": "Athens",
+      "type": "Bouzoukia / Live Stage",
+      "image": "https://ts3.mm.bing.net/th?id=OIF.IE1QNTp5jxT%2FB75eXkq7Fg&pid=15.1",
+      "sourceName": "Kleise Trapezi",
+      "sourceUrl": "https://kleisetrapezi.gr/en/nightclubs/nox-athina/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 18,
+      "venue": "Theama Athens",
+      "area": "Marousi",
+      "artists": "Christos Menidiatis, Panagiotis Mavros & Andromachi",
+      "days": [
+        "Fri",
+        "Sat"
+      ],
+      "price": "Standard €180 / 4; student €160 / 6",
+      "status": "Open",
+      "note": "Shows Friday and Saturday at about 23:00; started 13 Nov.",
+      "confidence": "Confirmed by OutNow",
+      "city": "Athens",
+      "type": "Bouzoukia / Live Stage",
+      "image": "https://ts1.mm.bing.net/th?id=OIF.B7n8snTo2LXD%2B4sTtNUajA&pid=15.1",
+      "sourceName": "OutNow",
+      "sourceUrl": "https://outnow.gr/mpouzoukia/theama-athens-live-stage/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 19,
+      "venue": "Athens Stage",
+      "area": "Liosion",
+      "artists": "Makis Christodoulopoulos, Stathis Xenos & Chara Verra",
+      "days": [
+        "Fri",
+        "Sat"
+      ],
+      "price": "Standard €170 / 4; student €140 / 6",
+      "status": "Open",
+      "note": "Every Friday and Saturday around 23:30, through 31 May 2027.",
+      "confidence": "Confirmed by both sources",
+      "city": "Athens",
+      "type": "Bouzoukia / Live Stage",
+      "image": "",
+      "sourceName": "OutNow + Kleise Trapezi",
+      "sourceUrl": "https://kleisetrapezi.gr/en/events/athens-stage-christodoulopoulos-xenos-verra-2026-27/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 20,
+      "venue": "Cabana Live Stage",
+      "area": "Patissia",
+      "artists": "Evita Sereti, Panos Kalidis & Sotis Volanis",
+      "days": [
+        "Fri",
+        "Sat"
+      ],
+      "price": "From €80",
+      "status": "Open",
+      "note": "",
+      "confidence": "Confirmed",
+      "city": "Athens",
+      "type": "Bouzoukia / Live Stage",
+      "image": "",
+      "sourceName": "OutNow + Kleise Trapezi",
+      "sourceUrl": "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 21,
+      "venue": "ANODOS",
+      "area": "Pireos",
+      "artists": "Kaiti Garbi, Nikiforos & Anastasios Rammos",
+      "days": [
+        "Fri",
+        "Sat"
+      ],
+      "price": "From €200 / 4",
+      "status": "Open",
+      "note": "Opened 27 Nov 2026.",
+      "confidence": "Confirmed",
+      "city": "Athens",
+      "type": "Bouzoukia / Live Stage",
+      "image": "https://ts3.mm.bing.net/th?id=OIF.0RXqaStuSwBluJxH0gnLJA&pid=15.1",
+      "sourceName": "OutNow + Kleise Trapezi",
+      "sourceUrl": "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 22,
+      "venue": "YTON – The Music Show",
+      "area": "Egaleo",
+      "artists": "Nikos Vertis & Lila",
+      "days": [
+        "Sat",
+        "Sun"
+      ],
+      "price": "Standard €190 / 4",
+      "status": "Upcoming",
+      "note": "Opening Saturday 5 Dec 2026. Sunday arrival around 20:00; student bottle €160 / 6 on Sunday.",
+      "confidence": "Confirmed upcoming",
+      "city": "Athens",
+      "type": "Bouzoukia / Live Stage",
+      "image": "https://ts1.mm.bing.net/th?id=OIF.sZ13gG7iQ4%2FydRzdxzQZUA&pid=15.1",
+      "sourceName": "Kleise Trapezi",
+      "sourceUrl": "https://kleisetrapezi.gr/en/events/yton-vertis-lila-2026-27/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 23,
+      "venue": "Kentro Athinon",
+      "area": "Pireos",
+      "artists": "Konstantinos Argyros & Ria Ellinidou",
+      "days": [
+        "Fri",
+        "Sat"
+      ],
+      "price": "Standard €200 / 4",
+      "status": "Open",
+      "note": "Every Friday and Saturday at about 23:00; opened 20 Nov.",
+      "confidence": "Confirmed by Kleise Trapezi",
+      "city": "Athens",
+      "type": "Bouzoukia / Live Stage",
+      "image": "https://ts3.mm.bing.net/th?id=OIF.FTMkFKg4XN4PBP%2FXds2h5w&pid=15.1",
+      "sourceName": "Kleise Trapezi",
+      "sourceUrl": "https://kleisetrapezi.gr/en/nightclubs/kentro-athinon-athina/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 24,
+      "venue": "Lohan Club Athens",
+      "area": "Iera Odos",
+      "artists": "Eleni Foureira",
+      "days": [
+        "Fri",
+        "Sat"
+      ],
+      "price": "Call venue",
+      "status": "Open",
+      "note": "",
+      "confidence": "Current listing",
+      "city": "Athens",
+      "type": "Club / Music Hall",
+      "image": "",
+      "sourceName": "OutNow + Kleise Trapezi",
+      "sourceUrl": "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 25,
+      "venue": "Bodega",
+      "area": "Athens",
+      "artists": "Christos Cholidis & NiVo",
+      "days": [
+        "Tue",
+        "Fri",
+        "Sat"
+      ],
+      "price": "From €100–€150 / 4",
+      "status": "Open",
+      "note": "Weekly days not consistently published.",
+      "confidence": "Current venue guide; prices vary by source",
+      "city": "Athens",
+      "type": "Bouzoukia / Live Stage",
+      "image": "",
+      "sourceName": "OutNow + Kleise Trapezi",
+      "sourceUrl": "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 26,
+      "venue": "North Live Stage",
+      "city": "Athens",
+      "area": "North Athens",
+      "artists": "Laiko & folk live lineup",
+      "days": [
+        "Fri",
+        "Sat"
+      ],
+      "price": "From €140 / 4",
+      "status": "Needs confirmation",
+      "note": "Retained from the earlier 45-entry directory. Current programme, days and prices require direct venue confirmation.",
+      "confidence": "Unverified as of 29 Nov 2026",
+      "type": "Bouzoukia / Live Stage",
+      "image": "",
+      "sourceName": "OutNow + Kleise Trapezi",
+      "sourceUrl": "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 27,
+      "venue": "Akanthus Summer Club",
+      "city": "Athens",
+      "area": "Alimos",
+      "artists": "Seasonal residency & guest acts",
+      "days": [
+        "TBA"
+      ],
+      "price": "TBA",
+      "status": "Needs confirmation",
+      "note": "Retained from the earlier 45-entry directory. Current programme, days and prices require direct venue confirmation.",
+      "confidence": "Unverified as of 29 Nov 2026",
+      "type": "Club / Music Hall",
+      "image": "",
+      "sourceName": "OutNow + Kleise Trapezi",
+      "sourceUrl": "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 28,
+      "venue": "Empati North Live Stage",
+      "city": "Athens",
+      "area": "Varympompi",
+      "artists": "Anestis Mantas, Maria Karlaki & Ioanna Saatsaki",
+      "days": [
+        "Fri",
+        "Sat"
+      ],
+      "price": "From €150 / 4",
+      "status": "Needs confirmation",
+      "note": "Detailed guides describe a current programme, but OutNow also places Empati North in its closed list. Call before travel.",
+      "confidence": "Conflicting current sources",
+      "type": "Bouzoukia / Live Stage",
+      "image": "",
+      "sourceName": "OutNow + Kleise Trapezi",
+      "sourceUrl": "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 29,
+      "venue": "Medusa Athens",
+      "city": "Athens",
+      "area": "Athens",
+      "artists": "Live Greek music programme",
+      "days": [
+        "Thu",
+        "Sun"
+      ],
+      "price": "Call venue",
+      "status": "Needs confirmation",
+      "note": "Retained from the earlier 45-entry directory. Current programme, days and prices require direct venue confirmation.",
+      "confidence": "Unverified as of 29 Nov 2026",
+      "type": "Bouzoukia / Live Stage",
+      "image": "",
+      "sourceName": "OutNow + Kleise Trapezi",
+      "sourceUrl": "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 30,
+      "venue": "Pyli Axiou Thessaloniki",
+      "city": "Thessaloniki",
+      "area": "Thessaloniki",
+      "artists": "Nikos Vertis & Lila",
+      "days": [
+        "Fri",
+        "Sat"
+      ],
+      "price": "From €180 / 4",
+      "status": "Changed",
+      "note": "The autumn Thessaloniki run preceded the announced YTON Athens opening in December. Call before assuming the Thessaloniki programme continues.",
+      "confidence": "Season transition; verify directly",
+      "type": "Bouzoukia / Live Stage",
+      "image": "",
+      "sourceName": "OutNow + Kleise Trapezi",
+      "sourceUrl": "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 31,
+      "venue": "Elan",
+      "city": "Athens",
+      "area": "Athens",
+      "artists": "Programme TBA",
+      "days": [
+        "TBA"
+      ],
+      "price": "TBA",
+      "status": "Closed",
+      "note": "OutNow lists ÉLAN among closed venues.",
+      "confidence": "Closed in current weekly guide",
+      "type": "Club / Music Hall",
+      "image": "",
+      "sourceName": "OutNow + Kleise Trapezi",
+      "sourceUrl": "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 32,
+      "venue": "Doors Kolonaki",
+      "city": "Athens",
+      "area": "Kolonaki",
+      "artists": "Lena Papoutsaki & Dimas",
+      "days": [
+        "Sun"
+      ],
+      "price": "From €150 / 4",
+      "status": "Needs confirmation",
+      "note": "Retained from the earlier 45-entry directory. Current programme, days and prices require direct venue confirmation.",
+      "confidence": "Unverified as of 29 Nov 2026",
+      "type": "Club / Music Hall",
+      "image": "",
+      "sourceName": "OutNow + Kleise Trapezi",
+      "sourceUrl": "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 33,
+      "venue": "Cozmo Athens Club",
+      "city": "Athens",
+      "area": "Athens",
+      "artists": "Resident DJs & live club nights",
+      "days": [
+        "Fri",
+        "Sat"
+      ],
+      "price": "From €130 / 5",
+      "status": "Needs confirmation",
+      "note": "Retained from the earlier 45-entry directory. Current programme, days and prices require direct venue confirmation.",
+      "confidence": "Unverified as of 29 Nov 2026",
+      "type": "Club / Music Hall",
+      "image": "",
+      "sourceName": "OutNow + Kleise Trapezi",
+      "sourceUrl": "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 34,
+      "venue": "Banana Athens Club",
+      "city": "Athens",
+      "area": "Athens",
+      "artists": "Greek & mainstream club lineup",
+      "days": [
+        "Fri",
+        "Sat"
+      ],
+      "price": "From €130 / 5",
+      "status": "Needs confirmation",
+      "note": "Retained from the earlier 45-entry directory. Current programme, days and prices require direct venue confirmation.",
+      "confidence": "Unverified as of 29 Nov 2026",
+      "type": "Club / Music Hall",
+      "image": "",
+      "sourceName": "OutNow + Kleise Trapezi",
+      "sourceUrl": "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 35,
+      "venue": "Boutique Night Club",
+      "city": "Athens",
+      "area": "Athens",
+      "artists": "Greek club & live guest nights",
+      "days": [
+        "Thu",
+        "Fri",
+        "Sat"
+      ],
+      "price": "From €140 / 5",
+      "status": "Needs confirmation",
+      "note": "Retained from the earlier 45-entry directory. Current programme, days and prices require direct venue confirmation.",
+      "confidence": "Unverified as of 29 Nov 2026",
+      "type": "Club / Music Hall",
+      "image": "",
+      "sourceName": "OutNow + Kleise Trapezi",
+      "sourceUrl": "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 36,
+      "venue": "Blast Athens Club",
+      "city": "Athens",
+      "area": "Athens",
+      "artists": "Club & live pop/laiko nights",
+      "days": [
+        "Fri",
+        "Sat"
+      ],
+      "price": "From €130 / 5",
+      "status": "Needs confirmation",
+      "note": "Retained from the earlier 45-entry directory. Current programme, days and prices require direct venue confirmation.",
+      "confidence": "Unverified as of 29 Nov 2026",
+      "type": "Club / Music Hall",
+      "image": "",
+      "sourceName": "OutNow + Kleise Trapezi",
+      "sourceUrl": "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 37,
+      "venue": "Harlem Athens Club",
+      "city": "Athens",
+      "area": "Athens",
+      "artists": "Mainstream & Greek club nights",
+      "days": [
+        "Thu",
+        "Fri",
+        "Sat",
+        "Sun"
+      ],
+      "price": "From €110 table",
+      "status": "Needs confirmation",
+      "note": "Retained from the earlier 45-entry directory. Current programme, days and prices require direct venue confirmation.",
+      "confidence": "Unverified as of 29 Nov 2026",
+      "type": "Club / Music Hall",
+      "image": "",
+      "sourceName": "OutNow + Kleise Trapezi",
+      "sourceUrl": "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 38,
+      "venue": "Ammos Live",
+      "city": "Athens",
+      "area": "Athens",
+      "artists": "Dimakis & Vasilakos",
+      "days": [
+        "TBA"
+      ],
+      "price": "From €140 / 4",
+      "status": "Closed",
+      "note": "OutNow lists Ammos Live among closed venues.",
+      "confidence": "Closed in current weekly guide",
+      "type": "Bouzoukia / Live Stage",
+      "image": "",
+      "sourceName": "OutNow + Kleise Trapezi",
+      "sourceUrl": "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 39,
+      "venue": "Simion Live Peiraias",
+      "city": "Athens",
+      "area": "Piraeus",
+      "artists": "Giannias & Ageri",
+      "days": [
+        "Fri",
+        "Sat"
+      ],
+      "price": "From €140 / 4",
+      "status": "Needs confirmation",
+      "note": "Retained from the earlier 45-entry directory. Current programme, days and prices require direct venue confirmation.",
+      "confidence": "Unverified as of 29 Nov 2026",
+      "type": "Bouzoukia / Live Stage",
+      "image": "",
+      "sourceName": "OutNow + Kleise Trapezi",
+      "sourceUrl": "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 40,
+      "venue": "Botox Live Stage",
+      "city": "Athens",
+      "area": "Peristeri",
+      "artists": "Christos Pazis & Giannis Tassios",
+      "days": [
+        "Thu",
+        "Sat"
+      ],
+      "price": "From €140 / 4",
+      "status": "Needs confirmation",
+      "note": "Retained from the earlier 45-entry directory. Current programme, days and prices require direct venue confirmation.",
+      "confidence": "Unverified as of 29 Nov 2026",
+      "type": "Bouzoukia / Live Stage",
+      "image": "",
+      "sourceName": "OutNow + Kleise Trapezi",
+      "sourceUrl": "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 41,
+      "venue": "Can Can",
+      "city": "Athens",
+      "area": "Athens",
+      "artists": "Giorgos Velissaris & Giannis Kapsalis",
+      "days": [
+        "TBA"
+      ],
+      "price": "From €140 / 4",
+      "status": "Closed",
+      "note": "OutNow lists Can Can among closed venues.",
+      "confidence": "Closed in current weekly guide",
+      "type": "Bouzoukia / Live Stage",
+      "image": "",
+      "sourceName": "OutNow + Kleise Trapezi",
+      "sourceUrl": "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 42,
+      "venue": "Voodoo Club",
+      "city": "Athens",
+      "area": "Gazi",
+      "artists": "Live guest nights",
+      "days": [
+        "Fri"
+      ],
+      "price": "From €130 / 5",
+      "status": "Needs confirmation",
+      "note": "Retained from the earlier 45-entry directory. Current programme, days and prices require direct venue confirmation.",
+      "confidence": "Unverified as of 29 Nov 2026",
+      "type": "Club / Music Hall",
+      "image": "",
+      "sourceName": "OutNow + Kleise Trapezi",
+      "sourceUrl": "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 43,
+      "venue": "COR Athens",
+      "city": "Athens",
+      "area": "Athens",
+      "artists": "Nikos Oikonomopoulos & Helena Paparizou",
+      "days": [
+        "TBA"
+      ],
+      "price": "Not announced",
+      "status": "Expected",
+      "note": "Both OutNow and the venue guide label the programme expected rather than open.",
+      "confidence": "Announced, not yet operating",
+      "type": "Bouzoukia / Live Stage",
+      "image": "",
+      "sourceName": "OutNow",
+      "sourceUrl": "https://outnow.gr/mpouzoukia/cor-athens/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 44,
+      "venue": "Vox Athens",
+      "city": "Athens",
+      "area": "Athens",
+      "artists": "Christos Mastoras & Melisses",
+      "days": [
+        "Fri",
+        "Sat"
+      ],
+      "price": "Not announced",
+      "status": "Expected",
+      "note": "OutNow currently labels VOX as expected. Kleise Trapezi has event entries, so call before relying on the schedule.",
+      "confidence": "Conflicting rollout status",
+      "type": "Bouzoukia / Live Stage",
+      "image": "https://ts1.mm.bing.net/th?id=OIF.CBPDf%2Fd6r5tN%2FiYwRGxGxw&pid=15.1",
+      "sourceName": "OutNow",
+      "sourceUrl": "https://outnow.gr/mpouzoukia/vox/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 45,
+      "venue": "Cabana Live",
+      "city": "Athens",
+      "area": "Athens",
+      "artists": "Panos Kalidis, Evita Sereti & Sotis Volanis",
+      "days": [
+        "Fri",
+        "Sat"
+      ],
+      "price": "Call venue",
+      "status": "Needs confirmation",
+      "note": "Retained from the earlier 45-entry directory. Current programme, days and prices require direct venue confirmation.",
+      "confidence": "Unverified as of 29 Nov 2026",
+      "type": "Bouzoukia / Live Stage",
+      "image": "",
+      "sourceName": "OutNow + Kleise Trapezi",
+      "sourceUrl": "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 46,
+      "venue": "W Club Thessaloniki",
+      "city": "Thessaloniki",
+      "area": "Sfageia",
+      "artists": "Angela Dimitriou, Zafeiris Melas & Stefanos Pitsiniagkas",
+      "days": [
+        "Fri",
+        "Sat"
+      ],
+      "price": "Call venue",
+      "status": "Open",
+      "note": "Added in the 29 Nov deep scan.",
+      "confidence": "Confirmed current Thessaloniki guide",
+      "type": "Bouzoukia / Live Stage",
+      "image": "",
+      "sourceName": "OutNow + Kleise Trapezi",
+      "sourceUrl": "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 47,
+      "venue": "AYLA Thessaloniki",
+      "city": "Thessaloniki",
+      "area": "Pylaia",
+      "artists": "Marianna Papamakariou & Nino; Giorgos Theofanous on Wednesday",
+      "days": [
+        "Wed",
+        "Fri",
+        "Sat"
+      ],
+      "price": "Call venue",
+      "status": "Open",
+      "note": "Added in the 29 Nov deep scan.",
+      "confidence": "Confirmed current Thessaloniki guide",
+      "type": "Bouzoukia / Live Stage",
+      "image": "",
+      "sourceName": "OutNow + Kleise Trapezi",
+      "sourceUrl": "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 48,
+      "venue": "Scorpios Studio Live",
+      "city": "Thessaloniki",
+      "area": "Sykies",
+      "artists": "Triantafyllos, Christina Salti & Konstantinos Galanos",
+      "days": [
+        "Fri",
+        "Sat"
+      ],
+      "price": "From €170",
+      "status": "Open",
+      "note": "Added in the 29 Nov deep scan.",
+      "confidence": "Confirmed current Thessaloniki guide",
+      "type": "Bouzoukia / Live Stage",
+      "image": "",
+      "sourceName": "OutNow + Kleise Trapezi",
+      "sourceUrl": "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 49,
+      "venue": "MonaLisa Music Hall",
+      "city": "Thessaloniki",
+      "area": "City Centre",
+      "artists": "Nikos Kourkoulis & Anastasia",
+      "days": [
+        "TBA"
+      ],
+      "price": "Call venue",
+      "status": "Open",
+      "note": "Added in the 29 Nov deep scan.",
+      "confidence": "Current lineup confirmed; days require booking confirmation",
+      "type": "Bouzoukia / Live Stage",
+      "image": "",
+      "sourceName": "OutNow + Kleise Trapezi",
+      "sourceUrl": "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 50,
+      "venue": "Etoile SKG",
+      "city": "Thessaloniki",
+      "area": "Thessaloniki",
+      "artists": "Villy Razi",
+      "days": [
+        "Fri",
+        "Sat"
+      ],
+      "price": "Call venue",
+      "status": "Open",
+      "note": "Added in the 29 Nov deep scan.",
+      "confidence": "Confirmed current Thessaloniki guide",
+      "type": "Bouzoukia / Live Stage",
+      "image": "",
+      "sourceName": "OutNow + Kleise Trapezi",
+      "sourceUrl": "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 51,
+      "venue": "Ifigeneia Live Basement",
+      "city": "Thessaloniki",
+      "area": "City Centre",
+      "artists": "Stelios Rokkos & Malou",
+      "days": [
+        "Sat",
+        "Sun"
+      ],
+      "price": "From €180",
+      "status": "Open",
+      "note": "Added in the 29 Nov deep scan.",
+      "confidence": "Confirmed current Thessaloniki guide",
+      "type": "Bouzoukia / Live Stage",
+      "image": "",
+      "sourceName": "OutNow + Kleise Trapezi",
+      "sourceUrl": "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 52,
+      "venue": "Act One Live Clubbing",
+      "city": "Thessaloniki",
+      "area": "Ladadika",
+      "artists": "Angeliki Iliadi, Katerina Stamatiou & guests",
+      "days": [
+        "Fri",
+        "Sat"
+      ],
+      "price": "Call venue",
+      "status": "Open",
+      "note": "Added in the 29 Nov deep scan.",
+      "confidence": "Confirmed current Thessaloniki guide",
+      "type": "Bouzoukia / Live Stage",
+      "image": "",
+      "sourceName": "OutNow + Kleise Trapezi",
+      "sourceUrl": "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 53,
+      "venue": "Room Live Stage",
+      "city": "Thessaloniki",
+      "area": "Neapoli",
+      "artists": "Kostas Mikelis, Diogenis & Zenia Douka",
+      "days": [
+        "Fri",
+        "Sat"
+      ],
+      "price": "Call venue",
+      "status": "Open",
+      "note": "Added in the 29 Nov deep scan.",
+      "confidence": "Confirmed current Thessaloniki guide",
+      "type": "Bouzoukia / Live Stage",
+      "image": "",
+      "sourceName": "OutNow + Kleise Trapezi",
+      "sourceUrl": "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 54,
+      "venue": "Lido Live Thessaloniki",
+      "city": "Thessaloniki",
+      "area": "Ladadika",
+      "artists": "Sakis Verros",
+      "days": [
+        "Thu",
+        "Sat"
+      ],
+      "price": "From €180 / 4",
+      "status": "Open",
+      "note": "Added in the 29 Nov deep scan.",
+      "confidence": "Current venue listing; verify schedule",
+      "type": "Bouzoukia / Live Stage",
+      "image": "",
+      "sourceName": "OutNow + Kleise Trapezi",
+      "sourceUrl": "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 55,
+      "venue": "Etsi ki Allios",
+      "city": "Athens",
+      "area": "Peristeri",
+      "artists": "Rotating live laiko programme",
+      "days": [
+        "Fri",
+        "Sat",
+        "Sun"
+      ],
+      "price": "Friday set menu from €15 / person",
+      "status": "Open",
+      "note": "Friday and Saturday evenings; Sunday lunchtime. Lineup changes weekly.",
+      "confidence": "Confirmed from recent venue posts",
+      "type": "Live Music / Rebetiko",
+      "image": "",
+      "sourceName": "Kleise Trapezi",
+      "sourceUrl": "https://kleisetrapezi.gr/en/nightclubs/etsi-ki-allios-athina/",
+      "checked": "29 Nov 2026"
+    },
+    {
+      "id": 56,
+      "venue": "Afto Mas Eleipe",
+      "city": "Athens",
+      "area": "Sepolia",
+      "artists": "Rotating rebetiko musicians",
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat",
+        "Sun"
+      ],
+      "price": "Special €100 / 4; student €70 / 6",
+      "status": "Open",
+      "note": "Open every night from 20:30; useful for Monday when major bouzoukia are usually closed.",
+      "confidence": "Confirmed all-year schedule",
+      "type": "Live Music / Rebetiko",
+      "image": "",
+      "sourceName": "Kleise Trapezi",
+      "sourceUrl": "https://kleisetrapezi.gr/en/nightclubs/%CE%B1%CF%85%CF%84%CF%8C-%CE%BC%CE%B1%CF%82-%CE%AD%CE%BB%CE%B5%CE%B9%CF%80%CE%B5/",
+      "checked": "29 Nov 2026"
+    }
+  ]
+}
