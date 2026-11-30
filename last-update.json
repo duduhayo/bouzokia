@@ -1,0 +1,27 @@
+{
+  "updated": "2026-11-30",
+  "model": "openrouter/free",
+  "sources": [
+    "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
+    "https://outnow.gr/mpouzoukia/",
+    "https://kleisetrapezi.gr/en/poli/athina/bouzoukia/",
+    "https://kleisetrapezi.gr/en/events/"
+  ],
+  "sourceFailures": [],
+  "changedIds": [],
+  "addedIds": [],
+  "warnings": [
+    "Empati North Live Stage: OutNow lists venue among closed venues; Kleise Trapezi lists it open with current programme. Requires direct venue confirmation.",
+    "NOX Athens: Sealed by City of Athens on 20 Nov 2026; Kleise Trapezi expects reopening Fri 4 Dec 2026; OutNow lists old opening date 6 Nov 2026. Verify status before booking.",
+    "No proposed changes were provided (proposed_changes is empty); cannot validate without a change to confirm.",
+    "Empati North Live Stage: proposal not corroborated; left unchanged."
+  ],
+  "research": [
+    {
+      "venue": "Empati North Live Stage",
+      "checked": "2026-11-30",
+      "citations": []
+    }
+  ],
+  "dataSha256": "e959ae39f0e4d86bf67c56056a20093bafa15c960a17d6f424be49645e1a7ee1"
+}
