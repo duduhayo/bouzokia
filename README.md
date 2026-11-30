@@ -12,4 +12,6 @@ The workflow uses `openrouter/free` once daily and keeps the existing site uncha
 
 The updater logs each source fetch and the start of OpenRouter inference. If it runs longer than seven minutes, the workflow stops it and skips the commit.
 
+The updater retries once if OpenRouter returns an empty or malformed completion. If the retry is also unusable, or OpenRouter reports an API error, the workflow fails without publishing.
+
 The workflow checks out the latest commit on the selected branch, even on a rerun. If someone pushes to that branch while the updater is running, Git rejects the push rather than overwriting their changes. Start a new run to regenerate from the updated branch.

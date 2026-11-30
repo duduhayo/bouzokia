@@ -33,6 +33,37 @@ def current_data(page):
     if not m: raise RuntimeError("Could not find const DATA in index.html")
     return json.loads(m.group(1)), m
 
+def parse_completion(response):
+    if not isinstance(response, dict):
+        raise ValueError("OpenRouter response is not a JSON object")
+    choices = response.get("choices")
+    choice = choices[0] if isinstance(choices, list) and choices else None
+    if not isinstance(choice, dict):
+        choice = {}
+    model = response.get("model", MODEL)
+    finish = choice.get("finish_reason")
+    context = f"model={model}, finish_reason={finish}"
+    error = response.get("error") or choice.get("error")
+    if error or finish == "error":
+        code = error.get("code") if isinstance(error, dict) else None
+        raise RuntimeError(f"OpenRouter reported an inference error ({context}, code={code})")
+    message = choice.get("message")
+    content = message.get("content") if isinstance(message, dict) else None
+    if not isinstance(content, str) or not content.strip():
+        raise ValueError(f"OpenRouter returned no completion text ({context})")
+    try:
+        result = json.loads(content)
+    except json.JSONDecodeError:
+        raise ValueError(f"OpenRouter completion is not valid JSON ({context})") from None
+    if not isinstance(result, dict) or not (
+        all(isinstance(result.get(key), list) and all(isinstance(row, dict) for row in result[key])
+            for key in ("patches", "additions"))
+        and isinstance(result.get("warnings"), list)
+        and all(isinstance(warning, str) for warning in result["warnings"])
+    ):
+        raise ValueError(f"OpenRouter completion has invalid patches, additions, or warnings ({context})")
+    return result
+
 def call_llm(existing, source_text):
     if not API_KEY: raise RuntimeError("OPENROUTER_API_KEY is missing")
     compact = [{k:v for k,v in x.items() if k not in ("image",)} for x in existing]
@@ -55,12 +86,18 @@ EXISTING_DATA:
 SOURCE_TEXT:
 {source_text}
 '''
-    r = requests.post(f"{BASE_URL}/chat/completions", timeout=120,
-      headers={"Authorization":f"Bearer {API_KEY}","Content-Type":"application/json"},
-      json={"model":MODEL,"temperature":0,"response_format":{"type":"json_object"},
-            "messages":[{"role":"system","content":"You are a conservative data reconciliation engine. Output valid JSON only."},{"role":"user","content":prompt}]})
-    r.raise_for_status()
-    return json.loads(r.json()["choices"][0]["message"]["content"])
+    for attempt in (1, 2):
+        r = requests.post(f"{BASE_URL}/chat/completions", timeout=120,
+          headers={"Authorization":f"Bearer {API_KEY}","Content-Type":"application/json"},
+          json={"model":MODEL,"temperature":0,"response_format":{"type":"json_object"},
+                "messages":[{"role":"system","content":"You are a conservative data reconciliation engine. Output valid JSON only."},{"role":"user","content":prompt}]})
+        r.raise_for_status()
+        try:
+            return parse_completion(r.json())
+        except ValueError as exc:
+            if attempt == 2:
+                raise RuntimeError(f"OpenRouter returned no usable completion after two attempts: {exc}") from None
+            logger.warning("%s; retrying once", exc)
 
 def valid_days(days):
     return isinstance(days,list) and all(x in {"Mon","Tue","Wed","Thu","Fri","Sat","Sun","TBA"} for x in days)
