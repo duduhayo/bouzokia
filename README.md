@@ -21,4 +21,6 @@ The updater retries once if OpenRouter returns an empty or malformed completion.
 
 OpenRouter proposes changes from the directory sources and then evaluates independent web evidence returned by Tavily. Only new, changed, and conflicting listings are researched. The updater makes at most eight advanced searches per run (16 credits), within Tavily's documented free allowance of 1,000 credits per month for a single daily run. Manual runs and other uses of the same key count toward that allowance. Proposals without corroborating citations stay unpublished; unchanged listings are not revalidated. No paid OpenRouter search plugin is used.
 
+Up to three proposed **Live Taverna** updates get first access to that eight-search budget, so a long list of club updates cannot crowd them out. Any unused priority slots are available to other proposals.
+
 The workflow checks out the latest commit on the selected branch, even on a rerun. If someone pushes to that branch while the updater is running, Git rejects the push rather than overwriting their changes. Start a new run to regenerate from the updated branch.

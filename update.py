@@ -22,6 +22,8 @@ MODEL = os.environ.get("OPENROUTER_MODEL", "openrouter/free")
 BASE_URL = os.environ.get("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1")
 TAVILY_KEY = os.environ.get("TAVILY_API_KEY", "")
 RESEARCH_LIMIT = 8
+TAVERNA_PRIORITY_LIMIT = 3
+TAVERNA_TYPE = "Live Taverna"
 TODAY = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=2))).date().isoformat()
 logger = logging.getLogger(__name__)
 
@@ -132,6 +134,8 @@ def research_changes(existing, proposed, instructions):
     records = {row["id"]: row for row in existing}
     checks = []
     candidates = []
+    priority = []
+    remaining = []
     listing_fields = {"venue", "city", "area", "artists", "days", "price", "status", "type"}
     for kind in ("patches", "additions"):
         for row in proposed[kind]:
@@ -149,17 +153,23 @@ def research_changes(existing, proposed, instructions):
                 verified["warnings"].append("Skipped research for a proposal with no matching venue.")
                 continue
             city = row.get("city") or listing.get("city", "")
-            if len(checks) >= RESEARCH_LIMIT:
-                verified["warnings"].append(f"{venue}: not researched; daily search limit reached.")
-                continue
-            check = {"venue": venue, "checked": TODAY, "citations": []}
-            checks.append(check)
-            logger.info("Searching for independent evidence: %s", venue)
-            evidence = search_venue(venue, city)
-            if len({item["host"] for item in evidence}) < 2:
-                verified["warnings"].append(f"{venue}: not enough independent search results; left unchanged.")
-                continue
-            candidates.append((kind, row, check, changes, evidence))
+            entry = (kind, row, changes, venue, city)
+            if row.get("type", listing.get("type")) == TAVERNA_TYPE and len(priority) < TAVERNA_PRIORITY_LIMIT:
+                priority.append(entry)
+            else:
+                remaining.append(entry)
+    for kind, row, changes, venue, city in priority + remaining:
+        if len(checks) >= RESEARCH_LIMIT:
+            verified["warnings"].append(f"{venue}: not researched; daily search limit reached.")
+            continue
+        check = {"venue": venue, "checked": TODAY, "citations": []}
+        checks.append(check)
+        logger.info("Searching for independent evidence: %s", venue)
+        evidence = search_venue(venue, city)
+        if len({item["host"] for item in evidence}) < 2:
+            verified["warnings"].append(f"{venue}: not enough independent search results; left unchanged.")
+            continue
+        candidates.append((kind, row, check, changes, evidence))
     if not candidates:
         return verified, checks
 
