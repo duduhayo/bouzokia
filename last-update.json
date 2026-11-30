@@ -5,23 +5,124 @@
     "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
     "https://outnow.gr/mpouzoukia/",
     "https://kleisetrapezi.gr/en/poli/athina/bouzoukia/",
-    "https://kleisetrapezi.gr/en/events/"
+    "https://kleisetrapezi.gr/en/events/",
+    "https://kleisetrapezi.gr/en/poli/athina/zontani-mousiki/"
   ],
   "sourceFailures": [],
-  "changedIds": [],
+  "changedIds": [
+    8
+  ],
   "addedIds": [],
   "warnings": [
-    "Empati North Live Stage: OutNow lists venue among closed venues; Kleise Trapezi lists it open with current programme. Requires direct venue confirmation.",
-    "NOX Athens: Sealed by City of Athens on 20 Nov 2026; Kleise Trapezi expects reopening Fri 4 Dec 2026; OutNow lists old opening date 6 Nov 2026. Verify status before booking.",
-    "No proposed changes were provided (proposed_changes is empty); cannot validate without a change to confirm.",
-    "Empati North Live Stage: proposal not corroborated; left unchanged."
+    "Sanremo Live: OutNow says closed and Petrelis left; Kleise Trapezi still lists a current Petrelis–Koletsa–Kyanos programme.",
+    "Theama Athens: Kleise Trapezi shows conflicting lineups (Melina Aslanidou in summary vs Andromachi/Eva Manta/Marilia/Charalampidis in events).",
+    "Cabana Live Stage: OutNow lists Kalidis–Volanis–Sereti opening 5 Dec; Kleise Trapezi lists Volanis–Sereti–Giannoulis and a separate Sunday programme. Cabana Live (id 45) appears to duplicate this venue.",
+    "YTON: OutNow shows opening 04/12 and Friday–Sunday; Kleise Trapezi lists Saturday–Sunday. Verify opening date and days.",
+    "COR Athens: OutNow labels expected; Kleise Trapezi lists temporarily closed.",
+    "Vox Athens: OutNow labels expected; Kleise Trapezi lists current Mastoras–Melisses event entries.",
+    "Akanthus Summer Club: OutNow closed list has Ακάνθους Stage Live; verify whether this is the same venue.",
+    "Empati North Live Stage: OutNow closed list conflicts with Kleise Trapezi current lineup.",
+    "Athinon Arena is listed separately from Kentro Athinon; do not merge.",
+    "NOX Athens: OutNow weekly still lists Theodoridou–Vandi while Kleise Trapezi says temporarily closed.",
+    "Can Can: OutNow closed list conflicts with Kleise Trapezi still listing it among bouzoukia.",
+    "Stou Thoma and Agioneri are listed as live music venues but current lineups/days are not published.",
+    "Mezzo Athens: not researched; daily search limit reached.",
+    "Autokinisi Club: not researched; daily search limit reached.",
+    "Romeo Club: not researched; daily search limit reached.",
+    "Theama Athens: not researched; daily search limit reached.",
+    "Cabana Live Stage: not researched; daily search limit reached.",
+    "ANODOS: not researched; daily search limit reached.",
+    "YTON – The Music Show: not researched; daily search limit reached.",
+    "Kentro Athinon: not researched; daily search limit reached.",
+    "Lohan Club Athens: not researched; daily search limit reached.",
+    "Bodega: not researched; daily search limit reached.",
+    "Doors Live Art Kolonaki: not researched; daily search limit reached.",
+    "Simion Live Peiraias: not researched; daily search limit reached.",
+    "Botox Live Stage: not researched; daily search limit reached.",
+    "Voodoo Club: not researched; daily search limit reached.",
+    "COR Athens: not researched; daily search limit reached.",
+    "Vox Athens: not researched; daily search limit reached.",
+    "AYLA Thessaloniki: not researched; daily search limit reached.",
+    "Scorpios Studio Live: not researched; daily search limit reached.",
+    "MonaLisa Music Hall: not researched; daily search limit reached.",
+    "Etoile SKG: not researched; daily search limit reached.",
+    "Ifigeneia Live Basement: not researched; daily search limit reached.",
+    "Act One Live Clubbing: not researched; daily search limit reached.",
+    "Baraonda Music Hall: not researched; daily search limit reached.",
+    "Chalet Politeia: not researched; daily search limit reached.",
+    "Anefani Athens: not researched; daily search limit reached.",
+    "Odos Lysiou: not researched; daily search limit reached.",
+    "Spangos: not researched; daily search limit reached.",
+    "Ellados Eikones Alimos: not researched; daily search limit reached.",
+    "Cabare Club Ladadika: not researched; daily search limit reached.",
+    "Athinon Arena: not researched; daily search limit reached.",
+    "Stou Thoma: not researched; daily search limit reached.",
+    "Agioneri Mezedotechneio: not researched; daily search limit reached.",
+    "Sanremo Live: proposed change 'status': 'Needs confirmation' is a meta-status without modifying artists/days/price; evidence shows venue open with 2026–2027 line-up, but change itself is not a substantive data update.",
+    "Enastron: proposed changes add Giannis Fakinos to artists and update price to €200/4 with student €190; no evidence names Fakinos; price not supported by any evidence excerpt (athens24 agenda and instagram post Nov 2026 mention artists/schedule but no price figures).",
+    "Votanikos: proposed change adds Tania Breazou to artists; no evidence mentions Breazou; only Giorgos Sabanis & Nikos Makropoulos supported by multiple sources.",
+    "Fantasia Live: proposed change adds Krystallia to artists; no evidence mentions Krystallia; u-pass.gr mentions Petros Iakovidis returning but not Krystallia or Kokkinou in the provided excerpt.",
+    "Tokyo Theater: proposed change updates price to €200/4; no evidence supports new price; ekratisi.com provides date 16/10/2026 but no price figure; previous price €160/4 established.",
+    "Rox Music Hall: proposed price 'From €160 / 4; student from €140' conflicts with glentzes.gr evidence showing student offer €120 / 6 for 2026–2027 season; simple bottle €160 matches but student price conflict unresolved.",
+    "Posidonio Music Hall: proposed change adds Haris Varthakouris to artists and updates price to €200/4; no evidence mentions Varthakouris; u-pass.gr states festive prices not announced; only Thodoris Ferris & Stella Kalli confirmed.",
+    "Sanremo Live: proposal not corroborated; left unchanged.",
+    "Enastron: proposal not corroborated; left unchanged.",
+    "Votanikos: proposal not corroborated; left unchanged.",
+    "Fantasia Live: proposal not corroborated; left unchanged.",
+    "Tokyo Theater: proposal not corroborated; left unchanged.",
+    "Rox Music Hall: proposal not corroborated; left unchanged.",
+    "Posidonio Music Hall: proposal not corroborated; left unchanged."
   ],
   "research": [
     {
-      "venue": "Empati North Live Stage",
+      "venue": "Sanremo Live",
+      "checked": "2026-11-30",
+      "citations": []
+    },
+    {
+      "venue": "Enastron",
+      "checked": "2026-11-30",
+      "citations": []
+    },
+    {
+      "venue": "Votanikos",
+      "checked": "2026-11-30",
+      "citations": []
+    },
+    {
+      "venue": "Fantasia Live",
+      "checked": "2026-11-30",
+      "citations": []
+    },
+    {
+      "venue": "Hotel Music Hall",
+      "checked": "2026-11-30",
+      "citations": [
+        {
+          "url": "https://u-pass.gr/en/bouzoukia/hotel-music-hall",
+          "quote": "The premiere, first announced for Friday 23 October, was finally moved to Sunday 25 October 2026 and sold out straight away."
+        },
+        {
+          "url": "https://www.facebook.com/jim.tsakiris/videos/%CE%BC%CE%B5%CE%B3%CE%AC%CE%BB%CE%B7-%CF%80%CF%81%CE%B5%CE%BC%CE%B9%CE%AD%CF%81%CE%B1-%CE%BA%CF%85%CF%81%CE%B9%CE%B1%CE%BA%CE%AE-25-%CE%BF%CE%BA%CF%84%CF%89%CE%B2%CF%81%CE%AF%CE%BF%CF%85-%CF%8C%CE%BB%CE%B1-%CE%AD%CF%84%CE%BF%CE%B9%CE%BC%CE%B1-%CE%B7-paola_official__-%CE%B1%CE%BD%CE%B5%CE%B2%CE%B1%CE%AF%CE%BD%CE%B5%CE%B9-%CF%83%CF%84%CE%B7/1147318630983693",
+          "quote": "Πάολα - Θυμός Live Hotel Music Hall Athens. Nov 13, 2026"
+        }
+      ]
+    },
+    {
+      "venue": "Tokyo Theater",
+      "checked": "2026-11-30",
+      "citations": []
+    },
+    {
+      "venue": "Rox Music Hall",
+      "checked": "2026-11-30",
+      "citations": []
+    },
+    {
+      "venue": "Posidonio Music Hall",
       "checked": "2026-11-30",
       "citations": []
     }
   ],
-  "dataSha256": "e959ae39f0e4d86bf67c56056a20093bafa15c960a17d6f424be49645e1a7ee1"
+  "dataSha256": "09a742e56bff96eb5e577f7403b7876725cdf9b5c78aa026faa3a67cda5d342f"
 }

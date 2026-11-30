@@ -1,5 +1,5 @@
 {
-  "updated": "29",
+  "updated": "2026-11-30",
   "venues": [
     {
       "id": 1,
@@ -144,21 +144,21 @@
       "id": 8,
       "venue": "Hotel Music Hall",
       "area": "Pireos",
-      "artists": "Paola & Dimos Anastasiadis",
+      "artists": "Paola, Dimos Anastasiadis & Alexandra Bounatsa",
       "days": [
         "Fri",
         "Sat"
       ],
-      "price": "From €180 / 4",
+      "price": "From €180 / 4; student from €160",
       "status": "Open",
       "note": "",
       "confidence": "Confirmed",
       "city": "Athens",
       "type": "Bouzoukia / Live Stage",
       "image": "https://ts1.mm.bing.net/th?id=OIF.LswICRysXxiqu%2FbRhygLgw&pid=15.1",
-      "sourceName": "OutNow + Kleise Trapezi",
-      "sourceUrl": "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
-      "checked": "29 Nov 2026"
+      "sourceName": "u-pass.gr",
+      "sourceUrl": "https://u-pass.gr/en/bouzoukia/hotel-music-hall",
+      "checked": "2026-11-30"
     },
     {
       "id": 9,
