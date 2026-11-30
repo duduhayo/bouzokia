@@ -23,7 +23,7 @@ Set both API keys in the environment before running an agent locally.
 
 Both Greece feeds contain `updated` (an ISO date) and `venues` (the array of listing records). **All Venues** combines them; **Live Tavernas** reads just the Greek taverna feed. Israel Tavernas remains separate. For a local preview, run `python server.py` and open <http://localhost:10000>; opening the HTML directly will not load the JSON.
 
-The agents write `last-update.json`, `last-greece-tavernas-update.json`, and `last-israel-tavernas-update.json`, respectively. The Israel agent rotates through existing branches and searches for other live shows in the selected city. It can update a verified show schedule or add a verified branch, but does not automatically change kashrut information.
+The agents write `last-update.json`, `last-greece-tavernas-update.json`, and `last-israel-tavernas-update.json`, respectively. The Israel v3 feed keeps bilingual recurring venue programs and dated Greek live shows in separate arrays. The Israel agent rotates through branches and uses its second search to recheck a stale show or discover shows when none are due. It requires two corroborating sources for researched updates, never guesses current lineups, archives past events for 30 days, and reports conflicts and stale checks for review. The initial v3 data was imported as supplied.
 
 The updater logs each source fetch and the start of OpenRouter inference. If it runs longer than seven minutes, the workflow stops it and skips the commit.
 

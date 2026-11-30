@@ -1,0 +1,85 @@
+import datetime as dt
+import unittest
+
+from update_israel_tavernas import apply_verified, expire_listings, stale_listings
+
+
+class IsraelUpdaterTests(unittest.TestCase):
+    def setUp(self):
+        self.target = {
+            "id": "il-live-tav-001", "venue_name_en": "Test Taverna", "venue_name_he": "טברנה",
+            "performers": {"current_names": [], "names_published": False},
+            "verification": {"checked_at": "2026-11-30"},
+        }
+        self.directory = {
+            "generated_at": "2026-11-30T06:00:00+02:00", "venues": [self.target],
+            "upcoming_events": [{"event_id": "test-existing", "date": "2026-12-04",
+                                 "event_name": "Existing Greek Show", "venue": "Other Hall", "city": "Haifa"}],
+            "updater_configuration": {"stale_thresholds_days": {
+                "named_event": 2, "recurring_schedule": 14, "venue_open_status": 30,
+            }},
+        }
+        self.today = dt.date(2026, 12, 1)
+
+    def apply(self, kind, row, *quotes):
+        result = {key: [] for key in ("patches", "additions", "performers", "events", "warnings")}
+        evidence = [{"host": f"source{i}.example", "url": f"https://source{i}.example/", "text": quote}
+                    for i, quote in enumerate(quotes)]
+        result[kind] = [{**row, "citations": [{"source": i, "quote": quote} for i, quote in enumerate(quotes)]}]
+        return apply_verified(self.directory, self.target, result, evidence, self.today)
+
+    def test_performer_requires_dated_branch_evidence_and_expires_after_show(self):
+        row = {"id": self.target["id"], "performer_name": "Test Singer",
+               "event_date_or_explicit_recurring_day": "2026-12-05", "source_post_date": "2026-11-29"}
+        lineup = f"{self.target['venue_name_en']}: Test Singer live on 5 בדצמבר 2026."
+        published, _ = self.apply("performers", row, lineup, lineup + " Doors open early.")
+        self.assertEqual(published, [])
+        self.assertFalse(self.target["performers"]["names_published"])
+        published, _ = self.apply("performers", row, f"Posted 29/11/2026. {lineup}", lineup)
+        self.assertEqual(len(published), 1)
+        performers = self.target["performers"]
+        expire_listings(self.directory, dt.date(2026, 12, 5))
+        self.assertEqual(performers["current_names"][0]["source_url"], "https://source0.example/")
+        expire_listings(self.directory, dt.date(2026, 12, 6))
+        self.assertEqual(performers["current_names"], [])
+        self.assertIn("Test Singer", performers["previously_advertised_names"])
+        self.assertFalse(performers["names_published"])
+
+    def test_event_discovery_and_rescheduling_are_separate_from_venues(self):
+        row = {"event_name": "Test Greek Show", "date": "2026-12-19", "time": "20:00",
+               "venue": "Test Hall", "city": "Haifa", "event_type": "ticketed Greek concert",
+               "artists": ["Test Singer"], "source_post_date": "2026-11-28"}
+        venue_count = len(self.directory["venues"])
+        event_count = len(self.directory["upcoming_events"])
+        show = "Test Singer at Test Hall on 2026-12-19, 20:00"
+        published, _ = self.apply("events", row, f"Posted 2026-11-28. {show}", f"Greek concert: {show}")
+        self.assertEqual(len(published), 1)
+        self.assertEqual(len(self.directory["venues"]), venue_count)
+        self.assertEqual(len(self.directory["upcoming_events"]), event_count + 1)
+        changed = show.replace("2026-12-19", "2026-12-20")
+        published, warnings = self.apply("events", {**row, "date": "2026-12-20"},
+                                         f"Posted 2026-11-28. {changed}", f"Greek concert: {changed}")
+        self.assertEqual(published, [])
+        self.assertIn("possible event date change", warnings[0])
+
+    def test_history_keeps_event_through_30_days(self):
+        event = self.directory["upcoming_events"][0]
+        date = dt.date.fromisoformat(event["date"])
+        expire_listings(self.directory, date)
+        self.assertIn(event, self.directory["upcoming_events"])
+        expire_listings(self.directory, date + dt.timedelta(days=30))
+        self.assertNotIn(event, self.directory["upcoming_events"])
+        self.assertIn(event, self.directory["event_history"])
+        expire_listings(self.directory, date + dt.timedelta(days=31))
+        self.assertNotIn(event, self.directory["event_history"])
+
+    def test_staleness_does_not_inherit_the_latest_feed_write_date(self):
+        seed_date = self.directory["generated_at"]
+        self.directory["seed_generated_at"] = seed_date
+        self.directory["generated_at"] = "2026-12-14T06:00:00+02:00"
+        self.target["verification"]["checked_at"] = "2026-11-30"
+        stale = stale_listings(self.directory, dt.date(2026, 12, 14))
+        self.assertEqual(len(stale["named_event"]), len(self.directory["upcoming_events"]))
+        self.assertIn(self.target["id"], stale["recurring_schedule"])
+        self.assertEqual(stale["venue_open_status"], [])
+        self.assertIn(self.target["id"], stale_listings(self.directory, dt.date(2026, 12, 30))["venue_open_status"])

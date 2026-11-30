@@ -1,74 +1,281 @@
-import datetime
+import datetime as dt
 import json
 import logging
 import re
+import unicodedata
+from zoneinfo import ZoneInfo
 
-from update import MODEL, ROOT, TODAY, match_citations, request_completion, search_web
+from update import MODEL, ROOT, match_citations, request_completion, search_web
 
 VENUES = ROOT / "israel-tavernas.json"
 REPORT = ROOT / "last-israel-tavernas-update.json"
 INSTRUCTIONS = ROOT / "israel-tavernas-instructions.md"
+WEEKDAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+HEBREW_DAYS = ("שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת", "ראשון")
+IDENTITY = ("venue_name_en", "venue_name_he", "city_en", "city_he")
+SCHEDULE = ("schedule_text_en", "schedule_text_he")
+DISPLAY = ("booking_model", "display_text_en", "display_text_he")
+EVENT = ("event_name", "date", "time", "venue", "city", "event_type")
 logger = logging.getLogger(__name__)
 
 
-def branch_key(name, city):
-    return re.sub(r"\W+", "", name.casefold()), city.strip().casefold()
+def iso_date(value):
+    if not isinstance(value, str):
+        return None
+    try:
+        day = dt.date.fromisoformat(value)
+    except ValueError:
+        return None
+    return day if day.isoformat() == value else None
 
 
-def apply_verified(records, target, result, evidence):
-    warnings = result["warnings"].copy()
+def text_fields(row, keys):
+    return all(isinstance(row.get(key), str) and row[key].strip() for key in keys)
+
+
+def identity_key(value):
+    normalized = unicodedata.normalize("NFKD", value.casefold())
+    return "".join(char for char in normalized if char.isalnum())
+
+
+def contains_date(quote, date):
+    month_he = ("ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני", "יולי", "אוגוסט",
+                "ספטמבר", "אוקטובר", "נובמבר", "דצמבר")[date.month - 1]
+    forms = [date.isoformat(), f"{date.day}/{date.month}/{date.year}",
+             date.strftime("%d/%m/%Y"), date.strftime("%d.%m.%Y"), f"{date.day}.{date.month}.{date.year}",
+             f"{date.day} ב{month_he} {date.year}", f"{date.day} {month_he} {date.year}",
+             f"{date.day} {date:%B %Y}", f"{date:%B} {date.day}, {date.year}"]
+    return any(re.search(rf"(?<!\w){re.escape(form)}(?!\w)", quote, re.I) for form in forms)
+
+
+def linked_quote(citation, names, locations):
+    quote = citation["quote"].casefold()
+    return all(name.casefold() in quote for name in names) and any(
+        location.casefold() in quote for location in locations
+    )
+
+
+def contains_day(quote, weekday):
+    return any(re.search(rf"(?<!\w){re.escape(word)}(?!\w)", quote, re.I)
+               for word in (weekday, HEBREW_DAYS[WEEKDAYS.index(weekday)]))
+
+
+def dated_source(row, citations, today, names, locations, *, event_date=None, weekday=None):
+    posted = iso_date(row.get("source_post_date"))
+    if not posted or posted > today or (event_date and posted > event_date):
+        return None
+    for citation in citations:
+        quote = citation["quote"]
+        if not linked_quote(citation, names, locations) or not contains_date(quote, posted):
+            continue
+        if event_date and not contains_date(quote, event_date):
+            continue
+        if weekday and not contains_day(quote, weekday):
+            continue
+        return citation["url"]
+    return None
+
+
+def valid_schedule(row):
+    schedule = row.get("recurring_schedule")
+    return text_fields(row, SCHEDULE) and isinstance(schedule, list) and bool(schedule) and all(
+        isinstance(slot, dict) and text_fields(slot, ("time_label", "pattern"))
+        and isinstance(slot.get("days"), list) and all(day in WEEKDAYS for day in slot["days"])
+        for slot in schedule
+    )
+
+
+def expire_listings(directory, today):
+    incoming = directory["upcoming_events"]
+    expired = [event for event in incoming if dt.date.fromisoformat(event["date"]) < today]
+    if expired or "event_history" in directory:
+        cutoff = today - dt.timedelta(days=30)
+        history = {event["event_id"]: event for event in directory.get("event_history", [])}
+        history.update((event["event_id"], event) for event in expired)
+        directory["event_history"] = [
+            event for event in history.values() if dt.date.fromisoformat(event["date"]) >= cutoff
+        ]
+    if expired:
+        directory["upcoming_events"] = [event for event in incoming if event not in expired]
+    for venue in directory["venues"]:
+        performers = venue["performers"]
+        current = performers["current_names"]
+        if not current:
+            continue
+        remaining = [entry for entry in current if dt.date.fromisoformat(entry["valid_through"]) >= today]
+        if remaining != current:
+            historical = performers.get("previously_advertised_names", [])
+            performers["previously_advertised_names"] = list(dict.fromkeys([
+                *historical, *(entry["performer_name"] for entry in current if entry not in remaining)
+            ]))
+            performers.update(current_names=remaining, names_published=bool(remaining))
+
+
+def stale_listings(directory, today):
+    limits = directory["updater_configuration"]["stale_thresholds_days"]
+
+    def stale(checked, key):
+        return (today - dt.date.fromisoformat(checked)).days >= limits[key]
+
+    seed_date = directory.get("seed_generated_at", directory["generated_at"])[:10]
+    return {
+        "named_event": [event["event_id"] for event in directory["upcoming_events"]
+                        if stale(event.get("checked_at", seed_date), "named_event")],
+        "recurring_schedule": [venue["id"] for venue in directory["venues"]
+                               if stale(venue["verification"]["checked_at"], "recurring_schedule")],
+        "venue_open_status": [
+            venue["id"] for venue in directory["venues"]
+            if stale(venue["verification"].get("open_checked_at", seed_date), "venue_open_status")
+        ],
+    }
+
+
+def apply_verified(directory, target, result, evidence, today):
     published = []
-    seen = {branch_key(record[key], record["city"])
-            for record in records for key in ("name_en", "name_he", "address")}
-    next_id = max(int(record["id"].removeprefix("il-tav-")) for record in records) + 1
-    for kind in ("patches", "additions"):
+    warnings = result["warnings"].copy()
+    venues = directory["venues"]
+    events = directory["upcoming_events"]
+    checked = today.isoformat()
+    for kind in ("patches", "additions", "performers", "events"):
         for row in result[kind]:
+            label = row.get("event_name") or row.get("performer_name") or row.get("venue_name_en") or row.get("id")
             citations = list(match_citations(row.get("citations"), evidence).values())
-            schedule = row.get("live_music_schedule")
-            label = row.get("id") if kind == "patches" else row.get("name_en")
-            if not isinstance(schedule, str) or not schedule.strip() or len(citations) < 2:
-                warnings.append(f"{label}: skipped; missing schedule or two corroborating citations.")
+            if len(citations) < 2:
+                warnings.append(f"{label}: skipped; fewer than two corroborating citations.")
                 continue
             sources = [citation["url"] for citation in citations]
-            if kind == "patches":
-                if row.get("id") != target["id"]:
-                    warnings.append(f"{label}: skipped; not the branch selected for this run.")
+            if kind in ("patches", "performers") and row.get("id") != target["id"]:
+                warnings.append(f"{label}: skipped; not the selected branch.")
+                continue
+            if kind in ("patches", "additions"):
+                identity = target if kind == "patches" else row
+                if not text_fields(identity, IDENTITY) or not valid_schedule(row):
+                    warnings.append(f"{label}: skipped; incomplete v3 identity or schedule.")
                     continue
-                if target["live_music_schedule"] == schedule.strip():
+                aliases = [identity[key] for key in IDENTITY[:2]]
+                if not dated_source(row, citations, today, [], aliases):
+                    warnings.append(f"{label}: skipped; no dated branch citation.")
                     continue
-                target.update(live_music_schedule=schedule.strip(),
-                              source_urls=list(dict.fromkeys([*target["source_urls"], *sources])))
+                schedule = {key: row[key] for key in (*SCHEDULE, "recurring_schedule")}
+                verification = {
+                    "schedule_confidence": "corroborated", "checked_at": checked,
+                    "source_updated_at": row["source_post_date"],
+                }
+                if kind == "patches":
+                    target.update(schedule)
+                    target["verification"].update(verification)
+                    target["source_urls"] = list(dict.fromkeys([*target["source_urls"], *sources]))
+                    listing_id = target["id"]
+                else:
+                    same_city = [venue for venue in venues if identity_key(venue["city_en"]) == identity_key(row["city_en"])]
+                    aliases = {identity_key(alias) for alias in aliases}
+                    duplicate = any(aliases.intersection(identity_key(venue[key]) for key in IDENTITY[:2])
+                                    for venue in same_city)
+                    details = row.get("performers")
+                    if (identity_key(row["city_en"]) != identity_key(target["city_en"]) or duplicate
+                            or not isinstance(details, dict) or not text_fields(details, DISPLAY)):
+                        warnings.append(f"{label}: skipped; duplicate, outside selected city, or missing performer display text.")
+                        continue
+                    next_id = max(int(venue["id"].removeprefix("il-live-tav-")) for venue in venues) + 1
+                    listing_id = f"il-live-tav-{next_id:03d}"
+                    venues.append({
+                        "id": listing_id, **{key: row[key] for key in IDENTITY}, "status": "open", **schedule,
+                        "performers": {**{key: details[key] for key in DISPLAY}, "current_names": [], "names_published": False},
+                        "verification": {**verification, "open_checked_at": checked, "performer_confidence": "unknown"},
+                        "source_urls": sources,
+                    })
+            elif kind == "performers":
+                name = row.get("performer_name")
+                when = row.get("event_date_or_explicit_recurring_day")
+                date = iso_date(when)
+                weekday = when if when in WEEKDAYS else None
+                aliases = [target[key] for key in IDENTITY[:2]]
+                source = None
+                if text_fields(row, ("performer_name",)) and ((date and date >= today) or weekday):
+                    source = dated_source(row, citations, today, [name], aliases, event_date=date, weekday=weekday)
+                if not source or not all(
+                    linked_quote(citation, [name], aliases)
+                    and (contains_date(citation["quote"], date) if date else contains_day(citation["quote"], weekday))
+                    for citation in citations
+                ):
+                    warnings.append(f"{label}: manual review; no corroborated, dated performer evidence.")
+                    continue
+                if weekday:
+                    days = directory["updater_configuration"]["stale_thresholds_days"]["recurring_schedule"]
+                    valid_through = dt.date.fromisoformat(row["source_post_date"]) + dt.timedelta(days=days - 1)
+                    if valid_through < today:
+                        warnings.append(f"{label}: skipped; recurring performer evidence is stale.")
+                        continue
+                else:
+                    valid_through = date
+                performers = target["performers"]
+                entry = {key: row[key] for key in ("performer_name", "event_date_or_explicit_recurring_day", "source_post_date")}
+                entry.update(source_url=source, valid_through=valid_through.isoformat())
+                current = performers["current_names"]
+                current[:] = [item for item in current if (identity_key(item["performer_name"]), item["event_date_or_explicit_recurring_day"])
+                              != (identity_key(name), when)]
+                current.append(entry)
+                performers["names_published"] = True
                 listing_id = target["id"]
             else:
-                fields = ("name_en", "name_he", "city", "address")
-                if not all(isinstance(row.get(key), str) and row[key].strip() for key in fields):
-                    warnings.append(f"{label}: skipped; incomplete branch identity.")
+                date = iso_date(row.get("date"))
+                artists = row.get("artists")
+                if (not text_fields(row, EVENT) or not date or date < today
+                        or not isinstance(artists, list) or not artists
+                        or not all(isinstance(name, str) and name.strip() for name in artists)):
+                    warnings.append(f"{label}: skipped; incomplete event or date has passed.")
                     continue
-                identity = {key: row[key].strip() for key in fields}
-                keys = {branch_key(identity[key], identity["city"]) for key in ("name_en", "name_he", "address")}
-                if identity["city"].casefold() != target["city"].casefold() or keys & seen:
-                    warnings.append(f"{label}: skipped; duplicate or outside the city selected for this run.")
+                source = dated_source(row, citations, today, artists, [row["venue"]], event_date=date)
+                if not source or not all(
+                    contains_date(item["quote"], date) and linked_quote(item, [], [row["venue"]])
+                    for item in citations
+                ):
+                    warnings.append(f"{label}: manual review; missing corroborated dated event evidence.")
                     continue
-                listing_id = f"il-tav-{next_id:03d}"
-                records.append({**identity, "id": listing_id, "phone": "", "category": "Greek taverna",
-                                "live_music": True, "live_music_schedule": schedule.strip(),
-                                "kosher": "Not confirmed", "status": "open", "source_urls": sources})
-                seen.update(keys)
-                next_id += 1
-            published.append({"id": listing_id, "citations": citations})
+                existing = next((event for event in events if all(
+                    identity_key(event[key]) == identity_key(row[key]) for key in ("event_name", "venue", "city", "date")
+                )), None)
+                if existing:
+                    if existing["time"] != row["time"] or set(existing["artists"]) != set(artists):
+                        warnings.append(f"{label}: manual review; published time or lineup differs.")
+                        continue
+                    existing.update(checked_at=checked, source_post_date=row["source_post_date"])
+                    listing_id = existing["event_id"]
+                elif any(identity_key(event["venue"]) == identity_key(row["venue"])
+                         and identity_key(event["event_name"]) == identity_key(row["event_name"])
+                         for event in events):
+                    warnings.append(f"{label}: manual review; possible event date change.")
+                    continue
+                else:
+                    slug = re.sub(r"[^\w]+", "-", f"{row['event_name']}-{row['venue']}-{row['city']}".casefold()).strip("-")
+                    listing_id = f"il-gr-evt-{date}-{slug}"
+                    events.append({**{key: row[key] for key in EVENT}, "event_id": listing_id, "artists": artists,
+                                   "status": "scheduled", "source_url": source, "checked_at": checked,
+                                   "source_post_date": row["source_post_date"]})
+            published.append({"id": listing_id, "kind": kind, "citations": citations})
             break
     return published, warnings
 
 
 def main():
     directory = json.loads(VENUES.read_text(encoding="utf-8"))
-    records = directory.get("records") if isinstance(directory, dict) else None
-    if not isinstance(records, list) or not records:
-        raise RuntimeError(f"{VENUES.name} must contain a nonempty records array")
-    target = records[datetime.date.fromisoformat(TODAY).toordinal() % len(records)]
+    if directory["schema_version"] != "3.0" or not directory["venues"]:
+        raise RuntimeError(f"{VENUES.name} must be a nonempty Israel v3 directory")
+    config = directory["updater_configuration"]
+    now = dt.datetime.now(ZoneInfo(config["timezone"]))
+    today = now.date()
+    before = json.dumps(directory)
+    expire_listings(directory, today)
+    records = directory["venues"]
+    target = records[today.toordinal() % len(records)]
+    stale = stale_listings(directory, today)
+    events = directory["upcoming_events"]
+    due_events = [event for event in events if event["event_id"] in stale["named_event"]]
+    due = due_events[today.toordinal() % len(due_events)] if due_events else None
+    event_lead = f"{due['event_name']} {due['venue']} {due['date']}" if due else target["city_he"]
     queries = [
-        f"{target['name_he']} {target['city']} מוזיקה יוונית חיה הופעות {TODAY[:4]}",
-        f"טברנה יוונית {target['city']} הופעה חיה מוזיקה יוונית Greek dinner live shows {TODAY[:4]}",
+        f"{target['venue_name_he']} {target['city_he']} טברנה יוונית הופעה חיה זמרים {today.year}",
+        f"{event_lead} הופעות מוזיקה יוונית חיה Greek live shows {today.year}",
     ]
     evidence = []
     for query in queries:
@@ -76,20 +283,27 @@ def main():
         evidence.extend(search_web(query))
     published = []
     if len({item["host"] for item in evidence}) < 2:
-        warnings = ["Not enough independent web results; the Israel feed was left unchanged."]
+        warnings = ["Not enough independent web results; no research proposals published."]
     else:
-        identities = [{key: row[key] for key in ("name_en", "name_he", "city", "address")} for row in records]
-        inputs = {"selected_branch": target, "known_branches": identities, "evidence": evidence}
-        prompt = f"{INSTRUCTIONS.read_text(encoding='utf-8')}\n\nDATE: {TODAY}\n{json.dumps(inputs, ensure_ascii=False)}"
-        result = request_completion(prompt, ("patches", "additions"))
-        published, warnings = apply_verified(records, target, result, evidence)
-    if published:
-        directory["updated"] = TODAY
+        inputs = {
+            "updater_configuration": config, "selected_branch": target, "event_recheck": due,
+            "known_branches": [{key: row[key] for key in IDENTITY} for row in records],
+            "known_upcoming_events": events, "stale": stale, "evidence": evidence,
+        }
+        prompt = f"{INSTRUCTIONS.read_text(encoding='utf-8')}\n\nDATE: {today}\n{json.dumps(inputs, ensure_ascii=False)}"
+        result = request_completion(prompt, ("patches", "additions", "performers", "events"))
+        published, warnings = apply_verified(directory, target, result, evidence, today)
+    if json.dumps(directory) != before:
+        directory.setdefault("seed_generated_at", directory["generated_at"])
+        events.sort(key=lambda event: (event["date"], event["time"]))
+        directory.update(generated_at=now.isoformat(timespec="seconds"), venue_count=len(records),
+                         upcoming_event_count=len(events))
         VENUES.write_text(json.dumps(directory, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    report = {"checked": TODAY, "model": MODEL, "searchedBranch": target["id"],
-              "published": published, "warnings": warnings}
+    report = {"checked": str(today), "model": MODEL, "searchedBranch": target["id"],
+              "searchedEvent": due["event_id"] if due else None, "published": published,
+              "stale": stale_listings(directory, today), "warnings": warnings}
     REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    logger.info("Published %d Israel taverna changes; %d warnings", len(published), len(warnings))
+    logger.info("Published %d Israel changes; %d warnings", len(published), len(warnings))
 
 
 if __name__ == "__main__":

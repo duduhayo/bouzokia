@@ -1,204 +1,795 @@
 {
-  "updated": "2026-11-30",
-  "records": [
+  "schema_version": "3.0",
+  "dataset": "israel_live_greek_tavernas_and_performers",
+  "generated_at": "2026-11-30T16:01:00+02:00",
+  "language": "bilingual-he-en",
+  "scope": "Operating Israeli tavernas and Greek live-music venues, with recurring schedules, performer identity when published, and a separate list of dated Greek live events.",
+  "important_note": "Many tavernas publish the singer only in a weekly Instagram/Facebook story or booking post. Empty current_names means the venue is active but no dependable current performer name was found. previously_advertised_names must never be shown as the current lineup without a new dated post.",
+  "venue_count": 15,
+  "upcoming_event_count": 7,
+  "venues": [
     {
-      "id": "il-tav-001",
-      "name_en": "Greek Salon Jerusalem",
-      "name_he": "סלון יווני ירושלים",
-      "city": "Jerusalem",
-      "address": "4 David Remez St, First Station",
-      "phone": "03-385-0871",
-      "category": "Greek taverna / dinner & party",
-      "live_music": true,
-      "live_music_schedule": "Every evening; Friday lunch; Saturday night",
-      "kosher": "Yes, per operator",
-      "hours": {
-        "Sun-Wed": "18:00-23:30",
-        "Thu": "18:00-00:00",
-        "Fri": "12:00-15:30",
-        "Sat": "19:30-00:00"
-      },
+      "id": "il-live-tav-001",
+      "venue_name_he": "סלון יווני ירושלים",
+      "venue_name_en": "Greek Salon Jerusalem",
+      "city_he": "ירושלים",
+      "city_en": "Jerusalem",
       "status": "open",
-      "confidence": "high",
-      "latitude": 31.767239,
-      "longitude": 35.224655,
-      "website": "https://www.salonyevani.co.il/en/jerusalem",
+      "recurring_schedule": [
+        {
+          "days": [
+            "Sunday",
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Saturday"
+          ],
+          "time_label": "evening",
+          "pattern": "weekly"
+        },
+        {
+          "days": [
+            "Friday"
+          ],
+          "time_label": "lunch",
+          "pattern": "weekly"
+        }
+      ],
+      "performers": {
+        "booking_model": "rotating_cast",
+        "current_names": [],
+        "names_published": false,
+        "display_text_he": "זמרים ונגנים מתחלפים בכל ערב",
+        "display_text_en": "Rotating singers and musicians every evening"
+      },
+      "schedule_text_he": "הופעה חיה בכל ערב, שישי בצהריים ומוצאי שבת.",
+      "schedule_text_en": "Live singers and musicians every evening, Friday lunch and Saturday night.",
+      "verification": {
+        "schedule_confidence": "high",
+        "performer_confidence": "unknown-until-daily-lineup",
+        "checked_at": "2026-11-30",
+        "source_updated_at": "2026-09-03"
+      },
       "source_urls": [
         "https://www.salonyevani.co.il/en/jerusalem",
-        "https://www.firststation.co.il/restaurants-shops/salonyevani/",
         "https://livejlm.com/food/%D7%A1%D7%9C%D7%95%D7%9F-%D7%99%D7%95%D7%95%D7%A0%D7%99-%D7%94%D7%AA%D7%97%D7%A0%D7%94-%D7%94%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%94"
       ]
     },
     {
-      "id": "il-tav-002",
-      "name_en": "Greek Salon Herzliya",
-      "name_he": "סלון יווני הרצליה",
-      "city": "Herzliya",
-      "address": "60 Eli Landau St, Daniel Hotel",
-      "phone": "03-385-0872",
-      "category": "Greek taverna / dinner & party",
-      "live_music": true,
-      "live_music_schedule": "Dinner & Party nightly",
-      "kosher": "Yes, per operator",
-      "hours": {
-        "Sun-Wed": "18:00-23:30",
-        "Thu": "18:00-00:00",
-        "Fri": "12:00-15:30",
-        "Sat": "19:30-00:00"
-      },
+      "id": "il-live-tav-002",
+      "venue_name_he": "סלון יווני הרצליה",
+      "venue_name_en": "Greek Salon Herzliya",
+      "city_he": "הרצליה",
+      "city_en": "Herzliya",
       "status": "open",
-      "confidence": "high",
-      "latitude": 32.171463,
-      "longitude": 34.80043,
-      "website": "https://www.salonyevani.co.il/en/herzliya",
+      "recurring_schedule": [
+        {
+          "days": [
+            "Sunday",
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Saturday"
+          ],
+          "time_label": "evening",
+          "pattern": "weekly"
+        },
+        {
+          "days": [
+            "Friday"
+          ],
+          "time_label": "lunch",
+          "pattern": "weekly"
+        }
+      ],
+      "performers": {
+        "booking_model": "rotating_cast",
+        "current_names": [],
+        "names_published": false,
+        "display_text_he": "זמרים ונגנים מתחלפים",
+        "display_text_en": "Rotating singers and musicians"
+      },
+      "schedule_text_he": "Dinner & Party עם מוזיקה חיה בכל ערב ושישי בצהריים.",
+      "schedule_text_en": "Dinner & Party with live music nightly and Friday lunch.",
+      "verification": {
+        "schedule_confidence": "high",
+        "performer_confidence": "unknown-until-daily-lineup",
+        "checked_at": "2026-11-30"
+      },
       "source_urls": [
         "https://www.salonyevani.co.il/en/herzliya"
       ]
     },
     {
-      "id": "il-tav-003",
-      "name_en": "Greek Salon Rishon LeZion",
-      "name_he": "סלון יווני על האגם",
-      "city": "Rishon LeZion",
-      "address": "4 HaMea VeEsrim St, Planet complex",
-      "phone": "03-385-0873",
-      "category": "Greek taverna / dinner & party",
-      "live_music": true,
-      "live_music_schedule": "Every evening; Friday lunch; Saturday night",
-      "kosher": "Yes, per operator",
-      "hours": {
-        "Sun-Thu": "18:00-23:00",
-        "Fri": "11:00-15:30",
-        "Sat": "20:00-00:00"
-      },
+      "id": "il-live-tav-003",
+      "venue_name_he": "סלון יווני ראשון לציון",
+      "venue_name_en": "Greek Salon Rishon LeZion",
+      "city_he": "ראשון לציון",
+      "city_en": "Rishon LeZion",
       "status": "open",
-      "confidence": "high",
-      "latitude": 31.979544,
-      "longitude": 34.747387,
-      "website": "https://www.salonyevani.co.il/en/rishon-lezion",
+      "recurring_schedule": [
+        {
+          "days": [
+            "Sunday",
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Saturday"
+          ],
+          "time_label": "evening",
+          "pattern": "weekly"
+        },
+        {
+          "days": [
+            "Friday"
+          ],
+          "time_label": "lunch",
+          "pattern": "weekly"
+        }
+      ],
+      "performers": {
+        "booking_model": "rotating_cast",
+        "current_names": [],
+        "names_published": false,
+        "display_text_he": "זמרים ונגנים מתחלפים, כולל אורחים מיוון",
+        "display_text_en": "Rotating singers and musicians, including guests from Greece"
+      },
+      "schedule_text_he": "הופעות חיות כל ערב ושישי בצהריים.",
+      "schedule_text_en": "Live performances every evening and Friday lunch.",
+      "verification": {
+        "schedule_confidence": "high",
+        "performer_confidence": "unknown-until-daily-lineup",
+        "checked_at": "2026-11-30"
+      },
       "source_urls": [
-        "https://www.salonyevani.co.il/en/rishon-lezion",
-        "https://easy.co.il/page/10138535"
+        "https://www.salonyevani.co.il/rishon-lezion"
       ]
     },
     {
-      "id": "il-tav-004",
-      "name_en": "Greek Salon Zichron Yaakov",
-      "name_he": "סלון יווני זכרון יעקב",
-      "city": "Zichron Yaakov",
-      "address": "Mall Zichron Yaakov",
-      "phone": "03-385-0874",
-      "category": "Greek taverna / dinner & party",
-      "live_music": true,
-      "live_music_schedule": "Every evening; Friday lunch; Saturday night",
-      "kosher": "Yes, per operator",
-      "hours": {
-        "Sun-Wed": "18:00-23:30",
-        "Thu": "18:00-00:00",
-        "Fri": "12:00-15:30",
-        "Sat": "19:30-00:00"
-      },
+      "id": "il-live-tav-004",
+      "venue_name_he": "סלון יווני זכרון יעקב",
+      "venue_name_en": "Greek Salon Zichron Yaakov",
+      "city_he": "זכרון יעקב",
+      "city_en": "Zichron Yaakov",
       "status": "open",
-      "confidence": "high",
-      "website": "https://www.salonyevani.co.il/en/zichron-yaakov",
+      "recurring_schedule": [
+        {
+          "days": [
+            "Sunday",
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Saturday"
+          ],
+          "time_label": "evening",
+          "pattern": "weekly"
+        },
+        {
+          "days": [
+            "Friday"
+          ],
+          "time_label": "lunch",
+          "pattern": "weekly"
+        }
+      ],
+      "performers": {
+        "booking_model": "rotating_cast",
+        "current_names": [],
+        "names_published": false,
+        "display_text_he": "זמרים ונגנים מתחלפים",
+        "display_text_en": "Rotating singers and musicians"
+      },
+      "schedule_text_he": "Dinner & Party בכל ערב, שישי בצהריים ומוצאי שבת.",
+      "schedule_text_en": "Dinner & Party nightly, Friday lunch and Saturday night.",
+      "verification": {
+        "schedule_confidence": "high",
+        "performer_confidence": "unknown-until-daily-lineup",
+        "checked_at": "2026-11-30"
+      },
       "source_urls": [
         "https://www.salonyevani.co.il/en/zichron-yaakov"
       ]
     },
     {
-      "id": "il-tav-005",
-      "name_en": "Greek Salon Savyon Junction",
-      "name_he": "סלון יווני צומת סביון",
-      "city": "Or Yehuda",
-      "address": "6 Carmel St",
-      "phone": "03-385-0872",
-      "category": "Greek taverna / dinner & party",
-      "live_music": true,
-      "live_music_schedule": "Nightly Dinner & Party",
-      "kosher": "Yes, per operator",
-      "hours": {
-        "Sun-Thu": "18:00-23:30",
-        "Fri": "18:00-00:00",
-        "Sat": "17:15-00:00"
-      },
+      "id": "il-live-tav-005",
+      "venue_name_he": "סלון יווני צומת סביון",
+      "venue_name_en": "Greek Salon Savyon Junction",
+      "city_he": "אור יהודה",
+      "city_en": "Or Yehuda",
       "status": "open",
-      "confidence": "high",
-      "website": "https://www.salonyevani.co.il/en",
+      "recurring_schedule": [
+        {
+          "days": [
+            "Sunday",
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Saturday"
+          ],
+          "time_label": "evening",
+          "pattern": "weekly"
+        },
+        {
+          "days": [
+            "Friday"
+          ],
+          "time_label": "lunch",
+          "pattern": "weekly"
+        }
+      ],
+      "performers": {
+        "booking_model": "rotating_cast",
+        "current_names": [],
+        "names_published": false,
+        "display_text_he": "זמרים ונגנים מתחלפים",
+        "display_text_en": "Rotating singers and musicians"
+      },
+      "schedule_text_he": "Dinner & Party עם מוזיקה יוונית חיה.",
+      "schedule_text_en": "Dinner & Party with live Greek music.",
+      "verification": {
+        "schedule_confidence": "high",
+        "performer_confidence": "unknown-until-daily-lineup",
+        "checked_at": "2026-11-30"
+      },
       "source_urls": [
-        "https://www.salonyevani.co.il/en",
-        "https://easy.co.il/page/10164931"
+        "https://www.salonyevani.co.il/en"
       ]
     },
     {
-      "id": "il-tav-007",
-      "name_en": "Greco Bouzoukia Herzliya",
-      "name_he": "גרקו בוזוקיה הרצליה",
-      "city": "Herzliya",
-      "address": "9 Abba Even Blvd",
-      "phone": "09-740-4747",
-      "category": "Greek restaurant / bouzoukia",
-      "live_music": true,
-      "live_music_schedule": "Live music from Greece, Sun-Fri per operator",
-      "kosher": "Not stated on branch page",
-      "hours": {
-        "Daily": "11:00-00:00"
-      },
+      "id": "il-live-tav-006",
+      "venue_name_he": "סלון יווני ים המלח",
+      "venue_name_en": "Greek Salon Dead Sea",
+      "city_he": "ים המלח",
+      "city_en": "Dead Sea",
       "status": "open",
-      "confidence": "high",
-      "latitude": 32.162483,
-      "longitude": 34.8086,
-      "website": "https://en.greco.co.il/",
+      "recurring_schedule": [
+        {
+          "days": [
+            "Sunday",
+            "Monday",
+            "Tuesday",
+            "Wednesday"
+          ],
+          "time_label": "18:00-23:30",
+          "pattern": "weekly"
+        },
+        {
+          "days": [
+            "Thursday"
+          ],
+          "time_label": "18:00-00:00",
+          "pattern": "weekly"
+        },
+        {
+          "days": [
+            "Friday"
+          ],
+          "time_label": "12:00-16:00",
+          "pattern": "weekly"
+        },
+        {
+          "days": [
+            "Saturday"
+          ],
+          "time_label": "after Shabbat-00:00",
+          "pattern": "weekly"
+        }
+      ],
+      "performers": {
+        "booking_model": "rotating_cast",
+        "current_names": [],
+        "names_published": false,
+        "display_text_he": "מוזיקה חיה והופעות מתחלפות",
+        "display_text_en": "Rotating live music and performances"
+      },
+      "schedule_text_he": "סניף חדש עם Dinner & Party, מוזיקה חיה והופעות.",
+      "schedule_text_en": "New branch with Dinner & Party, live music and performances.",
+      "verification": {
+        "schedule_confidence": "medium-high",
+        "performer_confidence": "unknown-until-daily-lineup",
+        "checked_at": "2026-11-30",
+        "source_updated_at": "2026-11-26"
+      },
+      "source_urls": [
+        "https://www.israelhayom.co.il/food/food-news/article/21931284"
+      ]
+    },
+    {
+      "id": "il-live-tav-007",
+      "venue_name_he": "גרקו בוזוקיה הרצליה",
+      "venue_name_en": "Greco Bouzoukia Herzliya",
+      "city_he": "הרצליה",
+      "city_en": "Herzliya",
+      "status": "open",
+      "recurring_schedule": [
+        {
+          "days": [
+            "Sunday",
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "time_label": "not published",
+          "pattern": "programme-dependent"
+        }
+      ],
+      "performers": {
+        "booking_model": "guest_artists",
+        "current_names": [],
+        "names_published": false,
+        "display_text_he": "אמנים אורחים מיוון; שמות ושעות משתנים",
+        "display_text_en": "Guest artists from Greece; names and times vary"
+      },
+      "schedule_text_he": "המפעיל מפרסם הופעות חיות ראשון–שישי; יש לבדוק את האמן היומי.",
+      "schedule_text_en": "Operator advertises live shows Sunday-Friday; check the daily performer.",
+      "verification": {
+        "schedule_confidence": "medium-high",
+        "performer_confidence": "unknown-until-event-post",
+        "checked_at": "2026-11-30"
+      },
       "source_urls": [
         "https://en.greco.co.il/",
         "https://en.greco.co.il/Orders"
       ]
     },
     {
-      "id": "il-tav-009",
-      "name_en": "Momen Taverna",
-      "name_he": "טברנה מומן",
-      "city": "Tel Aviv-Yafo",
-      "address": "3 Rabbi Hanina St",
-      "phone": "053-341-9505",
-      "category": "Greek taverna",
-      "live_music": true,
-      "live_music_schedule": "Bouzouki performances; specific nights vary",
-      "kosher": "No",
-      "hours": {
-        "Mon-Thu": "17:00-00:00",
-        "Fri": "11:00-18:00",
-        "Sun-Sat": "Closed per current listing"
-      },
+      "id": "il-live-tav-008",
+      "venue_name_he": "יאסו",
+      "venue_name_en": "Yassou",
+      "city_he": "תל אביב-יפו",
+      "city_en": "Tel Aviv-Yafo",
       "status": "open",
-      "confidence": "high",
-      "website": "https://easy.co.il/en/page/10166974",
+      "recurring_schedule": [
+        {
+          "days": [
+            "Sunday"
+          ],
+          "time_label": "evening",
+          "pattern": "weekly"
+        },
+        {
+          "days": [
+            "Friday"
+          ],
+          "time_label": "lunch",
+          "pattern": "weekly"
+        }
+      ],
+      "performers": {
+        "booking_model": "rotating_singer",
+        "current_names": [],
+        "names_published": false,
+        "display_text_he": "זמר יווני מתחלף",
+        "display_text_en": "Rotating Greek singer"
+      },
+      "schedule_text_he": "זמר יווני חי בכל ראשון בערב ובשישי בצהריים.",
+      "schedule_text_en": "Live Greek singer every Sunday evening and Friday lunch.",
+      "verification": {
+        "schedule_confidence": "high",
+        "performer_confidence": "unknown-until-weekly-post",
+        "checked_at": "2026-11-30",
+        "source_updated_at": "2026-10-13"
+      },
+      "source_urls": [
+        "https://www.israel.com/he/businesses/tel-aviv/restaurants/yassou"
+      ]
+    },
+    {
+      "id": "il-live-tav-009",
+      "venue_name_he": "המעיין בית הבירה",
+      "venue_name_en": "HaMaayan Beit HaBira",
+      "city_he": "חולון",
+      "city_en": "Holon",
+      "status": "open",
+      "recurring_schedule": [
+        {
+          "days": [
+            "Tuesday",
+            "Thursday",
+            "Saturday"
+          ],
+          "time_label": "evening",
+          "pattern": "usually weekly"
+        }
+      ],
+      "performers": {
+        "booking_model": "rotating_singers_and_bouzouki",
+        "current_names": [],
+        "previously_advertised_names": [
+          "דורון הנסיך",
+          "קוסטה",
+          "ארינדה דימה"
+        ],
+        "names_published": false,
+        "display_text_he": "זמרים מהארץ ומיוון ונגני בוזוקי מתחלפים",
+        "display_text_en": "Rotating singers from Israel and Greece with bouzouki players"
+      },
+      "schedule_text_he": "ערבים יווניים בדרך כלל בשלישי, חמישי ומוצאי שבת.",
+      "schedule_text_en": "Greek live evenings usually Tuesday, Thursday and Saturday night.",
+      "verification": {
+        "schedule_confidence": "high",
+        "performer_confidence": "historical-names-only",
+        "checked_at": "2026-11-30",
+        "source_updated_at": "2026-11-05"
+      },
+      "source_urls": [
+        "https://ontopo.com/magazine/news/hamaayan-beit-habira-greek-taverna-holon/",
+        "https://seato.ai/he/il/restaurant/hmaayan"
+      ]
+    },
+    {
+      "id": "il-live-tav-010",
+      "venue_name_he": "ניקוס טברנה",
+      "venue_name_en": "Nikos Taverna",
+      "city_he": "אשקלון",
+      "city_en": "Ashkelon",
+      "status": "open",
+      "recurring_schedule": [
+        {
+          "days": [
+            "Wednesday"
+          ],
+          "time_label": "from 21:00",
+          "pattern": "weekly"
+        },
+        {
+          "days": [
+            "Friday"
+          ],
+          "time_label": "09:00-16:00",
+          "pattern": "weekly"
+        }
+      ],
+      "performers": {
+        "booking_model": "rotating_greek_singer",
+        "current_names": [],
+        "names_published": false,
+        "display_text_he": "זמר או זמרת יוונים ונגנים מתחלפים",
+        "display_text_en": "Rotating Greek singer with musicians"
+      },
+      "schedule_text_he": "רביעי ערב טברנה עם זמר/ת יווני/ת ונגנים; שישי קבלת שבת עם DJ וזמר/ת יווני/ת.",
+      "schedule_text_en": "Wednesday taverna night with a Greek singer and musicians; Friday reception with DJ and Greek singer.",
+      "verification": {
+        "schedule_confidence": "high",
+        "performer_confidence": "unknown-until-weekly-post",
+        "checked_at": "2026-11-30",
+        "source_updated_at": "2026-10-13"
+      },
+      "source_urls": [
+        "https://www.israel.com/he/businesses/ashkelon/restaurants/nikos-ashkelon"
+      ]
+    },
+    {
+      "id": "il-live-tav-011",
+      "venue_name_he": "פדרו",
+      "venue_name_en": "Pedro",
+      "city_he": "אילת",
+      "city_en": "Eilat",
+      "status": "open",
+      "recurring_schedule": [
+        {
+          "days": [
+            "Wednesday"
+          ],
+          "time_label": "evening",
+          "pattern": "weekly"
+        }
+      ],
+      "performers": {
+        "booking_model": "bouzouki_players",
+        "current_names": [],
+        "names_published": false,
+        "display_text_he": "נגני בוזוקי; שמות לא פורסמו",
+        "display_text_en": "Bouzouki players; names not published"
+      },
+      "schedule_text_he": "ערב דייגים יווני בכל רביעי עם נגני בוזוקי.",
+      "schedule_text_en": "Wednesday Fishermen's Night with live bouzouki players.",
+      "verification": {
+        "schedule_confidence": "high",
+        "performer_confidence": "names-not-published",
+        "checked_at": "2026-11-30"
+      },
+      "source_urls": [
+        "https://www.pedro.co.il/greek-night"
+      ]
+    },
+    {
+      "id": "il-live-tav-012",
+      "venue_name_he": "B12 Prime",
+      "venue_name_en": "B12 Prime",
+      "city_he": "ראש העין",
+      "city_en": "Rosh HaAyin",
+      "status": "open",
+      "recurring_schedule": [
+        {
+          "days": [
+            "Monday"
+          ],
+          "time_label": "evening",
+          "pattern": "weekly"
+        }
+      ],
+      "performers": {
+        "booking_model": "event_based",
+        "current_names": [],
+        "previously_advertised_names": [
+          "איילת דודיק"
+        ],
+        "names_published": false,
+        "display_text_he": "ערב יווני קבוע; הופעה חיה אינה מובטחת בכל שבוע",
+        "display_text_en": "Weekly Greek night; live singer not guaranteed every week"
+      },
+      "schedule_text_he": "ערב יווני בכל שני; יש לאמת אם באותו שבוע יש זמר/ת חי/ה.",
+      "schedule_text_en": "Greek evening every Monday; verify whether that week includes a live singer.",
+      "verification": {
+        "schedule_confidence": "medium",
+        "performer_confidence": "historical-name-only",
+        "checked_at": "2026-11-30"
+      },
+      "source_urls": [
+        "https://b12prime.co.il/event/%D7%A2%D7%A8%D7%91-%D7%99%D7%95%D7%95%D7%A0%D7%99/"
+      ]
+    },
+    {
+      "id": "il-live-tav-013",
+      "venue_name_he": "מומן טברנה",
+      "venue_name_en": "Momen Taverna",
+      "city_he": "תל אביב-יפו",
+      "city_en": "Tel Aviv-Yafo",
+      "status": "open",
+      "recurring_schedule": [
+        {
+          "days": [],
+          "time_label": "not published",
+          "pattern": "variable"
+        }
+      ],
+      "performers": {
+        "booking_model": "bouzouki_performances",
+        "current_names": [],
+        "names_published": false,
+        "display_text_he": "הופעות בוזוקי; אין לוח שמות אמין",
+        "display_text_en": "Bouzouki performances; no reliable artist schedule found"
+      },
+      "schedule_text_he": "הופעות בוזוקי מפורסמות, אך אין יום ושמות קבועים מאומתים.",
+      "schedule_text_en": "Bouzouki shows are advertised, but no verified recurring day or names were found.",
+      "verification": {
+        "schedule_confidence": "medium-low",
+        "performer_confidence": "unknown",
+        "checked_at": "2026-11-30"
+      },
       "source_urls": [
         "https://easy.co.il/en/page/10166974"
       ]
     },
     {
-      "id": "il-tav-012",
-      "name_en": "HaMaayan Beer House",
-      "name_he": "המעיין בית הבירה",
-      "city": "Holon",
-      "address": "2 Sokolov St",
-      "phone": "050-684-5244",
-      "category": "Greek taverna / beer house",
-      "live_music": true,
-      "live_music_schedule": "Usually Tue, Thu and Saturday night",
-      "kosher": "Not confirmed",
-      "hours": {
-        "Sun-Wed": "19:00-00:00",
-        "Thu": "19:00-01:00",
-        "Fri": "Closed",
-        "Sat": "19:00-00:00"
-      },
+      "id": "il-live-tav-014",
+      "venue_name_he": "OIA",
+      "venue_name_en": "OIA",
+      "city_he": "אשדוד",
+      "city_en": "Ashdod",
       "status": "open",
-      "confidence": "medium",
-      "website": "https://seato.ai/he/il/restaurant/hmaayan",
+      "recurring_schedule": [
+        {
+          "days": [
+            "Thursday"
+          ],
+          "time_label": "around 21:30 when scheduled",
+          "pattern": "event-based"
+        }
+      ],
+      "performers": {
+        "booking_model": "event_based",
+        "current_names": [],
+        "previously_advertised_names": [
+          "ניסים קדוש"
+        ],
+        "names_published": false,
+        "display_text_he": "אמנים מתחלפים; ניסים קדוש פורסם באירוע קודם",
+        "display_text_en": "Rotating artists; Nissim Kadosh was advertised for a previous event"
+      },
+      "schedule_text_he": "פורסמו ערבי טברנה בחמישי, אבל אין הוכחה לליין שבועי קבוע.",
+      "schedule_text_en": "Thursday taverna nights have been advertised, but a permanent weekly line was not verified.",
+      "verification": {
+        "schedule_confidence": "medium-low",
+        "performer_confidence": "historical-name-only",
+        "checked_at": "2026-11-30"
+      },
       "source_urls": [
-        "https://seato.ai/he/il/restaurant/hmaayan"
+        "https://www.findglocal.com/IL/Ashdod/128565247000509/OIA-%D7%9E%D7%A1%D7%A2%D7%93%D7%94-%D7%99%D7%95%D7%95%D7%A0%D7%99%D7%AA"
+      ]
+    },
+    {
+      "id": "il-live-tav-015",
+      "venue_name_he": "טברנה בר שער העמקים",
+      "venue_name_en": "Taverna Bar Shaar HaAmakim",
+      "city_he": "שער העמקים",
+      "city_en": "Shaar HaAmakim",
+      "status": "open",
+      "recurring_schedule": [
+        {
+          "days": [
+            "Thursday"
+          ],
+          "time_label": "19:00-22:30",
+          "pattern": "venue weekly; performances variable"
+        }
+      ],
+      "performers": {
+        "booking_model": "event_based",
+        "current_names": [],
+        "names_published": false,
+        "display_text_he": "אמנים מקומיים מתחלפים; אין לוח שמות קבוע",
+        "display_text_en": "Rotating local performers; no fixed artist calendar"
+      },
+      "schedule_text_he": "פתוח בחמישי ומארח הופעות מפעם לפעם; יש לבדוק אירוע ספציפי.",
+      "schedule_text_en": "Open Thursday and hosts live music occasionally; verify the specific event.",
+      "verification": {
+        "schedule_confidence": "medium-low",
+        "performer_confidence": "unknown",
+        "checked_at": "2026-11-30"
+      },
+      "source_urls": [
+        "https://zips.co.il/%D7%A2%D7%A1%D7%A7%D7%99%D7%9D/%D7%A9%D7%A2%D7%A8-%D7%94%D7%A2%D7%9E%D7%A7%D7%99%D7%9D/%D7%9E%D7%A1%D7%A2%D7%93%D7%95%D7%AA/2854/%D7%98%D7%91%D7%A8%D7%A0%D7%94-%D7%91%D7%A8-%D7%A9%D7%A2%D7%A8-%D7%94%D7%A2%D7%9E%D7%A7%D7%99%D7%9D"
       ]
     }
-  ]
+  ],
+  "upcoming_events": [
+    {
+      "event_id": "il-gr-evt-2026-12-04-trio-athina",
+      "event_name": "TRIO ATHINA – Greek-Israeli Taverna",
+      "date": "2026-12-04",
+      "time": "14:00",
+      "venue": "Zappa Herzliya",
+      "city": "Herzliya",
+      "artists": [
+        "Notis Chaliotis",
+        "Eleni Strati",
+        "Almog Look"
+      ],
+      "event_type": "ticketed Greek live show",
+      "status": "scheduled",
+      "source_url": "https://www.zappa-club.co.il/eventseries/trio-athina-3680469/"
+    },
+    {
+      "event_id": "il-gr-evt-2026-12-16-glykeria",
+      "event_name": "Glykeria – 40 years of Magical Nights",
+      "date": "2026-12-16",
+      "time": "21:30",
+      "venue": "UPTOWN",
+      "city": "Tel Aviv-Yafo",
+      "artists": [
+        "Glykeria"
+      ],
+      "event_type": "ticketed Greek concert",
+      "status": "scheduled",
+      "source_url": "https://www.ogo.co.il/he/event/il/tel-aviv/2026/12/16/glikeri-performing-t-uptown-nTKyK4uVentf58z7AZTHZK"
+    },
+    {
+      "event_id": "il-gr-evt-2026-12-17-glykeria-yoav",
+      "event_name": "Greek night at Dan Jerusalem",
+      "date": "2026-12-17",
+      "time": "evening",
+      "venue": "Dan Jerusalem Hotel",
+      "city": "Jerusalem",
+      "artists": [
+        "Glykeria",
+        "Yoav Yitzhak"
+      ],
+      "event_type": "hotel package with Greek dinner and live show",
+      "status": "scheduled",
+      "price_notes": "e-dan package: ₪1,497 single; ₪1,702 couple",
+      "source_url": "https://israeling.co.il/jerusalem-vacay/hotels-jlm/dan-jerusalem-greek-night-glykeria-2026/"
+    },
+    {
+      "event_id": "il-gr-evt-2026-12-17-trio-athina",
+      "event_name": "TRIO ATHINA – Greek-Israeli Taverna",
+      "date": "2026-12-17",
+      "time": "21:30",
+      "venue": "Zappa Haifa",
+      "city": "Haifa",
+      "artists": [
+        "Notis Chaliotis",
+        "Eleni Strati",
+        "Almog Look"
+      ],
+      "event_type": "ticketed Greek live show",
+      "status": "scheduled",
+      "price_notes": "₪124-₪139",
+      "source_url": "https://muzi.co.il/event/trio-athina/"
+    },
+    {
+      "event_id": "il-gr-evt-2026-12-18-amir-schreiber",
+      "event_name": "Amir Schreiber and the Greek Groove",
+      "date": "2026-12-18",
+      "time": "12:00-14:00",
+      "venue": "Music Square",
+      "city": "Jerusalem",
+      "artists": [
+        "Amir Schreiber",
+        "Yuval Meiri",
+        "Nissan Levy"
+      ],
+      "event_type": "Greek and Gypsy live show",
+      "status": "scheduled",
+      "source_url": "https://livejlm.com/events/כיכר-המוזיקה-אמיר-שרייבר-והגרוב-ביווני-2026-12-18-1200"
+    },
+    {
+      "event_id": "il-gr-evt-2026-12-21-amir-schreiber",
+      "event_name": "Amir Schreiber and the Greek Groove",
+      "date": "2026-12-21",
+      "time": "20:00",
+      "venue": "Music Square",
+      "city": "Jerusalem",
+      "artists": [
+        "Amir Schreiber",
+        "Yuval Meiri",
+        "Nissan Levy"
+      ],
+      "event_type": "Greek and Gypsy live show",
+      "status": "scheduled",
+      "source_url": "https://www.makore.co.il/event/%D7%90%D7%9E%D7%99%D7%A8-%D7%A9%D7%A8%D7%99%D7%99%D7%91%D7%A8-%D7%95%D7%94%D7%92%D7%A8%D7%95%D7%91-%D7%91%D7%99%D7%95%D7%95%D7%A0%D7%99--7caec70d"
+    },
+    {
+      "event_id": "il-gr-evt-2027-01-07-trio-athina",
+      "event_name": "TRIO ATHINA – Greek-Israeli Taverna",
+      "date": "2027-01-07",
+      "time": "21:30",
+      "venue": "Zappa Jerusalem",
+      "city": "Jerusalem",
+      "artists": [
+        "Notis Chaliotis",
+        "Eleni Strati",
+        "Almog Look"
+      ],
+      "event_type": "ticketed Greek live show",
+      "status": "scheduled",
+      "source_url": "https://www.zappa-club.co.il/eventseries/trio-athina-3680469/"
+    }
+  ],
+  "updater_configuration": {
+    "run_frequency": "daily",
+    "timezone": "Asia/Jerusalem",
+    "primary_goal": "Update current singer names and dated performances without inventing lineups.",
+    "required_fields_for_named_performer": [
+      "performer_name",
+      "event_date_or_explicit_recurring_day",
+      "source_url",
+      "source_post_date"
+    ],
+    "source_priority": [
+      "official venue website",
+      "official venue Instagram/Facebook post",
+      "official artist page",
+      "official ticket seller",
+      "current local guide",
+      "directory/aggregator"
+    ],
+    "artist_name_rules": [
+      "Set performers.current_names only from a dated source that clearly links the performer to the venue and a future date or current recurring programme.",
+      "Move expired names to performers.previously_advertised_names.",
+      "Never promote a historical artist name into current_names.",
+      "If only 'live singer' or 'artists from Greece' is published, leave current_names empty and preserve display_text.",
+      "Delete an upcoming event only after the date passes; keep it in event_history for 30 days."
+    ],
+    "stale_thresholds_days": {
+      "named_event": 2,
+      "recurring_schedule": 14,
+      "venue_open_status": 30
+    },
+    "manual_review_if": [
+      "venue closure",
+      "two sources disagree",
+      "artist appears only in an undated social post",
+      "event date changes",
+      "source page is older than event announcement"
+    ]
+  }
 }

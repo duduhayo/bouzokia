@@ -22,7 +22,10 @@
     <select class="sel" id="israel-city" aria-label="Israel city"><option value="">All cities</option></select>
   </div>
   <div class="summary" id="israel-summary" role="status"></div>
+  <h2>Israel live tavernas</h2>
   <div class="grid" id="israel-grid"></div>
+  <h2>Upcoming Greek live shows</h2>
+  <div class="grid" id="israel-events"></div>
 </section>
 </main><footer class="footer"><div class="wrap">Information changes quickly. Call the venue before booking flights, hotels, tables or tickets.</div></footer>
 <script>let day='All',city='All cities',status='All statuses',type='All types';
@@ -36,6 +39,7 @@ const israelQuery = document.querySelector('#israel-query');
 const israelCity = document.querySelector('#israel-city');
 const israelSummary = document.querySelector('#israel-summary');
 const israelGrid = document.querySelector('#israel-grid');
+const israelEvents = document.querySelector('#israel-events');
 let israelDirectory = null;
 let israelLoading = false;
 viewButtons.forEach(button => button.addEventListener('click', () => {
@@ -54,25 +58,57 @@ viewButtons.forEach(button => button.addEventListener('click', () => {
   render();
 }));
 const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
+const israelDate = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Asia/Jerusalem', year: 'numeric', month: '2-digit', day: '2-digit'
+});
+function jerusalemToday() {
+  const date = Object.fromEntries(israelDate.formatToParts(new Date()).map(({type, value}) => [type, value]));
+  return `${date.year}-${date.month}-${date.day}`;
+}
+function israelSource(url, label) {
+  return /^https?:\/\//i.test(url)
+    ? `<a class="source-link" href="${e(url)}" target="_blank" rel="noopener">${label} ↗</a>` : '';
+}
 function renderIsraelTavernas() {
   if (!israelDirectory) return;
   const q = israelQuery.value.trim().toLowerCase();
-  const {records, updated} = israelDirectory;
-  const matches = records.filter(record =>
-    (!israelCity.value || record.city === israelCity.value) &&
-    `${record.name_en} ${record.name_he} ${record.city} ${record.address}`.toLowerCase().includes(q)
+  const {venues, upcoming_events, generated_at} = israelDirectory;
+  const today = jerusalemToday();
+  const activeNames = venue => venue.performers.current_names.filter(entry => entry.valid_through >= today);
+  const matches = venues.filter(venue =>
+    (!israelCity.value || venue.city_en === israelCity.value) &&
+    [venue.venue_name_en, venue.venue_name_he, venue.city_en, venue.city_he,
+      ...activeNames(venue).map(entry => entry.performer_name)].join(' ').toLowerCase().includes(q)
   );
-  israelSummary.textContent = `Showing ${matches.length} of ${records.length} tavernas · seed dated ${updated}`;
-  israelGrid.innerHTML = matches.map(record => `<article class="card">
-    <h3>${e(record.name_en)} <span lang="he" dir="rtl">${e(record.name_he)}</span></h3>
-    <p class="area">${e(record.city)} · ${e(record.address)}</p>
-    <p><strong>Live shows:</strong> ${e(record.live_music_schedule)}</p>
-    <p><strong>Kashrut:</strong> ${e(record.kosher)}</p>
-    ${record.phone ? `<a class="source-link" href="tel:${e(record.phone.replace(/[^\d+]/g, ''))}">${e(record.phone)}</a>` : ''}
-    ${record.source_urls.filter(url => /^https?:\/\//i.test(url)).map((url, i) =>
-      `<a class="source-link" href="${e(url)}" target="_blank" rel="noopener">Source ${i + 1} ↗</a>`
-    ).join(' ')}
-  </article>`).join('') || '<p>No matching Israel tavernas.</p>';
+  const cityNames = new Map(venues.map(venue => [venue.city_en, venue.city_he]));
+  const shows = upcoming_events.filter(event => event.status === 'scheduled' && event.date >= today &&
+    (!israelCity.value || event.city === israelCity.value) &&
+    [event.event_name, event.venue, event.city, cityNames.get(event.city), ...event.artists]
+      .join(' ').toLowerCase().includes(q));
+  israelSummary.textContent = `Showing ${matches.length} of ${venues.length} tavernas and ${shows.length} upcoming shows · data dated ${generated_at.slice(0, 10)}`;
+  israelGrid.innerHTML = matches.map(venue => {
+    const lineup = activeNames(venue);
+    const performers = venue.performers;
+    return `<article class="card">
+      <h3>${e(venue.venue_name_en)} <span lang="he" dir="rtl">${e(venue.venue_name_he)}</span></h3>
+      <p class="area">${e(venue.city_en)} · <span lang="he" dir="rtl">${e(venue.city_he)}</span></p>
+      <p><strong>Live shows:</strong> ${e(venue.schedule_text_en)}</p>
+      <p lang="he" dir="rtl">${e(venue.schedule_text_he)}</p>
+      ${lineup.length ? `<p><strong>Announced performers:</strong> ${lineup.map(entry =>
+        `${e(entry.performer_name)} (${e(entry.event_date_or_explicit_recurring_day)})`).join(', ')}</p>`
+        : `<p>${performers.previously_advertised_names?.length ? '<strong>Performer notes (not a current lineup):</strong> ' : ''}
+          ${e(performers.display_text_en)} <span lang="he" dir="rtl">${e(performers.display_text_he)}</span></p>`}
+      ${venue.source_urls.map((url, i) => israelSource(url, `Source ${i + 1}`)).join(' ')}
+    </article>`;
+  }).join('') || '<p>No matching Israel tavernas.</p>';
+  israelEvents.innerHTML = shows.map(event => `<article class="card">
+    <h3>${e(event.event_name)}</h3>
+    <p class="area">${e(event.venue)} · ${e(event.city)}</p>
+    <p><strong>When:</strong> <time datetime="${e(event.date)}">${e(event.date)}</time> · ${e(event.time)}</p>
+    <p><strong>Performers:</strong> ${e(event.artists.join(', '))}</p>
+    ${event.price_notes ? `<p>${e(event.price_notes)}</p>` : ''}
+    ${israelSource(event.source_url, 'Show details')}
+  </article>`).join('') || '<p>No matching upcoming Greek live shows.</p>';
 }
 async function loadIsraelTavernas() {
   if (israelDirectory || israelLoading) return;
@@ -82,11 +118,13 @@ async function loadIsraelTavernas() {
     const response = await fetch('./israel-tavernas.json');
     if (!response.ok) throw new Error(`israel-tavernas.json returned HTTP ${response.status}`);
     const directory = await response.json();
-    if (!Array.isArray(directory?.records) || typeof directory.updated !== 'string') {
+    if (directory?.schema_version !== '3.0' || !Array.isArray(directory.venues) ||
+        !Array.isArray(directory.upcoming_events) || typeof directory.generated_at !== 'string') {
       throw new Error('Invalid Israel taverna directory format');
     }
-    israelDirectory = {...directory, records: directory.records.filter(record => record.live_music === true)};
-    const cities = [...new Set(israelDirectory.records.map(record => record.city))].sort();
+    israelDirectory = directory;
+    const cities = [...new Set([...directory.venues.map(venue => venue.city_en),
+      ...directory.upcoming_events.filter(event => event.date >= jerusalemToday()).map(event => event.city)])].sort();
     israelCity.append(...cities.map(city => new Option(city, city)));
     renderIsraelTavernas();
   } catch (error) {
