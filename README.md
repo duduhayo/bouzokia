@@ -1,0 +1,11 @@
+# Greek Live Music daily updater — OpenRouter
+
+1. Sign up at https://openrouter.ai/ with a personal Google/email account. No organization is required.
+2. Create a key at https://openrouter.ai/settings/keys.
+3. Upload this project to a personal public GitHub repository.
+4. Add repository secret `OPENROUTER_API_KEY`.
+5. Run Actions > Daily venue update > Run workflow.
+6. Review `last-update.json`, especially `warnings`.
+7. Optional: enable GitHub Pages from main/root.
+
+The workflow uses `openrouter/free` once daily and keeps the existing site unchanged if fetching or inference fails.
