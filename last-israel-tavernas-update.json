@@ -4,10 +4,7 @@
   "searchedBranch": "il-tav-009",
   "published": [],
   "warnings": [
-    "No supplied evidence names Momen Taverna (il-tav-009) or documents an upcoming Greek live-music schedule at 3 Rabbi Hanina St, Tel Aviv-Yafo; the existing schedule was left unchanged.",
-    "The Jaffa Port Greek taverna items refer to event programming, including a past 13.6 event and an undated municipal article, not a permanent venue with a verifiable upcoming recurring show; no addition was made.",
-    "The Tel Aviv municipality 'צלילי קיץ 2026' item describes a July concert series at the Performing Arts Center plaza, not a permanent taverna venue.",
-    "The ogo.co.il snippet mentions generic live music in Tel Aviv but does not identify a Greek venue, performer, or address, so it cannot support a patch or addition.",
-    "The Salonyevani Zichron Yaakov page concerns an existing known branch, not the selected Tel Aviv branch, and cannot be used to update Momen Taverna."
+    "The live_music_schedule for Momen Taverna (il-tav-009) 'Bouzouki performances; specific nights vary' is not substantiated by two independent current sources in the evidence array. No evidence links documented Greek live performances to the branch's address at 3 Rabbi Hanina St, Tel Aviv-Yafo.",
+    "No new permanent Greek taverna venues with documented recurring live Greek music schedules were identified in Tel Aviv-Yafo from the provided evidence. All evidence items describe either one-time events, city-wide festivals, or venues not matching the permanent branch criteria, and none provide two independent citations with dates for a new addition."
   ]
 }

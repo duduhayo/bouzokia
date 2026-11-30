@@ -9,25 +9,26 @@
     "https://kleisetrapezi.gr/en/poli/athina/zontani-mousiki/"
   ],
   "sourceFailures": [],
-  "changedIds": [
-    8
-  ],
+  "changedIds": [],
   "addedIds": [],
   "warnings": [
-    "Sanremo Live: OutNow says closed and Petrelis left; Kleise Trapezi still lists a current Petrelis–Koletsa–Kyanos programme.",
-    "Theama Athens: Kleise Trapezi shows conflicting lineups (Melina Aslanidou in summary vs Andromachi/Eva Manta/Marilia/Charalampidis in events).",
-    "Cabana Live Stage: OutNow lists Kalidis–Volanis–Sereti opening 5 Dec; Kleise Trapezi lists Volanis–Sereti–Giannoulis and a separate Sunday programme. Cabana Live (id 45) appears to duplicate this venue.",
-    "YTON: OutNow shows opening 04/12 and Friday–Sunday; Kleise Trapezi lists Saturday–Sunday. Verify opening date and days.",
-    "COR Athens: OutNow labels expected; Kleise Trapezi lists temporarily closed.",
-    "Vox Athens: OutNow labels expected; Kleise Trapezi lists current Mastoras–Melisses event entries.",
-    "Akanthus Summer Club: OutNow closed list has Ακάνθους Stage Live; verify whether this is the same venue.",
-    "Empati North Live Stage: OutNow closed list conflicts with Kleise Trapezi current lineup.",
-    "Athinon Arena is listed separately from Kentro Athinon; do not merge.",
-    "NOX Athens: OutNow weekly still lists Theodoridou–Vandi while Kleise Trapezi says temporarily closed.",
-    "Can Can: OutNow closed list conflicts with Kleise Trapezi still listing it among bouzoukia.",
-    "Stou Thoma and Agioneri are listed as live music venues but current lineups/days are not published.",
-    "Mezzo Athens: not researched; daily search limit reached.",
-    "Autokinisi Club: not researched; daily search limit reached.",
+    "Sanremo Live: OutNow lists it closed, but Kleise Trapezi still shows a Fri–Sat lineup with Thanos Petrelis, Christina Koletsa and Kyriakos Kyanos.",
+    "YTON: OutNow weekly says opening 04/12 and Friday–Sunday; Kleise Trapezi says Sat–Sun. Verify opening date and days.",
+    "ANODOS: Kleise Trapezi lists it active Fri–Sat, while OutNow weekly still marks Kaiti Garbi–Nikiforos as expected.",
+    "VOX Athens: OutNow marks it expected, while Kleise Trapezi lists an active Fri–Sat lineup with Christos Mastoras and Melisses.",
+    "COR Athens: OutNow marks it expected, while Kleise Trapezi lists it among temporarily closed venues.",
+    "Empati North: Kleise Trapezi lists it active Fri–Sat, while OutNow places it in the closed list.",
+    "NOX Athens: Kleise Trapezi marks it temporarily closed, while OutNow weekly still lists Theodoridou–Vandi as open. Verify reopening.",
+    "Bodega: Kleise Trapezi lists Bodega Live in Peristeri & West with Triantafyllos and Nivo; existing listing has Christos Cholidis and NiVo. Confirm identity and lineup.",
+    "AYLA Thessaloniki: Kleise Trapezi lists Fri–Sat with Marianna Papamakariou; existing listing includes Wednesday and Nino/Theofanous. Verify Wednesday programme.",
+    "Cabana Live (id 45) appears to duplicate Cabana Live Stage (id 20); review for merge.",
+    "Élan and Ammos Live are listed as closed by OutNow but as summer venues by Kleise Trapezi; seasonal status needs review.",
+    "Athinon Arena was added as temporarily closed and must not be merged with Kentro Athinon.",
+    "11:11 Food & Music Experience appears in Kleise Trapezi live-music list; confirm whether it is the Piraeus venue and in scope.",
+    "Hotel 130 was not matched to Hotel Music Hall; no source evidence for Hotel 130.",
+    "Tokyo Theater: not researched; daily search limit reached.",
+    "Rox Music Hall: not researched; daily search limit reached.",
+    "Posidonio Music Hall: not researched; daily search limit reached.",
     "Romeo Club: not researched; daily search limit reached.",
     "Theama Athens: not researched; daily search limit reached.",
     "Cabana Live Stage: not researched; daily search limit reached.",
@@ -36,42 +37,31 @@
     "Kentro Athinon: not researched; daily search limit reached.",
     "Lohan Club Athens: not researched; daily search limit reached.",
     "Bodega: not researched; daily search limit reached.",
-    "Doors Live Art Kolonaki: not researched; daily search limit reached.",
+    "Empati North Live Stage: not researched; daily search limit reached.",
+    "Elan: not researched; daily search limit reached.",
+    "Doors Live Art: not researched; daily search limit reached.",
+    "Cozmo Athens Club: not researched; daily search limit reached.",
+    "Ammos Live: not researched; daily search limit reached.",
     "Simion Live Peiraias: not researched; daily search limit reached.",
-    "Botox Live Stage: not researched; daily search limit reached.",
     "Voodoo Club: not researched; daily search limit reached.",
     "COR Athens: not researched; daily search limit reached.",
     "Vox Athens: not researched; daily search limit reached.",
     "AYLA Thessaloniki: not researched; daily search limit reached.",
-    "Scorpios Studio Live: not researched; daily search limit reached.",
     "MonaLisa Music Hall: not researched; daily search limit reached.",
     "Etoile SKG: not researched; daily search limit reached.",
     "Ifigeneia Live Basement: not researched; daily search limit reached.",
     "Act One Live Clubbing: not researched; daily search limit reached.",
-    "Baraonda Music Hall: not researched; daily search limit reached.",
-    "Chalet Politeia: not researched; daily search limit reached.",
-    "Anefani Athens: not researched; daily search limit reached.",
-    "Odos Lysiou: not researched; daily search limit reached.",
-    "Spangos: not researched; daily search limit reached.",
-    "Ellados Eikones Alimos: not researched; daily search limit reached.",
-    "Cabare Club Ladadika: not researched; daily search limit reached.",
     "Athinon Arena: not researched; daily search limit reached.",
-    "Stou Thoma: not researched; daily search limit reached.",
-    "Agioneri Mezedotechneio: not researched; daily search limit reached.",
-    "Sanremo Live: proposed change 'status': 'Needs confirmation' is a meta-status without modifying artists/days/price; evidence shows venue open with 2026–2027 line-up, but change itself is not a substantive data update.",
-    "Enastron: proposed changes add Giannis Fakinos to artists and update price to €200/4 with student €190; no evidence names Fakinos; price not supported by any evidence excerpt (athens24 agenda and instagram post Nov 2026 mention artists/schedule but no price figures).",
-    "Votanikos: proposed change adds Tania Breazou to artists; no evidence mentions Breazou; only Giorgos Sabanis & Nikos Makropoulos supported by multiple sources.",
-    "Fantasia Live: proposed change adds Krystallia to artists; no evidence mentions Krystallia; u-pass.gr mentions Petros Iakovidis returning but not Krystallia or Kokkinou in the provided excerpt.",
-    "Tokyo Theater: proposed change updates price to €200/4; no evidence supports new price; ekratisi.com provides date 16/10/2026 but no price figure; previous price €160/4 established.",
-    "Rox Music Hall: proposed price 'From €160 / 4; student from €140' conflicts with glentzes.gr evidence showing student offer €120 / 6 for 2026–2027 season; simple bottle €160 matches but student price conflict unresolved.",
-    "Posidonio Music Hall: proposed change adds Haris Varthakouris to artists and updates price to €200/4; no evidence mentions Varthakouris; u-pass.gr states festive prices not announced; only Thodoris Ferris & Stella Kalli confirmed.",
+    "Baraonda Music Hall: not researched; daily search limit reached.",
+    "Cabare Club: not researched; daily search limit reached.",
+    "Sanremo Live: no proposed changes were submitted; evidence indicates the venue reopened for the 2026–2027 season with an opening on 24/10/2026, but athens24.gr dated 25 11 2026 reports Thanos Petrelis exited after three appearances and no new program has been announced.",
+    "Enastron: the proposed addition of Giannis Fakinos appears only in the venue's Facebook post dated 2026-10-07; the proposed price 'From €200 / 4; student from €190' is not evidenced by any source; athens24.com describes a different 2025 season premiere with Natasa Theodoridou & Sakis Rouvas.",
+    "Votanikos: the proposed addition of Tania Breazou is not supported; the official site votanikos.gr and event listings list only Giorgos Sabanis & Nikos Makropoulos for the 2026–2027 season.",
+    "Fantasia Live: the proposed addition of Krystallia is not supported; all evidence sources list only Petros Iakovidis & Elli Kokkinou for the 2026–2027 season.",
     "Sanremo Live: proposal not corroborated; left unchanged.",
     "Enastron: proposal not corroborated; left unchanged.",
     "Votanikos: proposal not corroborated; left unchanged.",
-    "Fantasia Live: proposal not corroborated; left unchanged.",
-    "Tokyo Theater: proposal not corroborated; left unchanged.",
-    "Rox Music Hall: proposal not corroborated; left unchanged.",
-    "Posidonio Music Hall: proposal not corroborated; left unchanged."
+    "Fantasia Live: proposal not corroborated; left unchanged."
   ],
   "research": [
     {
@@ -93,36 +83,7 @@
       "venue": "Fantasia Live",
       "checked": "2026-11-30",
       "citations": []
-    },
-    {
-      "venue": "Hotel Music Hall",
-      "checked": "2026-11-30",
-      "citations": [
-        {
-          "url": "https://u-pass.gr/en/bouzoukia/hotel-music-hall",
-          "quote": "The premiere, first announced for Friday 23 October, was finally moved to Sunday 25 October 2026 and sold out straight away."
-        },
-        {
-          "url": "https://www.facebook.com/jim.tsakiris/videos/%CE%BC%CE%B5%CE%B3%CE%AC%CE%BB%CE%B7-%CF%80%CF%81%CE%B5%CE%BC%CE%B9%CE%AD%CF%81%CE%B1-%CE%BA%CF%85%CF%81%CE%B9%CE%B1%CE%BA%CE%AE-25-%CE%BF%CE%BA%CF%84%CF%89%CE%B2%CF%81%CE%AF%CE%BF%CF%85-%CF%8C%CE%BB%CE%B1-%CE%AD%CF%84%CE%BF%CE%B9%CE%BC%CE%B1-%CE%B7-paola_official__-%CE%B1%CE%BD%CE%B5%CE%B2%CE%B1%CE%AF%CE%BD%CE%B5%CE%B9-%CF%83%CF%84%CE%B7/1147318630983693",
-          "quote": "Πάολα - Θυμός Live Hotel Music Hall Athens. Nov 13, 2026"
-        }
-      ]
-    },
-    {
-      "venue": "Tokyo Theater",
-      "checked": "2026-11-30",
-      "citations": []
-    },
-    {
-      "venue": "Rox Music Hall",
-      "checked": "2026-11-30",
-      "citations": []
-    },
-    {
-      "venue": "Posidonio Music Hall",
-      "checked": "2026-11-30",
-      "citations": []
     }
   ],
-  "dataSha256": "09a742e56bff96eb5e577f7403b7876725cdf9b5c78aa026faa3a67cda5d342f"
+  "dataSha256": "5665245898261d324fb3773473580f3be3a9c85c0a73a7fd320f82db28ce39cf"
 }
