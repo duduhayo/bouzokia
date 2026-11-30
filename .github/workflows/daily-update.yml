@@ -26,6 +26,7 @@ jobs:
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           OPENROUTER_MODEL: openrouter/free
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
         run: timeout --verbose --kill-after=10s 7m python -u update.py
       - name: Commit only when data changed
         run: |
