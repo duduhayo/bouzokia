@@ -11,6 +11,8 @@
 
 The workflow uses `openrouter/free` once daily and keeps the existing site unchanged if fetching or inference fails.
 
+Edit [updater-instructions.md](./updater-instructions.md) to change what the AI proposes and how it verifies evidence. Use the **Live Tavernas** header tab to see tavernas and meze venues with verified live shows. This view shares the directory's search, city, day, and status filters.
+
 The updater logs each source fetch and the start of OpenRouter inference. If it runs longer than seven minutes, the workflow stops it and skips the commit.
 
 The updater retries once if OpenRouter returns an empty or malformed completion. If the retry is also unusable, or OpenRouter reports an API error, the workflow fails without publishing.
