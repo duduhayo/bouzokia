@@ -6,21 +6,30 @@
 4. Add repository secret `OPENROUTER_API_KEY`.
 5. Get a [Tavily free-tier key](https://app.tavily.com/) and add repository secret `TAVILY_API_KEY`. Keep pay-as-you-go disabled to avoid charges.
 6. Run Actions > Daily venue update > Run workflow.
-7. Review `last-update.json`, especially `warnings` and `research` (source URLs, quoted evidence, and check dates).
+7. Review each agent's report for changes, quoted evidence, and warnings.
 8. Optional: enable GitHub Pages from main/root.
 
-The workflow uses `openrouter/free` once daily and keeps the existing site unchanged if fetching or inference fails.
+The daily workflow uses `openrouter/free` in three independent jobs. A single publishing job commits the successful outputs. A failed agent leaves its existing feed untouched and does not block the others.
 
-Edit [updater-instructions.md](./updater-instructions.md) to change what the AI proposes and how it verifies evidence. Use the **Live Tavernas** header tab to see tavernas and meze venues with verified live shows. This view shares the directory's search, city, day, and status filters.
+Each research agent owns one feed:
 
-The website and updater both use [venues.json](./venues.json). It contains `updated` (an ISO date) and `venues` (the array of listing records). The report's `dataSha256` hashes the exact file bytes. For a local preview, run `python server.py` and open <http://localhost:10000>; opening the HTML directly will not load the JSON.
+| Agent instructions | Feed | Run locally | Daily search cap |
+|---|---|---|---|
+| [Greece Bouzoukia](./bouzoukia-instructions.md) | [venues.json](./venues.json) | `python update.py --research-limit 4` | 4 |
+| [Greece Tavernas](./greece-tavernas-instructions.md) | [greece-tavernas.json](./greece-tavernas.json) | `python update.py --greece-tavernas --research-limit 2` | 2 |
+| [Israel Tavernas](./israel-tavernas-instructions.md) | [israel-tavernas.json](./israel-tavernas.json) | `python update_israel_tavernas.py` | 2 |
+
+Set both API keys in the environment before running an agent locally.
+
+Both Greece feeds contain `updated` (an ISO date) and `venues` (the array of listing records). **All Venues** combines them; **Live Tavernas** reads just the Greek taverna feed. Israel Tavernas remains separate. For a local preview, run `python server.py` and open <http://localhost:10000>; opening the HTML directly will not load the JSON.
+
+The agents write `last-update.json`, `last-greece-tavernas-update.json`, and `last-israel-tavernas-update.json`, respectively. The Israel agent rotates through existing branches and searches for other live shows in the selected city. It can update a verified show schedule or add a verified branch, but does not automatically change kashrut information.
 
 The updater logs each source fetch and the start of OpenRouter inference. If it runs longer than seven minutes, the workflow stops it and skips the commit.
 
 The updater retries once if OpenRouter returns an empty or malformed completion. If the retry is also unusable, or OpenRouter reports an API error, the workflow fails without publishing.
 
-OpenRouter proposes changes from the directory sources and then evaluates independent web evidence returned by Tavily. Only new, changed, and conflicting listings are researched. The updater makes at most eight advanced searches per run (16 credits), within Tavily's documented free allowance of 1,000 credits per month for a single daily run. Manual runs and other uses of the same key count toward that allowance. Proposals without corroborating citations stay unpublished; unchanged listings are not revalidated. No paid OpenRouter search plugin is used.
+The agents use Tavily for web evidence and OpenRouter to evaluate it. The daily workflow makes at most eight advanced searches total (16 credits), within Tavily's documented free allowance of 1,000 credits per month for a single daily run. Manual runs and other uses of the same key count toward that allowance. Proposals without corroborating citations stay unpublished. No paid OpenRouter search plugin is used.
 
-Up to three proposed **Live Taverna** updates get first access to that eight-search budget, so a long list of club updates cannot crowd them out. Any unused priority slots are available to other proposals.
 
-The workflow checks out the latest commit on the selected branch, even on a rerun. If someone pushes to that branch while the updater is running, Git rejects the push rather than overwriting their changes. Start a new run to regenerate from the updated branch.
+All jobs use the same starting commit. If someone pushes to the selected branch during a run, Git rejects the publish rather than overwriting their changes. Start a new run to regenerate from the updated branch.

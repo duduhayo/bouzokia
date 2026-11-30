@@ -1,0 +1,154 @@
+{
+  "updated": "2026-11-30",
+  "venues": [
+    {
+      "id": 55,
+      "venue": "Etsi ki Allios",
+      "city": "Athens",
+      "area": "Peristeri",
+      "artists": "Rotating live laiko programme",
+      "days": [
+        "Fri",
+        "Sat",
+        "Sun"
+      ],
+      "price": "Friday set menu from €15 / person",
+      "status": "Open",
+      "note": "Friday and Saturday evenings; Sunday lunchtime. Lineup changes weekly.",
+      "confidence": "Confirmed from recent venue posts",
+      "type": "Live Taverna",
+      "image": "",
+      "sourceName": "Kleise Trapezi",
+      "sourceUrl": "https://kleisetrapezi.gr/en/nightclubs/etsi-ki-allios-athina/",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": 57,
+      "venue": "Stou Thoma",
+      "city": "Athens",
+      "area": "Agia Sofia, Piraeus",
+      "artists": "Live laiko and rebetiko; lineup varies",
+      "days": [
+        "Fri",
+        "Sat",
+        "Sun"
+      ],
+      "price": "Not published",
+      "status": "Open",
+      "note": "The 2026–27 guide lists live music from 21:30. Check the venue's weekly program before booking.",
+      "confidence": "Live music cross-checked with OutNow",
+      "type": "Live Taverna",
+      "image": "",
+      "sourceName": "Kleise Trapezi",
+      "sourceUrl": "https://kleisetrapezi.gr/nightclubs/stou-thoma-athina/",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": 58,
+      "venue": "Agioneri Mezedotechneio",
+      "city": "Athens",
+      "area": "Peristeri",
+      "artists": "Live laiko singers; lineup varies",
+      "days": [
+        "Thu",
+        "Fri",
+        "Sat",
+        "Sun"
+      ],
+      "price": "Not published",
+      "status": "Open",
+      "note": "Live music from 22:00 Thursday to Sunday, plus a Sunday afternoon set. Confirm the lineup with the Peristeri venue.",
+      "confidence": "Schedule cross-checked with the venue's Instagram",
+      "type": "Live Taverna",
+      "image": "",
+      "sourceName": "Kleise Trapezi",
+      "sourceUrl": "https://kleisetrapezi.gr/nightclubs/agioneri-mezedotechneio-athina/",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": 59,
+      "venue": "Kotili",
+      "city": "Athens",
+      "area": "Monastiraki",
+      "artists": "Live Greek band",
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat",
+        "Sun"
+      ],
+      "price": "Show charge not confirmed",
+      "status": "Open",
+      "note": "The venue advertises live music daily from 19:00 and from 13:30 on weekends. Confirm the set time before booking.",
+      "confidence": "Venue program cross-checked with Nomadic Niko",
+      "type": "Live Taverna",
+      "image": "",
+      "sourceName": "Kotili",
+      "sourceUrl": "https://www.kotili.gr/en/kotili",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": 60,
+      "venue": "Spaggos",
+      "city": "Athens",
+      "area": "Mikrolimano, Piraeus",
+      "artists": "Live Greek laiko ensemble",
+      "days": [
+        "Fri",
+        "Sat"
+      ],
+      "price": "Not published",
+      "status": "Open",
+      "note": "The venue advertises live sets on Friday and Saturday. Check directly for any Sunday island-music program.",
+      "confidence": "Friday and Saturday confirmed by the venue and the 2026–27 guide",
+      "type": "Live Taverna",
+      "image": "",
+      "sourceName": "Kleise Trapezi",
+      "sourceUrl": "https://kleisetrapezi.gr/nightclubs/spaggos-athina/",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": 61,
+      "venue": "Madam Pelazie",
+      "city": "Athens",
+      "area": "Peristeri",
+      "artists": "Live laiko and Greek island music; lineup varies",
+      "days": [
+        "Fri",
+        "Sat"
+      ],
+      "price": "Show charge not confirmed",
+      "status": "Open",
+      "note": "A Cypriot meze venue with advertised Friday and Saturday shows. Ask the venue about additional midweek sets.",
+      "confidence": "Weekend program cross-checked with the venue's posts",
+      "type": "Live Taverna",
+      "image": "",
+      "sourceName": "Kleise Trapezi",
+      "sourceUrl": "https://kleisetrapezi.gr/nightclubs/mantam-pelazi-athina/",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": 62,
+      "venue": "Kanella Piraeus",
+      "city": "Athens",
+      "area": "Central Piraeus",
+      "artists": "Live Greek musicians; lineup not published",
+      "days": [
+        "Sat",
+        "Sun"
+      ],
+      "price": "Not published",
+      "status": "Open",
+      "note": "Live music with meze on Saturday and Sunday. Sources disagree on the Sunday start time; confirm with the venue before booking.",
+      "confidence": "Both show days confirmed; Sunday time uncertain",
+      "type": "Live Taverna",
+      "image": "",
+      "sourceName": "Kleise Trapezi",
+      "sourceUrl": "https://kleisetrapezi.gr/nightclubs/kanella-peiraias-athina/",
+      "checked": "2026-11-30"
+    }
+  ]
+}

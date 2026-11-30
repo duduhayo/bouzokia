@@ -1,0 +1,204 @@
+{
+  "updated": "2026-11-30",
+  "records": [
+    {
+      "id": "il-tav-001",
+      "name_en": "Greek Salon Jerusalem",
+      "name_he": "סלון יווני ירושלים",
+      "city": "Jerusalem",
+      "address": "4 David Remez St, First Station",
+      "phone": "03-385-0871",
+      "category": "Greek taverna / dinner & party",
+      "live_music": true,
+      "live_music_schedule": "Every evening; Friday lunch; Saturday night",
+      "kosher": "Yes, per operator",
+      "hours": {
+        "Sun-Wed": "18:00-23:30",
+        "Thu": "18:00-00:00",
+        "Fri": "12:00-15:30",
+        "Sat": "19:30-00:00"
+      },
+      "status": "open",
+      "confidence": "high",
+      "latitude": 31.767239,
+      "longitude": 35.224655,
+      "website": "https://www.salonyevani.co.il/en/jerusalem",
+      "source_urls": [
+        "https://www.salonyevani.co.il/en/jerusalem",
+        "https://www.firststation.co.il/restaurants-shops/salonyevani/",
+        "https://livejlm.com/food/%D7%A1%D7%9C%D7%95%D7%9F-%D7%99%D7%95%D7%95%D7%A0%D7%99-%D7%94%D7%AA%D7%97%D7%A0%D7%94-%D7%94%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%94"
+      ]
+    },
+    {
+      "id": "il-tav-002",
+      "name_en": "Greek Salon Herzliya",
+      "name_he": "סלון יווני הרצליה",
+      "city": "Herzliya",
+      "address": "60 Eli Landau St, Daniel Hotel",
+      "phone": "03-385-0872",
+      "category": "Greek taverna / dinner & party",
+      "live_music": true,
+      "live_music_schedule": "Dinner & Party nightly",
+      "kosher": "Yes, per operator",
+      "hours": {
+        "Sun-Wed": "18:00-23:30",
+        "Thu": "18:00-00:00",
+        "Fri": "12:00-15:30",
+        "Sat": "19:30-00:00"
+      },
+      "status": "open",
+      "confidence": "high",
+      "latitude": 32.171463,
+      "longitude": 34.80043,
+      "website": "https://www.salonyevani.co.il/en/herzliya",
+      "source_urls": [
+        "https://www.salonyevani.co.il/en/herzliya"
+      ]
+    },
+    {
+      "id": "il-tav-003",
+      "name_en": "Greek Salon Rishon LeZion",
+      "name_he": "סלון יווני על האגם",
+      "city": "Rishon LeZion",
+      "address": "4 HaMea VeEsrim St, Planet complex",
+      "phone": "03-385-0873",
+      "category": "Greek taverna / dinner & party",
+      "live_music": true,
+      "live_music_schedule": "Every evening; Friday lunch; Saturday night",
+      "kosher": "Yes, per operator",
+      "hours": {
+        "Sun-Thu": "18:00-23:00",
+        "Fri": "11:00-15:30",
+        "Sat": "20:00-00:00"
+      },
+      "status": "open",
+      "confidence": "high",
+      "latitude": 31.979544,
+      "longitude": 34.747387,
+      "website": "https://www.salonyevani.co.il/en/rishon-lezion",
+      "source_urls": [
+        "https://www.salonyevani.co.il/en/rishon-lezion",
+        "https://easy.co.il/page/10138535"
+      ]
+    },
+    {
+      "id": "il-tav-004",
+      "name_en": "Greek Salon Zichron Yaakov",
+      "name_he": "סלון יווני זכרון יעקב",
+      "city": "Zichron Yaakov",
+      "address": "Mall Zichron Yaakov",
+      "phone": "03-385-0874",
+      "category": "Greek taverna / dinner & party",
+      "live_music": true,
+      "live_music_schedule": "Every evening; Friday lunch; Saturday night",
+      "kosher": "Yes, per operator",
+      "hours": {
+        "Sun-Wed": "18:00-23:30",
+        "Thu": "18:00-00:00",
+        "Fri": "12:00-15:30",
+        "Sat": "19:30-00:00"
+      },
+      "status": "open",
+      "confidence": "high",
+      "website": "https://www.salonyevani.co.il/en/zichron-yaakov",
+      "source_urls": [
+        "https://www.salonyevani.co.il/en/zichron-yaakov"
+      ]
+    },
+    {
+      "id": "il-tav-005",
+      "name_en": "Greek Salon Savyon Junction",
+      "name_he": "סלון יווני צומת סביון",
+      "city": "Or Yehuda",
+      "address": "6 Carmel St",
+      "phone": "03-385-0872",
+      "category": "Greek taverna / dinner & party",
+      "live_music": true,
+      "live_music_schedule": "Nightly Dinner & Party",
+      "kosher": "Yes, per operator",
+      "hours": {
+        "Sun-Thu": "18:00-23:30",
+        "Fri": "18:00-00:00",
+        "Sat": "17:15-00:00"
+      },
+      "status": "open",
+      "confidence": "high",
+      "website": "https://www.salonyevani.co.il/en",
+      "source_urls": [
+        "https://www.salonyevani.co.il/en",
+        "https://easy.co.il/page/10164931"
+      ]
+    },
+    {
+      "id": "il-tav-007",
+      "name_en": "Greco Bouzoukia Herzliya",
+      "name_he": "גרקו בוזוקיה הרצליה",
+      "city": "Herzliya",
+      "address": "9 Abba Even Blvd",
+      "phone": "09-740-4747",
+      "category": "Greek restaurant / bouzoukia",
+      "live_music": true,
+      "live_music_schedule": "Live music from Greece, Sun-Fri per operator",
+      "kosher": "Not stated on branch page",
+      "hours": {
+        "Daily": "11:00-00:00"
+      },
+      "status": "open",
+      "confidence": "high",
+      "latitude": 32.162483,
+      "longitude": 34.8086,
+      "website": "https://en.greco.co.il/",
+      "source_urls": [
+        "https://en.greco.co.il/",
+        "https://en.greco.co.il/Orders"
+      ]
+    },
+    {
+      "id": "il-tav-009",
+      "name_en": "Momen Taverna",
+      "name_he": "טברנה מומן",
+      "city": "Tel Aviv-Yafo",
+      "address": "3 Rabbi Hanina St",
+      "phone": "053-341-9505",
+      "category": "Greek taverna",
+      "live_music": true,
+      "live_music_schedule": "Bouzouki performances; specific nights vary",
+      "kosher": "No",
+      "hours": {
+        "Mon-Thu": "17:00-00:00",
+        "Fri": "11:00-18:00",
+        "Sun-Sat": "Closed per current listing"
+      },
+      "status": "open",
+      "confidence": "high",
+      "website": "https://easy.co.il/en/page/10166974",
+      "source_urls": [
+        "https://easy.co.il/en/page/10166974"
+      ]
+    },
+    {
+      "id": "il-tav-012",
+      "name_en": "HaMaayan Beer House",
+      "name_he": "המעיין בית הבירה",
+      "city": "Holon",
+      "address": "2 Sokolov St",
+      "phone": "050-684-5244",
+      "category": "Greek taverna / beer house",
+      "live_music": true,
+      "live_music_schedule": "Usually Tue, Thu and Saturday night",
+      "kosher": "Not confirmed",
+      "hours": {
+        "Sun-Wed": "19:00-00:00",
+        "Thu": "19:00-01:00",
+        "Fri": "Closed",
+        "Sat": "19:00-00:00"
+      },
+      "status": "open",
+      "confidence": "medium",
+      "website": "https://seato.ai/he/il/restaurant/hmaayan",
+      "source_urls": [
+        "https://seato.ai/he/il/restaurant/hmaayan"
+      ]
+    }
+  ]
+}

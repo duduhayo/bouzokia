@@ -15,6 +15,14 @@ def last_update():
 def venues():
     return send_from_directory(".", "venues.json")
 
+@app.get("/israel-tavernas.json")
+def israel_tavernas():
+    return send_from_directory(".", "israel-tavernas.json")
+
+@app.get("/greece-tavernas.json")
+def greece_tavernas():
+    return send_from_directory(".", "greece-tavernas.json")
+
 @app.get("/health")
 def health():
     return {"status": "ok"}

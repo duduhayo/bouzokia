@@ -4,19 +4,53 @@ on:
     - cron: "17 4 * * *" # 06:17 Israel winter time; schedules use UTC
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: daily-venue-update
   cancel-in-progress: false
 jobs:
-  update:
+  snapshot:
+    if: github.ref_type == 'branch'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    outputs:
+      sha: ${{ steps.commit.outputs.sha }}
     steps:
       - uses: actions/checkout@v4
         with:
-          # A rerun keeps the original SHA; regenerate from the current branch tip.
           ref: ${{ github.ref }}
+          persist-credentials: false
+      - id: commit
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  research:
+    needs: snapshot
+    name: ${{ matrix.agent.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        agent:
+          - name: Greece Bouzoukia
+            id: bouzoukia
+            command: update.py --research-limit 4
+            feed: venues.json
+            report: last-update.json
+          - name: Greece Tavernas
+            id: greece-tavernas
+            command: update.py --greece-tavernas --research-limit 2
+            feed: greece-tavernas.json
+            report: last-greece-tavernas-update.json
+          - name: Israel Tavernas
+            id: israel-tavernas
+            command: update_israel_tavernas.py
+            feed: israel-tavernas.json
+            report: last-israel-tavernas-update.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.snapshot.outputs.sha }}
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -27,12 +61,50 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           OPENROUTER_MODEL: openrouter/free
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
-        run: timeout --verbose --kill-after=10s 7m python -u update.py
-      - name: Commit only when data changed
+        run: timeout --verbose --kill-after=10s 7m python -u ${{ matrix.agent.command }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: venue-agent-${{ matrix.agent.id }}
+          path: |
+            ${{ matrix.agent.feed }}
+            ${{ matrix.agent.report }}
+          if-no-files-found: error
+          overwrite: true
+
+  publish:
+    needs: [snapshot, research]
+    if: ${{ !cancelled() && needs.snapshot.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.snapshot.outputs.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: venue-agent-*
+          path: ${{ runner.temp }}/agent-results
+      - name: Publish successful agents
+        env:
+          TARGET_REF: ${{ github.ref }}
         run: |
+          results="$RUNNER_TEMP/agent-results"
+          publish_agent() {
+            local agent="$1" feed="$2" report="$3"
+            local folder="$results/venue-agent-$agent"
+            if [ ! -d "$folder" ]; then
+              echo "No successful output for $agent; leaving its feed unchanged."
+              return
+            fi
+            cp -- "$folder/$feed" "$folder/$report" .
+            git add -- "$feed" "$report"
+          }
+          publish_agent bouzoukia venues.json last-update.json
+          publish_agent greece-tavernas greece-tavernas.json last-greece-tavernas-update.json
+          publish_agent israel-tavernas israel-tavernas.json last-israel-tavernas-update.json
           git config user.name "venue-update-bot"
           git config user.email "venue-update-bot@users.noreply.github.com"
-          git add venues.json last-update.json
           git diff --cached --quiet && exit 0
           git commit -m "chore: daily venue refresh $(date -u +%F)"
-          git push
+          git push origin "HEAD:$TARGET_REF"

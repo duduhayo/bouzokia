@@ -5,29 +5,104 @@
 <nav class="venue-views" aria-label="Venue views">
   <button type="button" class="view-button" data-view="all" aria-pressed="true" aria-controls="grid">All Venues</button>
   <button type="button" class="view-button" data-view="tavernas" aria-pressed="false" aria-controls="grid">Live Tavernas</button>
+  <button type="button" class="view-button" data-view="israel" aria-pressed="false" aria-controls="israel">Israel Tavernas</button>
 </nav>
 </header>
 <main class="wrap">
+<div id="greece">
 <section class="filters"><input id="q" placeholder="Search venue, singer or area"><select class="sel" id="city"><option>All cities</option><option>Athens</option><option>Thessaloniki</option></select>
 <select class="sel" id="type" aria-label="Venue type"><option>All types</option><option>Bouzoukia / Live Stage</option><option>Club / Music Hall</option><option>Live Music / Rebetiko</option><option>Live Taverna</option></select>
-<select class="sel" id="status"><option>All statuses</option><option>Open</option><option>Upcoming</option><option>Changed</option><option>Paused</option><option>Temporarily closed</option><option>Expected</option><option>Closed</option><option>Needs confirmation</option></select><div class="days" id="days"><button class="on" data-d="All">All</button><button data-d="Mon">Mon</button><button data-d="Tue">Tue</button><button data-d="Wed">Wed</button><button data-d="Thu">Thu</button><button data-d="Fri">Fri</button><button data-d="Sat">Sat</button><button data-d="Sun">Sun</button></div></section><div class="summary" id="summary"></div><section class="grid" id="grid"></section></main><footer class="footer"><div class="wrap">Information changes quickly. Call the venue before booking flights, hotels, tables or tickets.</div></footer>
+<select class="sel" id="status"><option>All statuses</option><option>Open</option><option>Upcoming</option><option>Changed</option><option>Paused</option><option>Temporarily closed</option><option>Expected</option><option>Closed</option><option>Needs confirmation</option></select><div class="days" id="days"><button class="on" data-d="All">All</button><button data-d="Mon">Mon</button><button data-d="Tue">Tue</button><button data-d="Wed">Wed</button><button data-d="Thu">Thu</button><button data-d="Fri">Fri</button><button data-d="Sat">Sat</button><button data-d="Sun">Sun</button></div></section><div class="summary" id="summary"></div><section class="grid" id="grid"></section>
+</div>
+<section id="israel" aria-labelledby="israel-title" hidden>
+  <h2 id="israel-title">Greek tavernas with live shows in Israel</h2>
+  <p class="lead">Schedules come from the supplied directory. Confirm show dates, reservations, and kashrut with the venue before going.</p>
+  <div class="filters">
+    <input id="israel-query" type="search" aria-label="Search Israel tavernas" placeholder="Search venue, city or address">
+    <select class="sel" id="israel-city" aria-label="Israel city"><option value="">All cities</option></select>
+  </div>
+  <div class="summary" id="israel-summary" role="status"></div>
+  <div class="grid" id="israel-grid"></div>
+</section>
+</main><footer class="footer"><div class="wrap">Information changes quickly. Call the venue before booking flights, hotels, tables or tickets.</div></footer>
 <script>let day='All',city='All cities',status='All statuses',type='All types';
-const TAVERNA_TYPE = 'Live Taverna';
 let venues = null;
+let greeceTavernas = null;
 let view = 'all';
 const typeFilter = document.querySelector('#type');
 const viewButtons = document.querySelectorAll('.view-button');
+const israelSection = document.querySelector('#israel');
+const israelQuery = document.querySelector('#israel-query');
+const israelCity = document.querySelector('#israel-city');
+const israelSummary = document.querySelector('#israel-summary');
+const israelGrid = document.querySelector('#israel-grid');
+let israelDirectory = null;
+let israelLoading = false;
 viewButtons.forEach(button => button.addEventListener('click', () => {
   view = button.dataset.view;
   viewButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+  const isIsrael = view === 'israel';
+  document.querySelector('#greece').hidden = isIsrael;
+  document.querySelector('header .alert').hidden = isIsrael;
+  document.querySelector('header .tag').hidden = isIsrael;
+  israelSection.hidden = !isIsrael;
+  if (isIsrael) {
+    loadIsraelTavernas();
+    return;
+  }
   typeFilter.hidden = view === 'tavernas';
   render();
 }));
 const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
+function renderIsraelTavernas() {
+  if (!israelDirectory) return;
+  const q = israelQuery.value.trim().toLowerCase();
+  const {records, updated} = israelDirectory;
+  const matches = records.filter(record =>
+    (!israelCity.value || record.city === israelCity.value) &&
+    `${record.name_en} ${record.name_he} ${record.city} ${record.address}`.toLowerCase().includes(q)
+  );
+  israelSummary.textContent = `Showing ${matches.length} of ${records.length} tavernas · seed dated ${updated}`;
+  israelGrid.innerHTML = matches.map(record => `<article class="card">
+    <h3>${e(record.name_en)} <span lang="he" dir="rtl">${e(record.name_he)}</span></h3>
+    <p class="area">${e(record.city)} · ${e(record.address)}</p>
+    <p><strong>Live shows:</strong> ${e(record.live_music_schedule)}</p>
+    <p><strong>Kashrut:</strong> ${e(record.kosher)}</p>
+    ${record.phone ? `<a class="source-link" href="tel:${e(record.phone.replace(/[^\d+]/g, ''))}">${e(record.phone)}</a>` : ''}
+    ${record.source_urls.filter(url => /^https?:\/\//i.test(url)).map((url, i) =>
+      `<a class="source-link" href="${e(url)}" target="_blank" rel="noopener">Source ${i + 1} ↗</a>`
+    ).join(' ')}
+  </article>`).join('') || '<p>No matching Israel tavernas.</p>';
+}
+async function loadIsraelTavernas() {
+  if (israelDirectory || israelLoading) return;
+  israelLoading = true;
+  israelSummary.textContent = 'Loading Israel tavernas…';
+  try {
+    const response = await fetch('./israel-tavernas.json');
+    if (!response.ok) throw new Error(`israel-tavernas.json returned HTTP ${response.status}`);
+    const directory = await response.json();
+    if (!Array.isArray(directory?.records) || typeof directory.updated !== 'string') {
+      throw new Error('Invalid Israel taverna directory format');
+    }
+    israelDirectory = {...directory, records: directory.records.filter(record => record.live_music === true)};
+    const cities = [...new Set(israelDirectory.records.map(record => record.city))].sort();
+    israelCity.append(...cities.map(city => new Option(city, city)));
+    renderIsraelTavernas();
+  } catch (error) {
+    israelDirectory = null;
+    console.error('Unable to load Israel tavernas:', error);
+    israelSummary.textContent = 'Could not load Israel tavernas. Select the tab again to retry.';
+  } finally {
+    israelLoading = false;
+  }
+}
+israelQuery.addEventListener('input', renderIsraelTavernas);
+israelCity.addEventListener('change', renderIsraelTavernas);
 function render(){
 if (venues === null) return;
 const q=document.querySelector('#q').value.toLowerCase();
-const listings = view === 'tavernas' ? venues.filter(v => v.type === TAVERNA_TYPE) : venues;
+const listings = view === 'tavernas' ? greeceTavernas : venues;
 if (view === 'tavernas' && listings.length === 0) {
   document.querySelector('#summary').textContent = 'Showing 0 live tavernas';
   document.querySelector('#grid').innerHTML = '<p>No live taverna shows have been verified yet.</p>';
@@ -40,15 +115,20 @@ document.querySelector('#q').addEventListener('input',render);document.querySele
 async function loadVenues() {
   const badge = document.querySelector('.tag');
   try {
-    const response = await fetch('./venues.json');
-    if (!response.ok) throw new Error(`venues.json returned HTTP ${response.status}`);
-    const directory = await response.json();
-    if (!Array.isArray(directory?.venues) || typeof directory.updated !== 'string') {
-      throw new Error('Invalid venue directory format');
-    }
-    venues = directory.venues;
+    const [clubs, tavernas] = await Promise.all(['venues.json', 'greece-tavernas.json'].map(async file => {
+      const response = await fetch(`./${file}`);
+      if (!response.ok) throw new Error(`${file} returned HTTP ${response.status}`);
+      const directory = await response.json();
+      if (!Array.isArray(directory?.venues) || typeof directory.updated !== 'string') {
+        throw new Error(`Invalid venue directory format: ${file}`);
+      }
+      return directory;
+    }));
+    greeceTavernas = tavernas.venues;
+    venues = [...clubs.venues, ...greeceTavernas].sort((a, b) => a.id - b.id);
     render();
-    badge.textContent = `UPDATED · ${directory.updated} · ${venues.length} LISTINGS`;
+    const updated = clubs.updated > tavernas.updated ? clubs.updated : tavernas.updated;
+    badge.textContent = `UPDATED · ${updated} · ${venues.length} LISTINGS`;
   } catch (error) {
     venues = null;
     console.error('Unable to load venue listings:', error);

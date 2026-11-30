@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import argparse
 import os, re, json, hashlib, datetime, html
 import logging
 from pathlib import Path
@@ -9,7 +10,8 @@ from bs4 import BeautifulSoup
 ROOT = Path(__file__).parent
 VENUES = ROOT / "venues.json"
 REPORT = ROOT / "last-update.json"
-INSTRUCTIONS = ROOT / "updater-instructions.md"
+INSTRUCTIONS = ROOT / "bouzoukia-instructions.md"
+GREECE_TAVERNAS = ROOT / "greece-tavernas.json"
 SOURCES = [
     "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
     "https://outnow.gr/mpouzoukia/",
@@ -22,8 +24,8 @@ MODEL = os.environ.get("OPENROUTER_MODEL", "openrouter/free")
 BASE_URL = os.environ.get("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1")
 TAVILY_KEY = os.environ.get("TAVILY_API_KEY", "")
 RESEARCH_LIMIT = 8
-TAVERNA_PRIORITY_LIMIT = 3
 TAVERNA_TYPE = "Live Taverna"
+BOUZOUKIA_TYPES = {"Bouzoukia / Live Stage", "Club / Music Hall", "Live Music / Rebetiko"}
 TODAY = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=2))).date().isoformat()
 logger = logging.getLogger(__name__)
 
@@ -66,10 +68,10 @@ def parse_completion(response, sections):
         raise ValueError(f"OpenRouter completion has invalid {', '.join((*sections, 'warnings'))} ({context})")
     return result
 
-def load_instructions():
-    proposal, separator, verification = INSTRUCTIONS.read_text(encoding="utf-8").partition("\n## Verification\n")
+def load_instructions(path):
+    proposal, separator, verification = path.read_text(encoding="utf-8").partition("\n## Verification\n")
     if not separator or not proposal.strip() or not verification.strip():
-        raise RuntimeError(f"{INSTRUCTIONS.name} must contain proposal and verification instructions")
+        raise RuntimeError(f"{path.name} must contain proposal and verification instructions")
     return proposal.strip(), verification.strip()
 
 def call_llm(existing, source_text, instructions):
@@ -86,6 +88,7 @@ SOURCE_TEXT:
     return request_completion(prompt, ("patches", "additions"))
 
 def request_completion(prompt, sections):
+    if not API_KEY: raise RuntimeError("OPENROUTER_API_KEY is missing")
     for attempt in (1, 2):
         r = requests.post(f"{BASE_URL}/chat/completions", timeout=120,
           headers={"Authorization":f"Bearer {API_KEY}","Content-Type":"application/json"},
@@ -100,12 +103,17 @@ def request_completion(prompt, sections):
             logger.warning("%s; retrying once", exc)
 
 def search_venue(venue, city):
+    return search_web(f"{venue} {city} ζωντανή μουσική πρόγραμμα κρατήσεις {TODAY[:4]}",
+                      ("outnow.gr", "kleisetrapezi.gr"))
+
+def search_web(query, excluded=()):
+    if not TAVILY_KEY: raise RuntimeError("TAVILY_API_KEY is missing; web verification is required")
     response = requests.post(
         "https://api.tavily.com/search", timeout=12,
         headers={"Authorization": f"Bearer {TAVILY_KEY}"},
-        json={"query": f"{venue} {city} ζωντανή μουσική πρόγραμμα κρατήσεις {TODAY[:4]}",
+        json={"query": query,
               "search_depth": "advanced", "auto_parameters": False, "max_results": 5,
-              "exclude_domains": ["outnow.gr", "kleisetrapezi.gr"]},
+              "exclude_domains": list(excluded)},
     )
     response.raise_for_status()
     payload = response.json()
@@ -124,17 +132,28 @@ def search_venue(venue, city):
         except ValueError:
             continue
         if parts.scheme in ("https", "http") and host and not any(
-            host == domain or host.endswith("." + domain) for domain in ("outnow.gr", "kleisetrapezi.gr")
+            host == domain or host.endswith("." + domain) for domain in excluded
         ):
             evidence.append({"url": url, "host": host, "text": text[:1800]})
     return evidence
 
-def research_changes(existing, proposed, instructions):
+def match_citations(citations, evidence):
+    matched = {}
+    for citation in citations if isinstance(citations, list) else []:
+        if not isinstance(citation, dict):
+            continue
+        source, quote = citation.get("source"), citation.get("quote")
+        if type(source) is int and 0 <= source < len(evidence) and isinstance(quote, str):
+            item = evidence[source]
+            if 15 <= len(quote.strip()) <= 350 and quote in item["text"]:
+                matched[item["host"]] = {"url": item["url"], "quote": quote}
+    return matched
+
+def research_changes(existing, proposed, instructions, research_limit=RESEARCH_LIMIT):
     verified = {"patches": [], "additions": [], "warnings": proposed["warnings"].copy()}
     records = {row["id"]: row for row in existing}
     checks = []
     candidates = []
-    priority = []
     remaining = []
     listing_fields = {"venue", "city", "area", "artists", "days", "price", "status", "type"}
     for kind in ("patches", "additions"):
@@ -153,13 +172,9 @@ def research_changes(existing, proposed, instructions):
                 verified["warnings"].append("Skipped research for a proposal with no matching venue.")
                 continue
             city = row.get("city") or listing.get("city", "")
-            entry = (kind, row, changes, venue, city)
-            if row.get("type", listing.get("type")) == TAVERNA_TYPE and len(priority) < TAVERNA_PRIORITY_LIMIT:
-                priority.append(entry)
-            else:
-                remaining.append(entry)
-    for kind, row, changes, venue, city in priority + remaining:
-        if len(checks) >= RESEARCH_LIMIT:
+            remaining.append((kind, row, changes, venue, city))
+    for kind, row, changes, venue, city in remaining:
+        if len(checks) >= research_limit:
             verified["warnings"].append(f"{venue}: not researched; daily search limit reached.")
             continue
         check = {"venue": venue, "checked": TODAY, "citations": []}
@@ -185,15 +200,7 @@ def research_changes(existing, proposed, instructions):
         verdict = next((item for item in result["confirmed"]
                         if type(item.get("id")) is int and item["id"] == i), {})
         citations = verdict.get("citations")
-        matched = {}
-        for citation in citations if isinstance(citations, list) else []:
-            if not isinstance(citation, dict):
-                continue
-            source, quote = citation.get("source"), citation.get("quote")
-            if type(source) is int and 0 <= source < len(evidence) and isinstance(quote, str):
-                item = evidence[source]
-                if 15 <= len(quote.strip()) <= 350 and quote in item["text"]:
-                    matched[item["host"]] = {"url": item["url"], "quote": quote}
+        matched = match_citations(citations, evidence)
         if changes and len(matched) >= 2:
             check["citations"] = list(matched.values())
             published = {**changes, "sourceUrl": check["citations"][0]["url"],
@@ -208,7 +215,7 @@ def research_changes(existing, proposed, instructions):
 def valid_days(days):
     return isinstance(days,list) and all(x in {"Mon","Tue","Wed","Thu","Fri","Sat","Sun","TBA"} for x in days)
 
-def reconcile(existing, result):
+def reconcile(existing, result, other_venues, *, taverna_ids=False):
     allowed={"venue","city","area","artists","days","price","status","note","confidence","type","sourceName","sourceUrl","checked","image"}
     by_id={x["id"]:x for x in existing}
     changed=[]
@@ -220,8 +227,11 @@ def reconcile(existing, result):
         if clean:
             clean["checked"]=TODAY
             by_id[i].update(clean); changed.append(i)
-    names={re.sub(r"\W+","",x["venue"].lower()) for x in existing}
-    next_id=max(by_id)+1 if by_id else 1
+    names={re.sub(r"\W+","",x["venue"].lower()) for x in existing + other_venues}
+    next_id=max([*by_id, *(row["id"] for row in other_venues)], default=0)+1
+    # The feeds can allocate IDs from the same snapshot in parallel.
+    if next_id % 2 != int(taverna_ids):
+        next_id += 1
     added=[]
     for a in result.get("additions",[]):
         if not a.get("venue") or not valid_days(a.get("days",[])): continue
@@ -229,20 +239,49 @@ def reconcile(existing, result):
         if key in names: continue
         row={k:a.get(k,"") for k in allowed}
         row.update(id=next_id,checked=TODAY,image="")
-        existing.append(row); names.add(key); added.append(next_id); next_id+=1
+        existing.append(row); names.add(key); added.append(next_id); next_id+=2
     return existing,changed,added
 
-def main():
+def scope_proposals(proposed, allowed_types):
+    scoped = {"patches": [], "additions": [], "warnings": proposed["warnings"].copy()}
+    for kind in ("patches", "additions"):
+        for row in proposed[kind]:
+            if kind == "patches" and "type" not in row:
+                scoped[kind].append(row)
+            elif isinstance(row.get("type"), str) and row["type"] in allowed_types:
+                scoped[kind].append(row)
+            else:
+                scoped["warnings"].append(f"{row.get('venue') or row.get('id')}: skipped proposal outside this feed's venue types.")
+    return scoped
+
+def load_directory(path):
+    directory = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(directory, dict) or not isinstance(directory.get("venues"), list):
+        raise RuntimeError(f"{path.name} must contain a venues array")
+    return directory["venues"]
+
+def main(greece_tavernas=False, research_limit=RESEARCH_LIMIT):
     if not TAVILY_KEY:
         raise RuntimeError("TAVILY_API_KEY is missing; web verification is required")
-    proposal_instructions, verification_instructions = load_instructions()
-    directory = json.loads(VENUES.read_text(encoding="utf-8"))
-    if not isinstance(directory, dict) or not isinstance(directory.get("venues"), list):
-        raise RuntimeError(f"{VENUES.name} must contain a venues array")
-    existing = directory["venues"]
+    if greece_tavernas:
+        venue_file = GREECE_TAVERNAS
+        report_file = ROOT / "last-greece-tavernas-update.json"
+        instructions = ROOT / "greece-tavernas-instructions.md"
+        sources = [
+            "https://outnow.gr/athina/mezedopoleia/",
+            "https://kleisetrapezi.gr/rempetadika-athina/",
+            "https://kleisetrapezi.gr/en/poli/athina/zontani-mousiki/",
+        ]
+        allowed_types = {TAVERNA_TYPE}
+    else:
+        venue_file, report_file, instructions = VENUES, REPORT, INSTRUCTIONS
+        sources, allowed_types = SOURCES, BOUZOUKIA_TYPES
+    proposal_instructions, verification_instructions = load_instructions(instructions)
+    existing = load_directory(venue_file)
+    other_venues = load_directory(VENUES if greece_tavernas else GREECE_TAVERNAS)
     fetched=[]
     failures=[]
-    for url in SOURCES:
+    for url in sources:
         logger.info("Fetching source: %s", url)
         try:
             fetched.append(f"\nSOURCE {url}\n{fetch(url)}")
@@ -253,16 +292,20 @@ def main():
     source_text="\n".join(fetched)
     logger.info("Calling OpenRouter model %s with %d sources", MODEL, len(fetched))
     proposed=call_llm(existing, source_text, proposal_instructions)
-    result,research=research_changes(existing, proposed, verification_instructions)
+    result,research=research_changes(existing, scope_proposals(proposed, allowed_types), verification_instructions, research_limit)
     logger.info("Reconciling listings and writing update")
-    updated,changed,added=reconcile(existing,result)
+    updated,changed,added=reconcile(existing,result,other_venues,taverna_ids=greece_tavernas)
     venue_bytes = (json.dumps({"updated": TODAY, "venues": updated}, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
-    VENUES.write_bytes(venue_bytes)
-    report={"updated":TODAY,"model":MODEL,"sources":SOURCES,"sourceFailures":failures,
+    venue_file.write_bytes(venue_bytes)
+    report={"updated":TODAY,"model":MODEL,"sources":sources,"sourceFailures":failures,
             "changedIds":changed,"addedIds":added,"warnings":result.get("warnings",[]),"research":research,
             "dataSha256":hashlib.sha256(venue_bytes).hexdigest()}
-    REPORT.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
+    report_file.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
     print(json.dumps(report,ensure_ascii=False,indent=2))
 if __name__=="__main__":
     logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
-    main()
+    parser = argparse.ArgumentParser(description="Refresh a Greek live-music feed.")
+    parser.add_argument("--greece-tavernas", action="store_true", help="Refresh live tavernas instead of bouzoukia.")
+    parser.add_argument("--research-limit", type=int, choices=range(1, RESEARCH_LIMIT + 1), default=RESEARCH_LIMIT)
+    args = parser.parse_args()
+    main(args.greece_tavernas, args.research_limit)
