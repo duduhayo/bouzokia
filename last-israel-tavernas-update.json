@@ -1,10 +1,23 @@
 {
-  "checked": "2026-11-30",
+  "checked": "2026-12-02",
   "model": "openrouter/free",
-  "searchedBranch": "il-tav-009",
+  "searchedBranch": "il-live-tav-003",
+  "searchedEvent": "il-gr-evt-2026-12-17-trio-athina",
   "published": [],
+  "stale": {
+    "named_event": [
+      "il-gr-evt-2026-12-04-trio-athina",
+      "il-gr-evt-2026-12-16-glykeria",
+      "il-gr-evt-2026-12-17-glykeria-yoav",
+      "il-gr-evt-2026-12-17-trio-athina",
+      "il-gr-evt-2026-12-18-amir-schreiber",
+      "il-gr-evt-2026-12-21-amir-schreiber",
+      "il-gr-evt-2027-01-07-trio-athina"
+    ],
+    "recurring_schedule": [],
+    "venue_open_status": []
+  },
   "warnings": [
-    "The live_music_schedule for Momen Taverna (il-tav-009) 'Bouzouki performances; specific nights vary' is not substantiated by two independent current sources in the evidence array. No evidence links documented Greek live performances to the branch's address at 3 Rabbi Hanina St, Tel Aviv-Yafo.",
-    "No new permanent Greek taverna venues with documented recurring live Greek music schedules were identified in Tel Aviv-Yafo from the provided evidence. All evidence items describe either one-time events, city-wide festivals, or venues not matching the permanent branch criteria, and none provide two independent citations with dates for a new addition."
+    "il-gr-evt-2026-12-17-trio-athina: no supplied snippet contains both the artist lineup and an actual source post date, so the event recheck was not automated."
   ]
 }
