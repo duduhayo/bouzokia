@@ -17,7 +17,5 @@
     "recurring_schedule": [],
     "venue_open_status": []
   },
-  "warnings": [
-    "il-gr-evt-2026-12-17-trio-athina: no supplied snippet contains both the artist lineup and an actual source post date, so the event recheck was not automated."
-  ]
+  "warnings": []
 }
