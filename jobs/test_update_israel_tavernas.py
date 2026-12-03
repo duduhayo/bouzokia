@@ -48,7 +48,9 @@ class IsraelUpdaterTests(unittest.TestCase):
     def test_event_discovery_and_rescheduling_are_separate_from_venues(self):
         row = {"event_name": "Test Greek Show", "date": "2026-12-19", "time": "20:00",
                "venue": "Test Hall", "city": "Haifa", "event_type": "ticketed Greek concert",
-               "artists": ["Test Singer"], "source_post_date": "2026-11-28"}
+               "artists": ["Test Singer"], "source_post_date": "2026-11-28",
+               "translations": {"event_name": {"he": "מופע יווני", "el": "Ελληνική παράσταση"},
+                                "time": {"he": "20:00", "el": "20:00"}}}
         venue_count = len(self.directory["venues"])
         event_count = len(self.directory["upcoming_events"])
         show = "Test Singer at Test Hall on 2026-12-19, 20:00"
@@ -56,6 +58,10 @@ class IsraelUpdaterTests(unittest.TestCase):
         self.assertEqual(len(published), 1)
         self.assertEqual(len(self.directory["venues"]), venue_count)
         self.assertEqual(len(self.directory["upcoming_events"]), event_count + 1)
+        event = self.directory["upcoming_events"][-1]
+        self.assertEqual(event["event_name"], row["event_name"])
+        self.assertEqual(event["translations"], row["translations"])
+        self.assertEqual(published[0]["citations"][0]["quote"], f"Posted 2026-11-28. {show}")
         changed = show.replace("2026-12-19", "2026-12-20")
         published, warnings = self.apply("events", {**row, "date": "2026-12-20"},
                                          f"Posted 2026-11-28. {changed}", f"Greek concert: {changed}")

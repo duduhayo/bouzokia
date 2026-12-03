@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
 import argparse
+import asyncio
 import os, re, json, hashlib, datetime, html
 import logging
 from pathlib import Path
 from urllib.parse import urlsplit
+import httpx
 import requests
 from bs4 import BeautifulSoup
+from translations import collect_translations
 
-ROOT = Path(__file__).parent
+JOBS = Path(__file__).resolve().parent
+ROOT = JOBS.parent
 VENUES = ROOT / "venues.json"
 REPORT = ROOT / "last-update.json"
-INSTRUCTIONS = ROOT / "bouzoukia-instructions.md"
+INSTRUCTIONS = JOBS / "bouzoukia-instructions.md"
 GREECE_TAVERNAS = ROOT / "greece-tavernas.json"
 SOURCES = [
     "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
@@ -24,6 +28,7 @@ MODEL = os.environ.get("OPENROUTER_MODEL", "openrouter/free")
 BASE_URL = os.environ.get("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1")
 TAVILY_KEY = os.environ.get("TAVILY_API_KEY", "")
 RESEARCH_LIMIT = 8
+OPENROUTER_ATTEMPT_TIMEOUT = 240
 TAVERNA_TYPE = "Live Taverna"
 BOUZOUKIA_TYPES = {"Bouzoukia / Live Stage", "Club / Music Hall", "Live Music / Rebetiko"}
 TODAY = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=2))).date().isoformat()
@@ -90,17 +95,33 @@ SOURCE_TEXT:
 def request_completion(prompt, sections):
     if not API_KEY: raise RuntimeError("OPENROUTER_API_KEY is missing")
     for attempt in (1, 2):
-        r = requests.post(f"{BASE_URL}/chat/completions", timeout=120,
-          headers={"Authorization":f"Bearer {API_KEY}","Content-Type":"application/json"},
-          json={"model":MODEL,"temperature":0,"response_format":{"type":"json_object"},
-                "messages":[{"role":"system","content":"You are a conservative data reconciliation engine. Output valid JSON only."},{"role":"user","content":prompt}]})
-        r.raise_for_status()
         try:
+            r = asyncio.run(post_completion(prompt))
+            r.raise_for_status()
             return parse_completion(r.json(), sections)
+        except (TimeoutError, httpx.TimeoutException):
+            if attempt == 2:
+                raise RuntimeError(
+                    f"OpenRouter request timed out after two attempts (limit {OPENROUTER_ATTEMPT_TIMEOUT}s per attempt)"
+                ) from None
+            logger.warning("OpenRouter request timed out; retrying once")
         except ValueError as exc:
             if attempt == 2:
                 raise RuntimeError(f"OpenRouter returned no usable completion after two attempts: {exc}") from None
             logger.warning("%s; retrying once", exc)
+
+async def post_completion(prompt):
+    async with httpx.AsyncClient(timeout=120) as client:
+        return await asyncio.wait_for(
+            client.post(
+                f"{BASE_URL}/chat/completions",
+                headers={"Authorization": f"Bearer {API_KEY}", "Content-Type": "application/json"},
+                json={"model": MODEL, "temperature": 0, "response_format": {"type": "json_object"},
+                      "messages": [{"role": "system", "content": "You are a conservative data reconciliation engine. Output valid JSON only."},
+                                   {"role": "user", "content": prompt}]},
+            ),
+            timeout=OPENROUTER_ATTEMPT_TIMEOUT,
+        )
 
 def search_venue(venue, city):
     return search_web(f"{venue} {city} ζωντανή μουσική πρόγραμμα κρατήσεις {TODAY[:4]}",
@@ -205,6 +226,8 @@ def research_changes(existing, proposed, instructions, research_limit=RESEARCH_L
             check["citations"] = list(matched.values())
             published = {**changes, "sourceUrl": check["citations"][0]["url"],
                          "sourceName": next(iter(matched))}
+            fields = [key for key in ("area", "artists", "price") if key in changes]
+            published["translations"] = collect_translations(verdict, fields, check["venue"], verified["warnings"])
             if kind == "patches":
                 published["id"] = row["id"]
             verified[kind].append(published)
@@ -225,6 +248,14 @@ def reconcile(existing, result, other_venues, *, taverna_ids=False):
         clean={k:v for k,v in p.items() if k in allowed}
         if "days" in clean and not valid_days(clean["days"]): continue
         if clean:
+            translations = by_id[i].get("translations", {}).copy()
+            for key in clean:
+                translations.pop(key, None)
+            translations.update(p.get("translations", {}))
+            if translations:
+                clean["translations"] = translations
+            else:
+                by_id[i].pop("translations", None)
             clean["checked"]=TODAY
             by_id[i].update(clean); changed.append(i)
     names={re.sub(r"\W+","",x["venue"].lower()) for x in existing + other_venues}
@@ -238,6 +269,8 @@ def reconcile(existing, result, other_venues, *, taverna_ids=False):
         key=re.sub(r"\W+","",a["venue"].lower())
         if key in names: continue
         row={k:a.get(k,"") for k in allowed}
+        if a.get("translations"):
+            row["translations"] = a["translations"]
         row.update(id=next_id,checked=TODAY,image="")
         existing.append(row); names.add(key); added.append(next_id); next_id+=2
     return existing,changed,added
@@ -266,7 +299,7 @@ def main(greece_tavernas=False, research_limit=RESEARCH_LIMIT):
     if greece_tavernas:
         venue_file = GREECE_TAVERNAS
         report_file = ROOT / "last-greece-tavernas-update.json"
-        instructions = ROOT / "greece-tavernas-instructions.md"
+        instructions = JOBS / "greece-tavernas-instructions.md"
         sources = [
             "https://outnow.gr/athina/mezedopoleia/",
             "https://kleisetrapezi.gr/rempetadika-athina/",

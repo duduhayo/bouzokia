@@ -7,7 +7,7 @@
 5. Get a [Tavily free-tier key](https://app.tavily.com/) and add repository secret `TAVILY_API_KEY`. Keep pay-as-you-go disabled to avoid charges.
 6. Run Actions > Daily venue update > Run workflow.
 7. Review each agent's report for changes, quoted evidence, and warnings.
-8. Optional: enable GitHub Pages from main/root.
+8. Deploy the website as a Render Static Site using the steps below.
 
 The daily workflow uses `openrouter/free` in three independent jobs. A single publishing job commits the successful outputs. A failed agent leaves its existing feed untouched and does not block the others.
 
@@ -15,19 +15,31 @@ Each research agent owns one feed:
 
 | Agent instructions | Feed | Run locally | Daily search cap |
 |---|---|---|---|
-| [Greece Bouzoukia](./bouzoukia-instructions.md) | [venues.json](./venues.json) | `python update.py --research-limit 4` | 4 |
-| [Greece Tavernas](./greece-tavernas-instructions.md) | [greece-tavernas.json](./greece-tavernas.json) | `python update.py --greece-tavernas --research-limit 2` | 2 |
-| [Israel Tavernas](./israel-tavernas-instructions.md) | [israel-tavernas.json](./israel-tavernas.json) | `python update_israel_tavernas.py` | 2 |
+| [Greece Bouzoukia](./jobs/bouzoukia-instructions.md) | [venues.json](./venues.json) | `python jobs/update.py --research-limit 4` | 4 |
+| [Greece Tavernas](./jobs/greece-tavernas-instructions.md) | [greece-tavernas.json](./greece-tavernas.json) | `python jobs/update.py --greece-tavernas --research-limit 2` | 2 |
+| [Israel Tavernas](./jobs/israel-tavernas-instructions.md) | [israel-tavernas.json](./israel-tavernas.json) | `python jobs/update_israel_tavernas.py` | 2 |
 
-Set both API keys in the environment before running an agent locally.
+From the repository root, install job dependencies with `pip install -r jobs/requirements.txt` and set both API keys before running an agent locally.
 
-Both Greece feeds contain `updated` (an ISO date) and `venues` (the array of listing records). **All Venues** combines them; **Live Tavernas** reads just the Greek taverna feed. Israel Tavernas remains separate. For a local preview, run `python server.py` and open <http://localhost:10000>; opening the HTML directly will not load the JSON.
+The agents request English, Hebrew, and Greek display text for supported fields on verified updates. The website uses the selected language when a translation is available and falls back to the canonical text otherwise. Existing listings are not bulk translated, and research reports and evidence quotes stay unchanged.
 
-The header language switcher supports English, Hebrew (right to left), and Greek, and remembers the selection in the browser. It translates the interface across all three tabs; listing details stay in the published languages when the feeds do not provide a translation.
+Both Greece feeds contain `updated` (an ISO date) and `venues` (the array of listing records). **All Venues** combines them; **Live Tavernas** reads just the Greek taverna feed. Israel Tavernas remains separate.
+
+## Website and Render deployment
+
+The Next.js site renders the three JSON feeds to HTML at build time. English, Hebrew (right to left), and Greek have their own URLs, e.g. `/en/`, `/he/israel/`, and `/el/tavernas/`. The interface is translated; listing details without translations stay in their published languages. For local development, enter `app/`, run `npm ci` and `npm run dev`, then open <http://localhost:3000>. To check the production export, run `npm run build` followed by `npm run test:static` from `app/`.
+
+Next.js routes live in `app/src/app`, UI components in `app/src/components`, and `next-intl` catalogs in `app/src/i18n/messages`. Use `.tsx` for TypeScript files with JSX and `.ts` otherwise. Run `npm run typecheck` from `app/` to check types without a production build. Python research code and prompts live in `jobs/`; the feeds at the repository root are shared. Locale routes are generated at build time; there is no request-time language middleware.
+
+1. Push the changes to `main`. In the [Render Dashboard](https://dashboard.render.com), use **New > Blueprint** and connect the GitHub repository. The root [`render.yaml`](./render.yaml) creates a Static Site. To configure one manually, use branch `main`, leave **Root Directory** blank so the shared feeds are included, set the build command to `npm --prefix app ci --include=dev && npm --prefix app run build`, publish directory to `app/out`, environment variable `SKIP_INSTALL_DEPS=true`, and **Auto-Deploy: On Commit**. There is no start command.
+2. Deploy and open the Render URL. The Python API keys stay in GitHub Actions, not in Render. A commit to `main` that changes a venue feed triggers a new Render build; report-only commits do not trigger builds when using the Blueprint.
+3. If using a custom domain, add it in Render and set the Render build environment variable `SITE_URL` to the canonical origin (for example `https://music.example.com`). Redeploy so canonical links and the sitemap use that domain. Otherwise, the build uses Render's default site URL.
+
+Keep an existing Flask Web Service in place until the new Static Site is verified and any custom domain is moved. If you redeploy Flask from this revision, leave the root directory blank, set the build command to `pip install -r app/legacy/requirements.txt`, and set the start command to `gunicorn --chdir app/legacy server:app`. The Static Site does not use this fallback.
 
 The agents write `last-update.json`, `last-greece-tavernas-update.json`, and `last-israel-tavernas-update.json`, respectively. The Israel v3 feed keeps bilingual recurring venue programs and dated Greek live shows in separate arrays. The Israel agent rotates through branches and uses its second search to recheck a stale show or discover shows when none are due. It requires two corroborating sources for researched updates, never guesses current lineups, archives past events for 30 days, and reports conflicts and stale checks for review. The initial v3 data was imported as supplied.
 
-The updater logs each source fetch and the start of OpenRouter inference. If it runs longer than seven minutes, the workflow stops it and skips the commit.
+The updater logs each source fetch and the start of OpenRouter inference. Each OpenRouter attempt has a four-minute total deadline, including responses that keep sending data; timeouts are retried once. The workflow stops an agent after 23 minutes and skips publishing its output.
 
 The updater retries once if OpenRouter returns an empty or malformed completion. If the retry is also unusable, or OpenRouter reports an API error, the workflow fails without publishing.
 

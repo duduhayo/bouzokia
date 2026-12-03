@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: bouzokia-static
+    runtime: static
+    branch: main
+    buildCommand: npm --prefix app ci --include=dev && npm --prefix app run build
+    staticPublishPath: ./app/out
+    autoDeployTrigger: commit
+    envVars:
+      - key: SKIP_INSTALL_DEPS
+        value: "true"
+    buildFilter:
+      paths:
+        - app/src/**
+        - app/package*.json
+        - app/next.config.mjs
+        - app/tsconfig.json
+        - render.yaml
+        - venues.json
+        - greece-tavernas.json
+        - israel-tavernas.json

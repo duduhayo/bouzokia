@@ -26,24 +26,24 @@ jobs:
     needs: snapshot
     name: ${{ matrix.agent.name }}
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
         agent:
           - name: Greece Bouzoukia
             id: bouzoukia
-            command: update.py --research-limit 4
+            command: jobs/update.py --research-limit 4
             feed: venues.json
             report: last-update.json
           - name: Greece Tavernas
             id: greece-tavernas
-            command: update.py --greece-tavernas --research-limit 2
+            command: jobs/update.py --greece-tavernas --research-limit 2
             feed: greece-tavernas.json
             report: last-greece-tavernas-update.json
           - name: Israel Tavernas
             id: israel-tavernas
-            command: update_israel_tavernas.py
+            command: jobs/update_israel_tavernas.py
             feed: israel-tavernas.json
             report: last-israel-tavernas-update.json
     steps:
@@ -55,13 +55,14 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -r requirements.txt
+          cache-dependency-path: jobs/requirements.txt
+      - run: pip install -r jobs/requirements.txt
       - name: Fetch, reconcile, and rebuild
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           OPENROUTER_MODEL: openrouter/free
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
-        run: timeout --verbose --kill-after=10s 7m python -u ${{ matrix.agent.command }}
+        run: timeout --verbose --kill-after=10s 23m python -u ${{ matrix.agent.command }}
       - uses: actions/upload-artifact@v4
         with:
           name: venue-agent-${{ matrix.agent.id }}

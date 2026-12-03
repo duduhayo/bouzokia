@@ -5,11 +5,12 @@ import re
 import unicodedata
 from zoneinfo import ZoneInfo
 
-from update import MODEL, ROOT, match_citations, request_completion, search_web
+from update import JOBS, MODEL, ROOT, match_citations, request_completion, search_web
+from translations import collect_translations
 
 VENUES = ROOT / "israel-tavernas.json"
 REPORT = ROOT / "last-israel-tavernas-update.json"
-INSTRUCTIONS = ROOT / "israel-tavernas-instructions.md"
+INSTRUCTIONS = JOBS / "israel-tavernas-instructions.md"
 WEEKDAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
 HEBREW_DAYS = ("שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת", "ראשון")
 IDENTITY = ("venue_name_en", "venue_name_he", "city_en", "city_he")
@@ -157,11 +158,18 @@ def apply_verified(directory, target, result, evidence, today):
                     warnings.append(f"{label}: skipped; no dated branch citation.")
                     continue
                 schedule = {key: row[key] for key in (*SCHEDULE, "recurring_schedule")}
+                greek = row.get("schedule_text_el")
+                if isinstance(greek, str) and greek.strip():
+                    schedule["schedule_text_el"] = greek.strip()
+                else:
+                    warnings.append(f"{label}: missing Greek schedule; using the English schedule.")
                 verification = {
                     "schedule_confidence": "corroborated", "checked_at": checked,
                     "source_updated_at": row["source_post_date"],
                 }
                 if kind == "patches":
+                    if any(target[key] != schedule[key] for key in SCHEDULE):
+                        target.pop("schedule_text_el", None)
                     target.update(schedule)
                     target["verification"].update(verification)
                     target["source_urls"] = list(dict.fromkeys([*target["source_urls"], *sources]))
@@ -178,9 +186,15 @@ def apply_verified(directory, target, result, evidence, today):
                         continue
                     next_id = max(int(venue["id"].removeprefix("il-live-tav-")) for venue in venues) + 1
                     listing_id = f"il-live-tav-{next_id:03d}"
+                    performer_display = {key: details[key] for key in DISPLAY}
+                    greek = details.get("display_text_el")
+                    if isinstance(greek, str) and greek.strip():
+                        performer_display["display_text_el"] = greek.strip()
+                    else:
+                        warnings.append(f"{label}: missing Greek performer description; using English.")
                     venues.append({
                         "id": listing_id, **{key: row[key] for key in IDENTITY}, "status": "open", **schedule,
-                        "performers": {**{key: details[key] for key in DISPLAY}, "current_names": [], "names_published": False},
+                        "performers": {**performer_display, "current_names": [], "names_published": False},
                         "verification": {**verification, "open_checked_at": checked, "performer_confidence": "unknown"},
                         "source_urls": sources,
                     })
@@ -240,6 +254,9 @@ def apply_verified(directory, target, result, evidence, today):
                         warnings.append(f"{label}: manual review; published time or lineup differs.")
                         continue
                     existing.update(checked_at=checked, source_post_date=row["source_post_date"])
+                    translations = collect_translations(row, ("event_name", "time"), label, warnings)
+                    if translations:
+                        existing.setdefault("translations", {}).update(translations)
                     listing_id = existing["event_id"]
                 elif any(identity_key(event["venue"]) == identity_key(row["venue"])
                          and identity_key(event["event_name"]) == identity_key(row["event_name"])
@@ -249,9 +266,13 @@ def apply_verified(directory, target, result, evidence, today):
                 else:
                     slug = re.sub(r"[^\w]+", "-", f"{row['event_name']}-{row['venue']}-{row['city']}".casefold()).strip("-")
                     listing_id = f"il-gr-evt-{date}-{slug}"
-                    events.append({**{key: row[key] for key in EVENT}, "event_id": listing_id, "artists": artists,
-                                   "status": "scheduled", "source_url": source, "checked_at": checked,
-                                   "source_post_date": row["source_post_date"]})
+                    translations = collect_translations(row, ("event_name", "time"), label, warnings)
+                    event = {**{key: row[key] for key in EVENT}, "event_id": listing_id, "artists": artists,
+                             "status": "scheduled", "source_url": source, "checked_at": checked,
+                             "source_post_date": row["source_post_date"]}
+                    if translations:
+                        event["translations"] = translations
+                    events.append(event)
             published.append({"id": listing_id, "kind": kind, "citations": citations})
             break
     return published, warnings

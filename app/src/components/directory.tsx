@@ -1,0 +1,50 @@
+import {getFormatter, getTranslations} from 'next-intl/server';
+import clubs from '../../../venues.json';
+import tavernas from '../../../greece-tavernas.json';
+import israel from '../../../israel-tavernas.json';
+import {GreeceListings} from './greece-listings';
+import {IsraelListings} from './israel-listings';
+import {languageNames, routing, type Locale} from '../i18n/routing';
+import {sectionLabels, sectionPath, sections, type Section} from '../app/routes';
+import {displayDate} from '../i18n/format';
+
+const greece = [...clubs.venues, ...tavernas.venues].sort((a, b) => a.id - b.id);
+const updated = clubs.updated > tavernas.updated ? clubs.updated : tavernas.updated;
+
+function jerusalemToday() {
+  return new Intl.DateTimeFormat('sv-SE', {timeZone: 'Asia/Jerusalem', dateStyle: 'short'}).format(new Date());
+}
+
+export default async function Directory({locale, section}: {locale: Locale; section: Section}) {
+  const t = await getTranslations({locale});
+  const format = await getFormatter({locale});
+  const isIsrael = section === 'israel';
+  const showsTavernas = section === 'tavernas';
+
+  return <>
+    <header className="wrap">
+      <nav className="language-picker" aria-label={t('language')}>
+        {routing.locales.map(lang =>
+          <a key={lang} className="view-button" href={sectionPath(lang, section)}
+            lang={lang} hrefLang={lang} aria-current={lang === locale ? 'true' : undefined}>{languageNames[lang]}</a>
+        )}
+      </nav>
+      {!isIsrael && <span className="tag">{t('updated', {date: displayDate(format, updated), total: greece.length})}</span>}
+      <h1>{isIsrael ? t('israelTitle') : <>{t('heading')}<br /><bdi>2026–2027</bdi></>}</h1>
+      <p className="lead">{t(isIsrael ? 'israelIntro' : 'intro')}</p>
+      {!isIsrael && <div className="alert"><b>{t('important')}</b> {t('alert')}</div>}
+      <nav className="venue-views" aria-label={t('views')}>
+        {sections.map(key =>
+          <a key={key} className="view-button" href={sectionPath(locale, key)}
+            aria-current={key === section ? 'page' : undefined}>{t(sectionLabels[key])}</a>
+        )}
+      </nav>
+    </header>
+    <main className="wrap">
+      {isIsrael
+        ? <IsraelListings directory={israel} today={jerusalemToday()} />
+        : <GreeceListings listings={showsTavernas ? tavernas.venues : greece} tavernas={showsTavernas} />}
+    </main>
+    <footer className="footer"><div className="wrap">{t('footer')}</div></footer>
+  </>;
+}

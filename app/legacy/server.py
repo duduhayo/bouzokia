@@ -1,27 +1,31 @@
 import os
+from pathlib import Path
+
 from flask import Flask, send_from_directory
 
 app = Flask(__name__)
+LEGACY = Path(__file__).resolve().parent
+ROOT = LEGACY.parents[1]
 
 @app.get("/")
 def index():
-    return send_from_directory(".", "index.html")
+    return send_from_directory(LEGACY, "index.html")
 
 @app.get("/last-update.json")
 def last_update():
-    return send_from_directory(".", "last-update.json")
+    return send_from_directory(ROOT, "last-update.json")
 
 @app.get("/venues.json")
 def venues():
-    return send_from_directory(".", "venues.json")
+    return send_from_directory(ROOT, "venues.json")
 
 @app.get("/israel-tavernas.json")
 def israel_tavernas():
-    return send_from_directory(".", "israel-tavernas.json")
+    return send_from_directory(ROOT, "israel-tavernas.json")
 
 @app.get("/greece-tavernas.json")
 def greece_tavernas():
-    return send_from_directory(".", "greece-tavernas.json")
+    return send_from_directory(ROOT, "greece-tavernas.json")
 
 @app.get("/health")
 def health():
