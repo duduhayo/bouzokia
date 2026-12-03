@@ -1,8 +1,8 @@
 {
-  "checked": "2026-12-02",
+  "checked": "2026-12-03",
   "model": "openrouter/free",
-  "searchedBranch": "il-live-tav-003",
-  "searchedEvent": "il-gr-evt-2026-12-17-trio-athina",
+  "searchedBranch": "il-live-tav-004",
+  "searchedEvent": "il-gr-evt-2026-12-18-amir-schreiber",
   "published": [],
   "stale": {
     "named_event": [
@@ -18,8 +18,7 @@
     "venue_open_status": []
   },
   "warnings": [
-    "event_recheck il-gr-evt-2026-12-17-trio-athina is stale (date 2026-12-17 is 15 days from today 2026-12-02, exceeding named_event threshold of 2 days). Requires recheck per policy.",
-    "Multiple known_upcoming_events exceed 2-day stale threshold: il-gr-evt-2026-12-16-glykeria, il-gr-evt-2026-12-17-glykeria-yoav, il-gr-evt-2026-12-18-amir-schreiber, il-gr-evt-2026-12-21-amir-schreiber, il-gr-evt-2027-01-07-trio-athina. Requires recheck or manual review per stale policy.",
-    "il-live-tav-003: skipped; fewer than two corroborating citations."
+    "Event recheck for il-gr-evt-2026-12-18-amir-schreiber has only one independent source (kikar-hamusica.com, evidence index 5) confirming the 2026-12-18 date; a second independent source is required for automated publication per the two-source policy.",
+    "il-live-tav-004: skipped; fewer than two corroborating citations."
   ]
 }
