@@ -1,8 +1,8 @@
 {
-  "checked": "2026-12-03",
+  "checked": "2026-12-04",
   "model": "openrouter/free",
-  "searchedBranch": "il-live-tav-004",
-  "searchedEvent": "il-gr-evt-2026-12-18-amir-schreiber",
+  "searchedBranch": "il-live-tav-005",
+  "searchedEvent": "il-gr-evt-2026-12-21-amir-schreiber",
   "published": [],
   "stale": {
     "named_event": [
@@ -18,10 +18,8 @@
     "venue_open_status": []
   },
   "warnings": [
-    "il-live-tav-004: skipped; fewer than two corroborating citations.",
-    "נוيا أزن: skipped; fewer than two corroborating citations.",
-    "لپتريس دلسي: skipped; fewer than two corroborating citations.",
-    "ينب رحال: skipped; fewer than two corroborating citations.",
-    "Dinner & Party with Noa Ozen: skipped; fewer than two corroborating citations."
+    "Event recheck il-gr-evt-2026-12-21-amir-schreiber (Amir Schreiber and the Greek Groove, 2026-12-21 20:00, Music Square, Jerusalem): the supplied evidence supports the date/time/artist only via the OGO artist page, and sources 9 and 10 are identical mirrors that count once, with no documented post date and no 'Music Square' venue confirmation. Two independent dated sources are unavailable, so the event is left unchanged (not deleted, rescheduled, or cancelled) and needs rechecking.",
+    "Named lineup for Greek Salon Savyon Junction (il-live-tav-005, Or Yehuda) appears in only one source: the official Greek Salon Facebook post dated 2026-11-29 (source 4) advertises 'לפטריס דליס / Patrice Delice' for Saturday 2026-12-05 plus a full rotating weekly roster (Maya Sol, Boaz Taviv, Noya Ozen, Uz Malach, Patrice Delice). The parallel Instagram Savyon roster (source 3) is truncated and unreadable, so only one independent source exists. Per the two-source rule, performers.current_names remains empty; a second independent dated source is required before publishing.",
+    "Recheck mode was active because a named event was stale, so no selected-city discovery additions were proposed. Additional verification caveat: the Facebook page handle (facebook.com/salon.yavne) differs from the branch city, though its content explicitly labels the 'צומת סביון' section. The unchanged weekly schedule (Sun-Thu & Sat evening, Fri lunch) is corroborated by the official site (source 2) and directory (source 0) but was not re-patched because those sources carry no documented post date and the recurring schedule is not yet stale (checked 2026-11-30)."
   ]
 }
