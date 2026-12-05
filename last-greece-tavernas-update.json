@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-05",
   "model": "openrouter/free",
   "sources": [
     "https://outnow.gr/athina/mezedopoleia/",
@@ -10,21 +10,40 @@
   "changedIds": [],
   "addedIds": [],
   "warnings": [
-    "Uncertain Sunday start time for Kanella Piraeus (id 62) – sources disagree on the Sunday start time; confirm with the venue before booking.",
-    "Ambiguous venue name 'Κορυδ..' in source text; no schedule information provided, cannot verify live show.",
-    "Ambiguous venue name 'Άλιμος Αλιμανάκη' in source text; no schedule information provided, cannot verify live show.",
-    "Ambiguous venue name 'Μεζεδοπωλεία στο Περιστέρι Μαντάμ Πελαζί' in source text; no schedule information provided, cannot verify live show.",
-    "Ambiguous venue name 'Ο Τέντζερης και το Καπάκι Κρεσέντο' in source text; no schedule information provided, cannot verify live show.",
-    "Ambiguous venue name 'Meze d’ music' in source text; no schedule information provided, cannot verify live show.",
-    "Ambiguous venue name 'Βύρωνος Πολιτεία' in source text; no schedule information provided, cannot verify live show.",
-    "Ambiguous venue name 'Οινοσχολείο επί τω λαϊκότερον' in source text; no schedule information provided, cannot verify live show.",
-    "Ambiguous venue name 'Αρόδου Διπλόχορδο live' in source text; no schedule information provided, cannot verify live show.",
-    "Ambiguous venue name 'Τα πάνω κάτω Κρασοπενιές Μουσική Γωνιά' in source text; no schedule information provided, cannot verify live show.",
-    "Ambiguous venue name 'Το κανταράκι Ανεφάνη' in source text; no schedule information provided, cannot verify live show.",
-    "Ambiguous venue name 'Το Ποντίκι Γυμνάσιο' in source text; no schedule information provided, cannot verify live show.",
-    "Ambiguous venue name 'Μεζεδοπωλείο Η κληματαριά' in source text; no schedule information provided, cannot verify live show.",
-    "Ambiguous venue name 'Χρήσιμα' in source text; no schedule information provided, cannot verify live show."
+    "Thessaloniki: No venues meeting the Live Taverna filter were found in the supplied source text for Thessaloniki as of 2026-12-05. Data coverage is Athens (including Piraeus) only based on provided evidence.",
+    "id 59 (Kotili): Existing listing claims live music daily Mon-Sun; however, the supplied source text does not confirm daily live show days. Treat as uncertain; verify with venue before booking.",
+    "Possible duplicate Stou Thoma: Existing entry id 57 (Stou Thoma, Agia Sofia, Piraeus) and outnow listing 'Stou Thoma Pirea' may refer to the same venue. Do not add duplicate; review for possible transfer.",
+    "Spangos/Spaggos confusion: Addition 'Spangos Pirea' (Spangos Pirea) may be confused with existing entry id 60 (Spaggos, Mikrolimano, Piraeus). Both are in Piraeus but different areas; verify distinct venues.",
+    "Mantam Pelazi days: Addition Mantam Pelazi (Mantam Pelazi) has live music 'almost every night' per source text; specific show days not announced. Days set as TBA per instructions; confirm with venue.",
+    "All uncertain existing listings remain unchanged; conflicts explained in warnings above. Confirmed closures remain listed as Closed (none in current dataset).",
+    "Ta Pano Kato: not researched; daily search limit reached.",
+    "To Kantaraki: not researched; daily search limit reached.",
+    "Vryonos Politeia: not researched; daily search limit reached.",
+    "Oinoscholeio Neos Kosmos: not researched; daily search limit reached.",
+    "Krasopenies: not researched; daily search limit reached.",
+    "Ellados Eikones: not researched; daily search limit reached.",
+    "Spangos Pirea: not researched; daily search limit reached.",
+    "Agioniri Mezeotechnio: not researched; daily search limit reached.",
+    "Mantam Pelazi: not researched; daily search limit reached.",
+    "Mousiki Gonia: not researched; daily search limit reached.",
+    "Kresento: not researched; daily search limit reached.",
+    "Anefani: no named live performers or ensemble is provided; the proposed artists field is generic. The schedule is inconsistent: anefani.gr/el says live music Friday to Sunday, while the dated Instagram post says live music every day of the week. The dated social post is from 2025-12-09, not a current upcoming show or clearly current recurring schedule for 2026-12-05. No two independent current dated sources confirm the same performers and schedule.",
+    "Diplochordo: source 2 explicitly states “ΤΟ ΔΙΠΛΟΧΟΡΔΟ ΔΕΝ ΛΕΙΤΟΥΡΓΕΙ” (“Diplochordo does not operate”), contradicting the proposed status “Open.” No dated upcoming show or active recurring schedule is provided, and no named live performers or ensemble is identified. The proposed Friday/Saturday days are not supported by the evidence.",
+    "No item met the requirement for current, dated evidence from two independent sites identifying the same venue, live performers or ensemble, and an upcoming show date or active recurring schedule.",
+    "Anefani: proposal not corroborated; left unchanged.",
+    "Diplochordo: proposal not corroborated; left unchanged."
   ],
-  "research": [],
-  "dataSha256": "c15b8e27666bf921324b86ded3f89695c899a4c182b8b7e3bca309f888c5631c"
+  "research": [
+    {
+      "venue": "Anefani",
+      "checked": "2026-12-05",
+      "citations": []
+    },
+    {
+      "venue": "Diplochordo",
+      "checked": "2026-12-05",
+      "citations": []
+    }
+  ],
+  "dataSha256": "0f8120b6aaeb793f5eb35584b6cc77c0526e51e932a746e20eeaa112b666a0d7"
 }

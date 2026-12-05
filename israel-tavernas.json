@@ -1,12 +1,12 @@
 {
   "schema_version": "3.0",
   "dataset": "israel_live_greek_tavernas_and_performers",
-  "generated_at": "2026-11-30T16:01:00+02:00",
+  "generated_at": "2026-12-05T15:25:34+02:00",
   "language": "bilingual-he-en",
   "scope": "Operating Israeli tavernas and Greek live-music venues, with recurring schedules, performer identity when published, and a separate list of dated Greek live events.",
   "important_note": "Many tavernas publish the singer only in a weekly Instagram/Facebook story or booking post. Empty current_names means the venue is active but no dependable current performer name was found. previously_advertised_names must never be shown as the current lineup without a new dated post.",
   "venue_count": 15,
-  "upcoming_event_count": 7,
+  "upcoming_event_count": 6,
   "venues": [
     {
       "id": "il-live-tav-001",
@@ -643,22 +643,6 @@
   ],
   "upcoming_events": [
     {
-      "event_id": "il-gr-evt-2026-12-04-trio-athina",
-      "event_name": "TRIO ATHINA – Greek-Israeli Taverna",
-      "date": "2026-12-04",
-      "time": "14:00",
-      "venue": "Zappa Herzliya",
-      "city": "Herzliya",
-      "artists": [
-        "Notis Chaliotis",
-        "Eleni Strati",
-        "Almog Look"
-      ],
-      "event_type": "ticketed Greek live show",
-      "status": "scheduled",
-      "source_url": "https://www.zappa-club.co.il/eventseries/trio-athina-3680469/"
-    },
-    {
       "event_id": "il-gr-evt-2026-12-16-glykeria",
       "event_name": "Glykeria – 40 years of Magical Nights",
       "date": "2026-12-16",
@@ -671,22 +655,6 @@
       "event_type": "ticketed Greek concert",
       "status": "scheduled",
       "source_url": "https://www.ogo.co.il/he/event/il/tel-aviv/2026/12/16/glikeri-performing-t-uptown-nTKyK4uVentf58z7AZTHZK"
-    },
-    {
-      "event_id": "il-gr-evt-2026-12-17-glykeria-yoav",
-      "event_name": "Greek night at Dan Jerusalem",
-      "date": "2026-12-17",
-      "time": "evening",
-      "venue": "Dan Jerusalem Hotel",
-      "city": "Jerusalem",
-      "artists": [
-        "Glykeria",
-        "Yoav Yitzhak"
-      ],
-      "event_type": "hotel package with Greek dinner and live show",
-      "status": "scheduled",
-      "price_notes": "e-dan package: ₪1,497 single; ₪1,702 couple",
-      "source_url": "https://israeling.co.il/jerusalem-vacay/hotels-jlm/dan-jerusalem-greek-night-glykeria-2026/"
     },
     {
       "event_id": "il-gr-evt-2026-12-17-trio-athina",
@@ -704,6 +672,22 @@
       "status": "scheduled",
       "price_notes": "₪124-₪139",
       "source_url": "https://muzi.co.il/event/trio-athina/"
+    },
+    {
+      "event_id": "il-gr-evt-2026-12-17-glykeria-yoav",
+      "event_name": "Greek night at Dan Jerusalem",
+      "date": "2026-12-17",
+      "time": "evening",
+      "venue": "Dan Jerusalem Hotel",
+      "city": "Jerusalem",
+      "artists": [
+        "Glykeria",
+        "Yoav Yitzhak"
+      ],
+      "event_type": "hotel package with Greek dinner and live show",
+      "status": "scheduled",
+      "price_notes": "e-dan package: ₪1,497 single; ₪1,702 couple",
+      "source_url": "https://israeling.co.il/jerusalem-vacay/hotels-jlm/dan-jerusalem-greek-night-glykeria-2026/"
     },
     {
       "event_id": "il-gr-evt-2026-12-18-amir-schreiber",
@@ -791,5 +775,24 @@
       "event date changes",
       "source page is older than event announcement"
     ]
-  }
+  },
+  "event_history": [
+    {
+      "event_id": "il-gr-evt-2026-12-04-trio-athina",
+      "event_name": "TRIO ATHINA – Greek-Israeli Taverna",
+      "date": "2026-12-04",
+      "time": "14:00",
+      "venue": "Zappa Herzliya",
+      "city": "Herzliya",
+      "artists": [
+        "Notis Chaliotis",
+        "Eleni Strati",
+        "Almog Look"
+      ],
+      "event_type": "ticketed Greek live show",
+      "status": "scheduled",
+      "source_url": "https://www.zappa-club.co.il/eventseries/trio-athina-3680469/"
+    }
+  ],
+  "seed_generated_at": "2026-11-30T16:01:00+02:00"
 }
