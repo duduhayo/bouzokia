@@ -7,25 +7,36 @@
     "https://kleisetrapezi.gr/en/poli/athina/zontani-mousiki/"
   ],
   "sourceFailures": [],
+  "socialSearch": {
+    "query": "Πειραιάς μουσικά μεζεδοπωλεία ρεμπετάδικα ζωντανή μουσική πρόγραμμα 2026-12",
+    "results": {
+      "facebook.com": [
+        "https://www.facebook.com/SpaggosMusicRestaurant",
+        "https://www.facebook.com/p/Giannis-Barbaris-100052764101258",
+        "https://www.facebook.com/gpstomusic/posts/-%CF%80%CE%AC%CE%BF%CE%BB%CE%B1-%CE%B4%CE%AE%CE%BC%CE%BF%CF%82-%CE%B1%CE%BD%CE%B1%CF%83%CF%84%CE%B1%CF%83%CE%B9%CE%AC%CE%B4%CE%B7%CF%82-%CF%84%CE%B1-%CF%80%CE%B9%CE%BF-%CF%83%CF%85%CE%BD%CE%B1%CF%81%CF%80%CE%B1%CF%83%CF%84%CE%B9%CE%BA%CE%AC-%CE%BC%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CE%AC-%CE%B2%CF%81%CE%AC%CE%B4%CE%B9%CE%B1-%CF%83%CF%84%CE%BF-hotel-music-hal/122229413666063337",
+        "https://www.facebook.com/pamepsirri/posts/%CE%BA%CE%B1%CE%B9-%CE%B1%CF%85%CF%84%CE%AE-%CF%84%CE%B7-%CE%B2%CE%B4%CE%BF%CE%BC%CE%AC%CE%B4%CE%B1-%CF%80%CE%AC%CE%BC%CE%B5-%CF%88%CF%85%CF%81%CF%81%CE%AE%CE%BC%CE%B5-%CE%B6%CF%89%CE%BD%CF%84%CE%B1%CE%BD%CE%AE-%CE%BC%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CE%AE-%CF%83%CF%84%CE%B7%CE%BD-%CF%8C%CE%BC%CE%BF%CF%81%CF%86%CE%B7-%CE%B1%CF%85%CE%BB%CE%AE-%CE%BC%CE%B1%CF%82-%CE%B1%CF%80%CF%8C-%CF%80%CE%B1%CF%81%CE%B1%CF%83%CE%BA/2706160336292077",
+        "https://www.facebook.com/CityofAthensOfficial/posts/-%CE%B1%CE%B8%CE%B7%CE%BD%CE%B1%CF%8A%CE%BA%CE%AE-%CE%B1%CF%80%CE%BF%CE%BA%CF%81%CE%B9%CE%AC-2026%CE%BF-%CE%B4%CE%AE%CE%BC%CE%BF%CF%82-%CE%B1%CE%B8%CE%B7%CE%BD%CE%B1%CE%AF%CF%89%CE%BD-%CE%B3%CE%B9%CE%BF%CF%81%CF%84%CE%AC%CE%B6%CE%B5%CE%B9-%CF%84%CE%B7%CE%BD-%CE%B1%CF%80%CE%BF%CE%BA%CF%81%CE%B9%CE%AC-%CE%BC%CE%B5-%CE%AD%CE%BD%CE%B1-%CF%80%CE%BB%CE%BF%CF%8D%CF%83%CE%B9%CE%BF-%CE%BA%CE%B1%CE%B9-/1204799345166598"
+      ],
+      "instagram.com": [
+        "https://www.instagram.com/popular/%CF%84%CE%B1%CE%B2%CE%AD%CF%81%CE%BD%CE%B5%CF%82-%CE%BC%CE%B5-%CE%BC%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CE%AE",
+        "https://www.instagram.com/p/DSfcvFXjSbi?hl=en",
+        "https://www.instagram.com/reel/De_zQ8NO4yy",
+        "https://www.instagram.com/reel/C8FKuWRI_K6",
+        "https://www.instagram.com/reel/DgF-ZqolPNP"
+      ]
+    }
+  },
   "changedIds": [],
   "addedIds": [],
   "warnings": [
-    "The source text mentions 'To Kantaraki' as having live music every Sunday lunchtime, but existing data (id 60) lists 'Spaggos' as the venue in Mikrolimano, Piraeus with live shows only on Friday and Saturday. No existing entry for 'To Kantaraki' is present; this is a new addition based on source text.",
-    "Bodega Live is listed in existing data (id 63) with no days specified and empty confidence. Source text confirms live music on Tuesday, Friday and Saturday, so days have been added. Confidence was previously empty; now marked as confirmed.",
-    "To Kantaraki: No confirmed upcoming show date or recurring schedule found across two independent sources. Venue identity and location confirmed, but performance schedule remains unconfirmed.",
-    "Bodega Live: Price, area, and artists fields are unconfirmed. Greek-language sources confirm the venue operates Tue/Fri/Sat with Christos Cholidis and Nivo, but English sources lack dated performer quotes. No two independent sites identify the same upcoming show date.",
-    "Both venues have 'Not published' price fields with no independent price citations.",
-    "To Kantaraki: proposal not corroborated; left unchanged.",
-    "Bodega Live: proposal not corroborated; left unchanged."
+    "Only one confirmed citation pair found. The proposed change to add Sunday is not yet confirmed as a permanent schedule change; it appears as a single event or limited run based on available dated posts.",
+    "Price remains 'Not published' across all sources; no pricing data confirmed.",
+    "The December 7, 2026 date is not explicitly listed in the provided text; the closest confirmed Sunday dates are December 6 and December 13, 2026.",
+    "Spaggos: proposal not corroborated; left unchanged."
   ],
   "research": [
     {
-      "venue": "To Kantaraki",
-      "checked": "2026-12-07",
-      "citations": []
-    },
-    {
-      "venue": "Bodega Live",
+      "venue": "Spaggos",
       "checked": "2026-12-07",
       "citations": []
     }
