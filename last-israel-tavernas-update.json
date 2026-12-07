@@ -1,15 +1,14 @@
 {
-  "checked": "2026-12-02",
+  "checked": "2026-12-06",
   "model": "openrouter/free",
-  "searchedBranch": "il-live-tav-003",
-  "searchedEvent": "il-gr-evt-2026-12-17-trio-athina",
+  "searchedBranch": "il-live-tav-007",
+  "searchedEvent": "il-gr-evt-2026-12-16-glykeria",
   "published": [],
   "stale": {
     "named_event": [
-      "il-gr-evt-2026-12-04-trio-athina",
       "il-gr-evt-2026-12-16-glykeria",
-      "il-gr-evt-2026-12-17-glykeria-yoav",
       "il-gr-evt-2026-12-17-trio-athina",
+      "il-gr-evt-2026-12-17-glykeria-yoav",
       "il-gr-evt-2026-12-18-amir-schreiber",
       "il-gr-evt-2026-12-21-amir-schreiber",
       "il-gr-evt-2027-01-07-trio-athina"
@@ -18,8 +17,6 @@
     "venue_open_status": []
   },
   "warnings": [
-    "event_recheck il-gr-evt-2026-12-17-trio-athina is stale (date 2026-12-17 is 15 days from today 2026-12-02, exceeding named_event threshold of 2 days). Requires recheck per policy.",
-    "Multiple known_upcoming_events exceed 2-day stale threshold: il-gr-evt-2026-12-16-glykeria, il-gr-evt-2026-12-17-glykeria-yoav, il-gr-evt-2026-12-18-amir-schreiber, il-gr-evt-2026-12-21-amir-schreiber, il-gr-evt-2027-01-07-trio-athina. Requires recheck or manual review per stale policy.",
-    "il-live-tav-003: skipped; fewer than two corroborating citations."
+    "Artist 'פגי זינה' mentioned in undated blog post about upcoming show; no explicit date linking to venue and future date"
   ]
 }

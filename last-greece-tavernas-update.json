@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-05",
   "model": "openrouter/free",
   "sources": [
     "https://outnow.gr/athina/mezedopoleia/",
@@ -10,45 +10,40 @@
   "changedIds": [],
   "addedIds": [],
   "warnings": [
-    "Kotili (id 59): Source text does not list Kotili among musical mezedopoleia or live music venues; existing Mon–Sun schedule is unverified. Kept unchanged pending verification (watchlist lead).",
-    "Madam Pelazi (id 61): Source text lists live music 'almost every evening' in Peristeri, conflicting with existing Fri–Sat days. Kept unchanged; vague wording does not support specific day changes.",
-    "Kanella Piraeus (id 62): Source text lists Kanella Piraeus as a live music venue but does not specify show days; existing Sat–Sun remains unverified by this source.",
-    "Stou Thoma (id 57): Existing area 'Agia Sofia, Piraeus' may combine neighborhoods; source text places the venue in Piraeus only. Flagged for address review; no change proposed.",
-    "Etsi ki Allios (id 55): Source text lists Sunday midday while existing note cites Friday/Saturday evenings; days match (Fri–Sun) but dayparts are disputed. Hours omitted per policy.",
-    "Spaggos (id 60): Patched to add Sunday and named artists per Kleise Trapezi 2026–27 guide and events page.",
-    "Diplochordo Live and Sfinga Music Theatre are reported closed for now in source text; not added because no upcoming live show is announced.",
-    "Kresento (Peristeri) lists 'Fragile Party' which may be DJ-only; not added pending confirmation of singers or musicians on site.",
-    "Gymnasio Mezedopoleio (Nea Filadelfeia) has ambiguous days in source ('Sunday / daily / live Sun 17:00'); not added pending clarification.",
-    "Watchlist leads (Geros tou Moria, Lyra, Stou Korre, and Hebrew-script leads) are not present in source text; treated as unverified leads only.",
-    "No source text was provided for Thessaloniki; no additions or patches proposed for Thessaloniki.",
-    "Epi to Laikoteron: not researched; daily search limit reached.",
+    "Thessaloniki: No venues meeting the Live Taverna filter were found in the supplied source text for Thessaloniki as of 2026-12-05. Data coverage is Athens (including Piraeus) only based on provided evidence.",
+    "id 59 (Kotili): Existing listing claims live music daily Mon-Sun; however, the supplied source text does not confirm daily live show days. Treat as uncertain; verify with venue before booking.",
+    "Possible duplicate Stou Thoma: Existing entry id 57 (Stou Thoma, Agia Sofia, Piraeus) and outnow listing 'Stou Thoma Pirea' may refer to the same venue. Do not add duplicate; review for possible transfer.",
+    "Spangos/Spaggos confusion: Addition 'Spangos Pirea' (Spangos Pirea) may be confused with existing entry id 60 (Spaggos, Mikrolimano, Piraeus). Both are in Piraeus but different areas; verify distinct venues.",
+    "Mantam Pelazi days: Addition Mantam Pelazi (Mantam Pelazi) has live music 'almost every night' per source text; specific show days not announced. Days set as TBA per instructions; confirm with venue.",
+    "All uncertain existing listings remain unchanged; conflicts explained in warnings above. Confirmed closures remain listed as Closed (none in current dataset).",
     "Ta Pano Kato: not researched; daily search limit reached.",
     "To Kantaraki: not researched; daily search limit reached.",
-    "Vyronos Politeia: not researched; daily search limit reached.",
-    "Oinoscholeio: not researched; daily search limit reached.",
+    "Vryonos Politeia: not researched; daily search limit reached.",
+    "Oinoscholeio Neos Kosmos: not researched; daily search limit reached.",
     "Krasopenies: not researched; daily search limit reached.",
     "Ellados Eikones: not researched; daily search limit reached.",
-    "Korydallios: not researched; daily search limit reached.",
+    "Spangos Pirea: not researched; daily search limit reached.",
+    "Agioniri Mezeotechnio: not researched; daily search limit reached.",
+    "Mantam Pelazi: not researched; daily search limit reached.",
     "Mousiki Gonia: not researched; daily search limit reached.",
-    "Rebetiko of Psyrri: not researched; daily search limit reached.",
-    "Aftos Mas Eleyipe: not researched; daily search limit reached.",
-    "Pontiki: not researched; daily search limit reached.",
-    "Spaggos (id 0): Only one independent source (events.musicofourdesire.com) identifies the specific ensemble (Giannis Barbaris, Maria Nomikou, Panos Manesis) and recurring Sunday schedule with upcoming dates. Venue's Facebook posts mention live music but do not name performers or specific dates. No second independent source confirms the same performers and schedule.",
-    "Anefani Athens (id 1): Only one independent source (events.musicofourdesire.com) identifies the specific performers (Eleni Foti on Sundays, Panos Bletzas & Stavroula Esambalidi on Fri/Sat) and upcoming dates. Venue's Instagram post (2025) and Facebook post (2022) are outdated and do not name the current performers. No second independent current source confirms the same performers and schedule.",
-    "Spaggos: proposal not corroborated; left unchanged.",
-    "Anefani Athens: proposal not corroborated; left unchanged."
+    "Kresento: not researched; daily search limit reached.",
+    "Anefani: no named live performers or ensemble is provided; the proposed artists field is generic. The schedule is inconsistent: anefani.gr/el says live music Friday to Sunday, while the dated Instagram post says live music every day of the week. The dated social post is from 2025-12-09, not a current upcoming show or clearly current recurring schedule for 2026-12-05. No two independent current dated sources confirm the same performers and schedule.",
+    "Diplochordo: source 2 explicitly states “ΤΟ ΔΙΠΛΟΧΟΡΔΟ ΔΕΝ ΛΕΙΤΟΥΡΓΕΙ” (“Diplochordo does not operate”), contradicting the proposed status “Open.” No dated upcoming show or active recurring schedule is provided, and no named live performers or ensemble is identified. The proposed Friday/Saturday days are not supported by the evidence.",
+    "No item met the requirement for current, dated evidence from two independent sites identifying the same venue, live performers or ensemble, and an upcoming show date or active recurring schedule.",
+    "Anefani: proposal not corroborated; left unchanged.",
+    "Diplochordo: proposal not corroborated; left unchanged."
   ],
   "research": [
     {
-      "venue": "Spaggos",
-      "checked": "2026-12-03",
+      "venue": "Anefani",
+      "checked": "2026-12-05",
       "citations": []
     },
     {
-      "venue": "Anefani Athens",
-      "checked": "2026-12-03",
+      "venue": "Diplochordo",
+      "checked": "2026-12-05",
       "citations": []
     }
   ],
-  "dataSha256": "c15b8e27666bf921324b86ded3f89695c899a4c182b8b7e3bca309f888c5631c"
+  "dataSha256": "0f8120b6aaeb793f5eb35584b6cc77c0526e51e932a746e20eeaa112b666a0d7"
 }
