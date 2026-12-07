@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05",
+  "updated": "2026-12-07",
   "model": "openrouter/free",
   "sources": [
     "https://outnow.gr/athina/mezedopoleia/",
@@ -8,42 +8,70 @@
   ],
   "sourceFailures": [],
   "changedIds": [],
-  "addedIds": [],
+  "addedIds": [
+    63
+  ],
   "warnings": [
-    "Thessaloniki: No venues meeting the Live Taverna filter were found in the supplied source text for Thessaloniki as of 2026-12-05. Data coverage is Athens (including Piraeus) only based on provided evidence.",
-    "id 59 (Kotili): Existing listing claims live music daily Mon-Sun; however, the supplied source text does not confirm daily live show days. Treat as uncertain; verify with venue before booking.",
-    "Possible duplicate Stou Thoma: Existing entry id 57 (Stou Thoma, Agia Sofia, Piraeus) and outnow listing 'Stou Thoma Pirea' may refer to the same venue. Do not add duplicate; review for possible transfer.",
-    "Spangos/Spaggos confusion: Addition 'Spangos Pirea' (Spangos Pirea) may be confused with existing entry id 60 (Spaggos, Mikrolimano, Piraeus). Both are in Piraeus but different areas; verify distinct venues.",
-    "Mantam Pelazi days: Addition Mantam Pelazi (Mantam Pelazi) has live music 'almost every night' per source text; specific show days not announced. Days set as TBA per instructions; confirm with venue.",
-    "All uncertain existing listings remain unchanged; conflicts explained in warnings above. Confirmed closures remain listed as Closed (none in current dataset).",
-    "Ta Pano Kato: not researched; daily search limit reached.",
-    "To Kantaraki: not researched; daily search limit reached.",
-    "Vryonos Politeia: not researched; daily search limit reached.",
-    "Oinoscholeio Neos Kosmos: not researched; daily search limit reached.",
-    "Krasopenies: not researched; daily search limit reached.",
+    "No new venues found in Thessaloniki; all additions are in Athens.",
+    "Some venues (e.g., To Kantaraki, Bodega Live) have unclear or unstated operating days beyond those explicitly mentioned; confirm with venue for exact schedule.",
+    "Price information for several venues is not published; status remains 'Open' with 'Not published' price.",
+    "Doors Live Art: not researched; daily search limit reached.",
+    "Chalet Politeia: not researched; daily search limit reached.",
+    "Baraonda Music Hall: not researched; daily search limit reached.",
     "Ellados Eikones: not researched; daily search limit reached.",
-    "Spangos Pirea: not researched; daily search limit reached.",
-    "Agioniri Mezeotechnio: not researched; daily search limit reached.",
-    "Mantam Pelazi: not researched; daily search limit reached.",
-    "Mousiki Gonia: not researched; daily search limit reached.",
+    "Anefani Athens: not researched; daily search limit reached.",
+    "Bodega Live: not researched; daily search limit reached.",
+    "Spangos: not researched; daily search limit reached.",
+    "To Kantaraki: not researched; daily search limit reached.",
     "Kresento: not researched; daily search limit reached.",
-    "Anefani: no named live performers or ensemble is provided; the proposed artists field is generic. The schedule is inconsistent: anefani.gr/el says live music Friday to Sunday, while the dated Instagram post says live music every day of the week. The dated social post is from 2025-12-09, not a current upcoming show or clearly current recurring schedule for 2026-12-05. No two independent current dated sources confirm the same performers and schedule.",
-    "Diplochordo: source 2 explicitly states “ΤΟ ΔΙΠΛΟΧΟΡΔΟ ΔΕΝ ΛΕΙΤΟΥΡΓΕΙ” (“Diplochordo does not operate”), contradicting the proposed status “Open.” No dated upcoming show or active recurring schedule is provided, and no named live performers or ensemble is identified. The proposed Friday/Saturday days are not supported by the evidence.",
-    "No item met the requirement for current, dated evidence from two independent sites identifying the same venue, live performers or ensemble, and an upcoming show date or active recurring schedule.",
-    "Anefani: proposal not corroborated; left unchanged.",
-    "Diplochordo: proposal not corroborated; left unchanged."
+    "Oinoscholeio: not researched; daily search limit reached.",
+    "Ta Pano Kato: not researched; daily search limit reached.",
+    "Gymnasio Mezedopoleio: not researched; daily search limit reached.",
+    "Etsi ki Allios: not researched; daily search limit reached.",
+    "Stou Thoma: not researched; daily search limit reached.",
+    "Agioneri Mezedotechneio: not researched; daily search limit reached.",
+    "Kotili: not researched; daily search limit reached.",
+    "Spaggos: not researched; daily search limit reached.",
+    "Madam Pelazie: not researched; daily search limit reached.",
+    "Kanella Piraeus: not researched; daily search limit reached.",
+    "ID 0 (To Kantaraki): No evidence of a recurring schedule or upcoming show with artist Gogo Tsampa. Sources only show general venue info or unrelated venue (Enastron).",
+    "ID 1 (Bodega Live): Artist list varies across sources (Triantafyllos, Petros Imvrios, Michalis Maragakis vs Christos Cholidis, Nivo, Goin' Through, Isorropistis). Confirmed core recurring cast from Greek sources (goout.gr, u-pass.gr) includes Christos Cholidis, Nivo, Goin' Through, Isorropistis. Triantafyllos appears only in u-pass.gr Christmas page. Nikos Vourliotis appears only in events.musicofourdesire.com. Proposed artist list only partially matches confirmed recurring lineup.",
+    "ID 1 (Bodega Live): Price 'Not published' confirmed — u-pass.gr states 'Festive prices have not been announced yet' and 'Prices may differ on festive dates; you'll find the exact prices in the app'.",
+    "ID 1 (Bodega Live): Area 'Peristeri' confirmed by multiple sources.",
+    "ID 1 (Bodega Live): Days ['Tue', 'Fri', 'Sat'] confirmed by goout.gr, u-pass.gr, athens24.com, and events.musicofourdesire.com event dates.",
+    "To Kantaraki: proposal not corroborated; left unchanged.",
+    "Bodega Live: incomplete Hebrew/Greek translations for area; using source text.",
+    "Bodega Live: incomplete Hebrew/Greek translations for artists; using source text.",
+    "Bodega Live: incomplete Hebrew/Greek translations for price; using source text."
   ],
   "research": [
     {
-      "venue": "Anefani",
-      "checked": "2026-12-05",
+      "venue": "To Kantaraki",
+      "checked": "2026-12-07",
       "citations": []
     },
     {
-      "venue": "Diplochordo",
-      "checked": "2026-12-05",
-      "citations": []
+      "venue": "Bodega Live",
+      "checked": "2026-12-07",
+      "citations": [
+        {
+          "url": "https://u-pass.gr/en/bouzoukia/bodega/xristougenna",
+          "quote": "This season's line-up at Bodega Live Experience: Michalis Maragakis, Petros Imvrios, Triantafyllos"
+        },
+        {
+          "url": "https://www.goout.gr/venue/bodega-music-hall",
+          "quote": "Το πρόγραμμα έχει ήδη ξεκινήσει και πραγματοποιείται κάθε Τρίτη, Παρασκευή και Σάββατο, στις 23:30"
+        },
+        {
+          "url": "https://events.musicofourdesire.com/venue/bodega-live-experience",
+          "quote": "Christos Cholidis, Nikos Vourliotis, Goin' Through, IsorropistisTue 15 Dec, 11:30 PMBODEGA Live Experience"
+        },
+        {
+          "url": "https://www.athens24.com/agenda/christos-cholidis-and-nivo-at-bodega-2026-2027.html",
+          "quote": "Performances continue every Tuesday, Friday and Saturday at 67 Agias Paraskevis Street, Peristeri"
+        }
+      ]
     }
   ],
-  "dataSha256": "0f8120b6aaeb793f5eb35584b6cc77c0526e51e932a746e20eeaa112b666a0d7"
+  "dataSha256": "eb4461fe69b9a864bb3b39dc2bb4ee1a3019a9632ffab9dba66c0b1edc7c358f"
 }

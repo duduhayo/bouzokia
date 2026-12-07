@@ -1,8 +1,9 @@
 {
-  "checked": "2026-12-06",
+  "checked": "2026-12-07",
   "model": "openrouter/free",
-  "searchedBranch": "il-live-tav-007",
-  "searchedEvent": "il-gr-evt-2026-12-16-glykeria",
+  "searchedBranch": "il-live-tav-008",
+  "searchedEvent": "il-gr-evt-2026-12-17-trio-athina",
+  "discoveryCity": "מגדל",
   "published": [],
   "stale": {
     "named_event": [
@@ -16,7 +17,5 @@
     "recurring_schedule": [],
     "venue_open_status": []
   },
-  "warnings": [
-    "Artist 'פגי זינה' mentioned in undated blog post about upcoming show; no explicit date linking to venue and future date"
-  ]
+  "warnings": []
 }
