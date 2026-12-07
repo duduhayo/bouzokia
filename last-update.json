@@ -6,51 +6,28 @@
     "https://outnow.gr/mpouzoukia/",
     "https://kleisetrapezi.gr/en/poli/athina/bouzoukia/",
     "https://kleisetrapezi.gr/en/events/",
-    "https://kleisetrapezi.gr/en/poli/athina/zontani-mousiki/"
+    "https://kleisetrapezi.gr/en/poli/athina/zontani-mousiki/",
+    "https://kleisetrapezi.gr/en/poli/thessaloniki/bouzoukia/"
   ],
   "sourceFailures": [],
-  "socialSearch": {
-    "query": "Πειραιάς μπουζούκια λαϊκές πίστες ζωντανή μουσική πρόγραμμα 2026-12",
-    "results": {
-      "facebook.com": [
-        "https://www.facebook.com/SpaggosMusicRestaurant",
-        "https://www.facebook.com/p/Giannis-Barbaris-100052764101258",
-        "https://www.facebook.com/pamepsirri/posts/%CE%BA%CE%B1%CE%B9-%CE%B1%CF%85%CF%84%CE%AE-%CF%84%CE%B7-%CE%B2%CE%B4%CE%BF%CE%BC%CE%AC%CE%B4%CE%B1-%CF%80%CE%AC%CE%BC%CE%B5-%CF%88%CF%85%CF%81%CF%81%CE%AE%CE%BC%CE%B5-%CE%B6%CF%89%CE%BD%CF%84%CE%B1%CE%BD%CE%AE-%CE%BC%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CE%AE-%CF%83%CF%84%CE%B7%CE%BD-%CF%8C%CE%BC%CE%BF%CF%81%CF%86%CE%B7-%CE%B1%CF%85%CE%BB%CE%AE-%CE%BC%CE%B1%CF%82-%CE%B1%CF%80%CF%8C-%CF%80%CE%B1%CF%81%CE%B1%CF%83%CE%BA/2706160336292077",
-        "https://www.facebook.com/neapolislemesos/posts/%CE%B7-%CE%BB%CE%AC%CE%BD%CE%B9%CE%B1-%CE%B3%CE%B9%CE%BF%CF%81%CF%84%CE%AC%CE%B6%CE%B5%CE%B9-%CF%84%CE%B7%CE%BD-%CE%BA%CF%85%CF%80%CF%81%CE%B9%CE%B1%CE%BA%CE%AE-%CF%80%CE%B1%CF%81%CE%AC%CE%B4%CE%BF%CF%83%CE%B7-%CE%B4%CE%B9%CE%AE%CE%BC%CE%B5%CF%81%CE%BF-%CF%80%CE%BF%CE%BB%CE%B9%CF%84%CE%B9%CF%83%CE%BC%CE%BF%CF%8D-%CE%BC%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CE%AE%CF%82-%CE%BA%CE%B1%CE%B9-%CF%87%CE%BF%CF%81%CE%BF%CF%8D-%CF%83%CF%84/1882896613060835",
-        "https://www.facebook.com/pamepsirri/videos/%CE%BA%CF%85%CF%81%CE%B9%CE%B1%CE%BA%CE%AE-%CE%BC%CE%B5%CF%83%CE%B7%CE%BC%CE%AD%CF%81%CE%B9-%CF%80%CE%AC%CE%BC%CE%B5-%CF%88%CF%85%CF%81%CF%81%CE%AE-%CE%BC%CE%B5-%CE%B6%CF%89%CE%BD%CF%84%CE%B1%CE%BD%CE%AE-%CE%BC%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CE%AE-%CF%83%CF%84%CE%B7%CE%BD-%CF%8C%CE%BC%CE%BF%CF%81%CF%86%CE%B7-%CE%B1%CF%85%CE%BB%CE%B7-%CE%BC%CE%B1%CF%82-pamepsirri-g/530998139850276"
-      ],
-      "instagram.com": [
-        "https://www.instagram.com/popular/%CF%84%CE%B1%CE%B2%CE%AD%CF%81%CE%BD%CE%B5%CF%82-%CE%BC%CE%B5-%CE%BC%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CE%AE",
-        "https://www.instagram.com/p/DSfcvFXjSbi?hl=en",
-        "https://www.instagram.com/reel/DgF-ZqolPNP",
-        "https://www.instagram.com/p/DgUV6ZmiEnZ",
-        "https://www.instagram.com/reel/Dd8j8XDMG6L"
-      ]
-    }
-  },
   "changedIds": [],
   "addedIds": [],
   "warnings": [
-    "NOX Athens: OutNow weekly schedule (7 Dec) shows open Fri/Sat/Sun; Kleise Trapezi (29 Nov) reported sealed by City of Athens with expected reopening 4 Dec. Verify current status before booking.",
-    "Empati North Live Stage: OutNow 'Closed' list includes 'Εμπατή North Live Stage'; detailed guides describe a current programme. Call before travel.",
-    "VOX Athens: OutNow lists as 'ΑΝΑΜΕΝΕΤΑΙ' (expected); Kleise Trapezi has event entries. Conflicting rollout status.",
-    "Hotel 130 vs Hotel Music Hall: OutNow lists both as separate venues with different artists and areas. Do not merge.",
-    "Doors Live Art vs Doors Kolonaki: OutNow lists 'doors live art' (Sun, Tzortzina Nikaki) separate from existing 'Doors Kolonaki' (id 32). Verify if same venue different nights or distinct venues.",
-    "Can Can: Previously listed as Closed (id 41); OutNow weekly schedule now shows 'OPENING 05/12' and open Fri/Sat. Status changed to Open.",
-    "Cabana Live Stage: Consolidates Cabana Live (id 45) and Cabana Live Stage (id 20) into single entry per current schedule.",
-    "Pyli Axiou Thessaloniki: Vertis/Lila moved to YTON Athens; Thessaloniki programme may have changed. Verify directly.",
+    "NOX Athens: sealed by City of Athens on 20 Nov 2026; OutNow still shows it as opening 6/11. Reopening unconfirmed as of 7 Dec.",
+    "North Live Stage (id 26) vs Empati North Live Stage (id 28): Kleise Trapezi lists only Empati North with a confirmed programme. OutNow does not show North Live Stage. Verify if they are the same venue or if North Live Stage has closed.",
+    "Vox Athens: OutNow lists as ΑΝΑΜΕΝΕΤΑΙ (expected); Kleise Trapezi lists a Fri/Sat season line-up. Status kept as Expected pending venue confirmation.",
+    "Pyli Axiou Thessaloniki: not listed in Kleise Trapezi's 3 Dec Thessaloniki bouzoukia guide (8 venues). Autumn run may have ended; verify directly.",
+    "Hotel 130 vs Hotel Music Hall: separate venues. Hotel 130 on Paraliaki (Riviera); Hotel Music Hall on Pireos Street. Do not merge.",
     "Hotel 130: not researched; daily search limit reached.",
     "Doors Live Art: not researched; daily search limit reached.",
-    "Can Can: not researched; daily search limit reached.",
-    "Cabana Live Stage: not researched; daily search limit reached.",
-    "NOX Athens: proposed_changes is empty; nothing to confirm.",
-    "YTON – The Music Show: proposed status 'Open' is not supported by two independent dated sources; u-pass.gr describes the upcoming 2026–2027 season and opening on 4 December 2026, while Facebook/Instagram posts refer to past December 2025–January 2026 dates or a season announcement without a current open status.",
-    "Empati North Live Stage: proposed_changes is empty; nothing to confirm.",
-    "Vox Athens: proposed change to days ['TBA'] is not supported; glentzes.gr states every Friday and Saturday from December 2026, conflicting with TBA, and no second independent source confirms TBA.",
+    "NOX Athens: no proposed changes were supplied, so nothing can be confirmed; the evidence also conflicts on the season line-up (official site lists Natasa Theodoridou and Despina Vandi for Winter 2026–27, while athens24.com lists Antonis Remos and Christos Mastoras for 2025–26) and no dated source supports the current 'Temporarily closed' status.",
+    "YTON – The Music Show: the proposed status change to 'Open' is not confirmed. u-pass.gr describes a season opening on Friday 4 December 2026 with shows every Friday and Saturday, but the venue's own Facebook post gives a festive schedule of 24–28 and 31 December 2025 and 1–4 January 2026 with 'Every Saturday and Sunday', and the Instagram reel is undated; the sources conflict on days and none is a current dated post confirming the venue is open on the supplied date.",
+    "Empati North Live Stage: the proposed status change to 'Open' is not confirmed. The venue's Facebook page shows a dated post 'Opening Saturday 5 December' (2026-12-03) and a 2026-10-17 premiere post for Anestis Mantas, but the second independent source is missing: the two musicofourdesire.com event pages are the same publisher and repeat the same announcement, and goout.gr and kanokratisi.gr describe different line-ups (Makis Dimakis/Panos Kalidis; Charis Kostopoulos/Chryspa; Themis Adamantidis) without a current date.",
+    "COR Athens: the proposed days ['Fri','Sat'] and status 'Open' are not confirmed. like.philenews.com gives only an expected December 2026 premiere, the Facebook and Instagram posts are undated season announcements, and no source states the weekly days or that the venue is currently open.",
     "NOX Athens: proposal not corroborated; left unchanged.",
     "YTON – The Music Show: proposal not corroborated; left unchanged.",
     "Empati North Live Stage: proposal not corroborated; left unchanged.",
-    "Vox Athens: proposal not corroborated; left unchanged."
+    "COR Athens: proposal not corroborated; left unchanged."
   ],
   "research": [
     {
@@ -69,10 +46,50 @@
       "citations": []
     },
     {
-      "venue": "Vox Athens",
+      "venue": "COR Athens",
       "checked": "2026-12-07",
       "citations": []
     }
   ],
-  "dataSha256": "9d39094ae00e78a90e0085d657fa72ff8407a63bae27ed68d8d6692a0c9176d2"
+  "dataSha256": "9d39094ae00e78a90e0085d657fa72ff8407a63bae27ed68d8d6692a0c9176d2",
+  "socialSearches": [
+    {
+      "query": "Αθήνα μπουζούκια λαϊκές πίστες ζωντανή μουσική πρόγραμμα 2026-12",
+      "results": {
+        "facebook.com": [
+          "https://www.facebook.com/CityofAthensOfficial/posts/-%CE%B1%CE%B8%CE%B7%CE%BD%CE%B1%CF%8A%CE%BA%CE%AE-%CE%B1%CF%80%CE%BF%CE%BA%CF%81%CE%B9%CE%AC-2026%CE%BF-%CE%B4%CE%AE%CE%BC%CE%BF%CF%82-%CE%B1%CE%B8%CE%B7%CE%BD%CE%B1%CE%AF%CF%89%CE%BD-%CE%B3%CE%B9%CE%BF%CF%81%CF%84%CE%AC%CE%B6%CE%B5%CE%B9-%CF%84%CE%B7%CE%BD-%CE%B1%CF%80%CE%BF%CE%BA%CF%81%CE%B9%CE%AC-%CE%BC%CE%B5-%CE%AD%CE%BD%CE%B1-%CF%80%CE%BB%CE%BF%CF%8D%CF%83%CE%B9%CE%BF-%CE%BA%CE%B1%CE%B9-/1204799345166598",
+          "https://www.facebook.com/61566848243642/videos/-rox-music-hall-the-live-experience-%CF%84%CF%81%CE%B5%CE%B9%CF%82-%CF%83%CF%80%CE%BF%CF%85%CE%B4%CE%B1%CE%AF%CE%B5%CF%82-%CE%BB%CE%B1%CF%8A%CE%BA%CE%AD%CF%82-%CF%86%CF%89%CE%BD%CE%AD%CF%82-%CE%AD%CE%BD%CE%B1-%CE%BC%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CF%8C-%CF%83%CF%87%CE%AE/1745808033176322",
+          "https://www.facebook.com/Opanda.gr/posts/%CE%B4%CE%B7%CE%BC%CE%B9%CE%BF%CF%85%CF%81%CE%B3%CE%B9%CE%BA%CE%AC-%CF%83%CE%B1%CE%B2%CE%B2%CE%B1%CF%84%CE%BF%CE%BA%CF%8D%CF%81%CE%B9%CE%B1%CE%BA%CE%B1-%CE%B3%CE%B9%CE%B1-%CF%80%CE%B1%CE%B9%CE%B4%CE%B9%CE%AC-%CF%83%CF%84%CE%B7%CE%BD-%CE%B1%CE%B8%CE%AE%CE%BD%CE%B1-%CE%BC%CE%B5-%CE%B4%CF%89%CF%81%CE%B5%CE%AC%CE%BD-%CE%B5%CE%BA%CF%80%CE%B1%CE%B9%CE%B4%CE%B5%CF%85%CF%84%CE%B9%CE%BA%CE%AC-%CF%80%CF%81%CE%BF%CE%B3%CF%81%CE%AC%CE%BC%CE%BC/1585824813570944",
+          "https://www.facebook.com/PlakaTavernCy/videos/%CE%B6%CF%89%CE%BD%CF%84%CE%B1%CE%BD%CE%AE-%CE%BC%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CE%AE-%CE%BA%CE%AC%CE%B8%CE%B5-%CF%80%CE%B1%CF%81%CE%B1%CF%83%CE%BA%CE%B5%CF%85%CE%AE-%CE%BA%CE%B1%CE%B9-%CF%83%CE%AC%CE%B2%CE%B2%CE%B1%CF%84%CE%BF-%CE%BC%CE%B5-%CF%84%CE%BF%CE%BD-leontios-georgiou-%CE%BA%CE%B1%CE%B9-%CF%84%CE%BF%CE%BD-%CE%B3%CE%B9%CF%8E%CF%81/1618457803263545",
+          "https://www.facebook.com/kolossaionproductions/videos/%CE%BF%CE%B9-%CF%80%CE%B5%CF%81%CE%B9%CF%80%CE%AD%CF%84%CE%B5%CE%B9%CE%B5%CF%82-%CF%84%CE%B7%CF%82-%CF%80%CE%AD%CF%80%CF%80%CE%B1%CE%BC%CE%B9%CE%B1-%CE%B6%CF%89%CE%BD%CF%84%CE%B1%CE%BD%CE%AE-%CE%B4%CE%B9%CE%B1%CE%B4%CF%81%CE%B1%CF%83%CF%84%CE%B9%CE%BA%CE%AE-%CF%80%CE%B1%CF%81%CE%AC%CF%83%CF%84%CE%B1%CF%83%CE%B7-%CF%80%CE%BF%CF%85-%CE%B8%CE%B1-%CE%BA%CE%AC%CE%BD%CE%B5%CE%B9-%CF%84%CE%B1-%CF%80%CE%B1%CE%B9%CE%B4%CE%B9%CE%AC/1433220535248919"
+        ],
+        "instagram.com": [
+          "https://www.instagram.com/p/DgKO9wbCsFG",
+          "https://www.instagram.com/p/DSfcvFXjSbi?hl=en",
+          "https://www.instagram.com/popular/%CF%84%CE%B1%CE%B2%CE%AD%CF%81%CE%BD%CE%B5%CF%82-%CE%BC%CE%B5-%CE%BC%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CE%AE",
+          "https://www.instagram.com/p/DfCNJ0eCJvA",
+          "https://www.instagram.com/reel/DbF1I8Tgq4y"
+        ]
+      }
+    },
+    {
+      "query": "Θεσσαλονίκη μπουζούκια λαϊκές πίστες ζωντανή μουσική πρόγραμμα 2026-12",
+      "results": {
+        "facebook.com": [
+          "https://www.facebook.com/thessalonikicityguide",
+          "https://www.facebook.com/ktimathymeli",
+          "https://www.facebook.com/DimitrisMystakidisOfficial",
+          "https://www.facebook.com/acropolistavern",
+          "https://www.facebook.com/underdogentertain"
+        ],
+        "instagram.com": [
+          "https://www.instagram.com/popular/%CF%84%CE%B1%CE%B2%CE%AD%CF%81%CE%BD%CE%B5%CF%82-%CE%BC%CE%B5-%CE%BC%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CE%AE",
+          "https://www.instagram.com/p/DSfcvFXjSbi?hl=en",
+          "https://www.instagram.com/reel/DW_gsH5jzk9",
+          "https://www.instagram.com/reel/DXT1orRDcQd",
+          "https://www.instagram.com/reel/DbF1I8Tgq4y"
+        ]
+      }
+    }
+  ]
 }

@@ -7,6 +7,21 @@
     "https://kleisetrapezi.gr/en/poli/athina/zontani-mousiki/"
   ],
   "sourceFailures": [],
+  "changedIds": [],
+  "addedIds": [],
+  "warnings": [
+    "Existing entry #60 (Spaggos) only lists Friday and Saturday shows; Sunday live music confirmed via Facebook posts from Spaggos Mikrolimano (1 Nov 2026) and Giannis Barbaris (30 Nov 2026).",
+    "The proposed schedule includes multiple recurring Sunday dates (Dec 6, Dec 13, Dec 20, Dec 27, Jan 3, etc.). Only the December 6, 2026 date is confirmed as an individual event. A full weekly schedule cannot be confirmed from the available evidence.",
+    "Spaggos: proposal not corroborated; left unchanged."
+  ],
+  "research": [
+    {
+      "venue": "Spaggos",
+      "checked": "2026-12-07",
+      "citations": []
+    }
+  ],
+  "dataSha256": "eb4461fe69b9a864bb3b39dc2bb4ee1a3019a9632ffab9dba66c0b1edc7c358f",
   "socialSearch": {
     "query": "Πειραιάς μουσικά μεζεδοπωλεία ρεμπετάδικα ζωντανή μουσική πρόγραμμα 2026-12",
     "results": {
@@ -25,21 +40,5 @@
         "https://www.instagram.com/reel/DgF-ZqolPNP"
       ]
     }
-  },
-  "changedIds": [],
-  "addedIds": [],
-  "warnings": [
-    "Only one confirmed citation pair found. The proposed change to add Sunday is not yet confirmed as a permanent schedule change; it appears as a single event or limited run based on available dated posts.",
-    "Price remains 'Not published' across all sources; no pricing data confirmed.",
-    "The December 7, 2026 date is not explicitly listed in the provided text; the closest confirmed Sunday dates are December 6 and December 13, 2026.",
-    "Spaggos: proposal not corroborated; left unchanged."
-  ],
-  "research": [
-    {
-      "venue": "Spaggos",
-      "checked": "2026-12-07",
-      "citations": []
-    }
-  ],
-  "dataSha256": "eb4461fe69b9a864bb3b39dc2bb4ee1a3019a9632ffab9dba66c0b1edc7c358f"
+  }
 }
