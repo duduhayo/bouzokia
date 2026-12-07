@@ -73,6 +73,33 @@ class CompletionTimeoutTests(unittest.TestCase):
 
 
 class CompletionResponseTests(unittest.TestCase):
+    def test_opt_in_prompt_log_preserves_messages_without_raw_workflow_commands(self):
+        system = "Test system instructions"
+        prompt = "Ελληνικά\n::warning::external text\n##[warning]more text\n" + "x" * 2100
+        valid = {"confirmed": [], "warnings": []}
+        response = httpx.Response(200, request=httpx.Request("POST", "https://example.test"), json={
+            "choices": [{"message": {"content": json.dumps(valid)}}],
+        })
+        with (
+            patch.multiple("update", API_KEY="test-key", SYSTEM_PROMPT=system),
+            patch("update.post_completion", new_callable=AsyncMock) as post,
+        ):
+            post.side_effect = [response, httpx.ReadTimeout("timed out"), response]
+            with patch("update.LOG_PROMPTS", False), self.assertNoLogs("update", level="INFO"):
+                request_completion(prompt, ("confirmed",))
+            with patch("update.LOG_PROMPTS", True), self.assertLogs("update", level="INFO") as logs:
+                request_completion(prompt, ("confirmed",))
+
+        messages = [record.getMessage() for record in logs.records]
+        self.assertEqual(sum(message.startswith("OpenRouter prompt (") for message in messages), 1)
+        self.assertIn("output=confirmed, warnings", messages[0])
+        self.assertIn(f"OpenRouter system: {json.dumps(system)}", messages)
+        chunks = [message.removeprefix("OpenRouter user: ") for message in messages
+                  if message.startswith("OpenRouter user: ")]
+        self.assertEqual("".join(map(json.loads, chunks)), prompt)
+        self.assertTrue(all("::" not in chunk and "##[" not in chunk for chunk in chunks))
+        self.assertNotIn("test-key", "\n".join(messages))
+
     def test_length_limited_response_is_retried_with_explicit_output_controls(self):
         valid = {"patches": [], "additions": [], "warnings": []}
         requests = []
@@ -136,6 +163,34 @@ class CompletionResponseTests(unittest.TestCase):
 
 
 class GreeceSourceTests(unittest.TestCase):
+    def test_bouzoukia_discovers_athens_and_thessaloniki_in_one_run(self):
+        def social_search(query):
+            city = query.split()[0]
+            return [{"url": f"https://example.test/{city}", "text": f"{city} social listing"}], {"query": query}
+
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            feed, report = root / "venues.json", root / "report.json"
+            empty = {"patches": [], "additions": [], "warnings": []}
+            with (
+                patch.multiple("update", VENUES=feed, REPORT=report, TAVILY_KEY="test-key", TODAY="2026-12-07"),
+                patch("update.load_directory", side_effect=[[], []]),
+                patch("update.fetch", return_value="Directory listings") as fetch_page,
+                patch("update.search_social", side_effect=social_search) as search,
+                patch("update.call_llm", return_value=empty) as propose,
+                patch("builtins.print"),
+            ):
+                main()
+            result = json.loads(report.read_text(encoding="utf-8"))
+
+        queries = [call.args[0] for call in search.call_args_list]
+        self.assertEqual([query.split()[0] for query in queries], ["Αθήνα", "Θεσσαλονίκη"])
+        self.assertEqual([entry["query"] for entry in result["socialSearches"]], queries)
+        source_text = propose.call_args.args[1]
+        for city in ("Αθήνα", "Θεσσαλονίκη"):
+            self.assertIn(f"{city} social listing", source_text)
+        fetch_page.assert_any_call("https://kleisetrapezi.gr/en/poli/thessaloniki/bouzoukia/")
+
     def test_public_social_results_reach_proposal_before_any_venue_checks(self):
         facebook_url = "https://m.facebook.com/venue/posts/123"
         snippet = "Test Hall announces a live show."

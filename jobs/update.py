@@ -22,10 +22,13 @@ SOURCES = [
     "https://kleisetrapezi.gr/en/poli/athina/bouzoukia/",
     "https://kleisetrapezi.gr/en/events/",
     "https://kleisetrapezi.gr/en/poli/athina/zontani-mousiki/",
+    "https://kleisetrapezi.gr/en/poli/thessaloniki/bouzoukia/",
 ]
 API_KEY = os.environ.get("OPENROUTER_API_KEY", "")
 MODEL = os.environ.get("OPENROUTER_MODEL", "openrouter/free")
 BASE_URL = os.environ.get("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1")
+LOG_PROMPTS = os.environ.get("OPENROUTER_LOG_PROMPTS") == "true"
+SYSTEM_PROMPT = "You are a conservative data reconciliation engine. Output valid JSON only."
 TAVILY_KEY = os.environ.get("TAVILY_API_KEY", "")
 RESEARCH_LIMIT = 8
 OPENROUTER_ATTEMPT_TIMEOUT = 240
@@ -107,6 +110,15 @@ SOURCE_TEXT:
 
 def request_completion(prompt, sections):
     if not API_KEY: raise RuntimeError("OPENROUTER_API_KEY is missing")
+    if LOG_PROMPTS:
+        logger.info("OpenRouter prompt (model=%s, output=%s)", MODEL, ", ".join((*sections, "warnings")))
+        for role, content in (("system", SYSTEM_PROMPT), ("user", prompt)):
+            for line in content.splitlines(keepends=True):
+                for offset in range(0, len(line), 2000):
+                    # Keep untrusted source text from becoming an Actions workflow command.
+                    chunk = json.dumps(line[offset:offset + 2000], ensure_ascii=False)
+                    chunk = chunk.replace("::", r"\u003a\u003a").replace("##[", r"\u0023#[")
+                    logger.info("OpenRouter %s: %s", role, chunk)
     first_failure = None
     for _ in range(2):
         try:
@@ -130,7 +142,7 @@ async def post_completion(prompt):
                 headers={"Authorization": f"Bearer {API_KEY}", "Content-Type": "application/json"},
                 json={"model": MODEL, "temperature": 0, "max_tokens": OPENROUTER_MAX_TOKENS,
                       "reasoning": {"enabled": False}, "response_format": {"type": "json_object"},
-                      "messages": [{"role": "system", "content": "You are a conservative data reconciliation engine. Output valid JSON only."},
+                      "messages": [{"role": "system", "content": SYSTEM_PROMPT},
                                    {"role": "user", "content": prompt}]},
             ),
             timeout=OPENROUTER_ATTEMPT_TIMEOUT,
@@ -364,9 +376,19 @@ def main(greece_tavernas=False, research_limit=RESEARCH_LIMIT):
             failures.append(f"{url}: {e}")
             logger.warning("Source fetch failed: %s", failures[-1])
     if len(fetched)<2: raise RuntimeError("Too few sources fetched: "+"; ".join(failures))
-    city = GREECE_DISCOVERY_CITIES[datetime.date.fromisoformat(TODAY).toordinal() % len(GREECE_DISCOVERY_CITIES)]
-    category = "μουσικά μεζεδοπωλεία ρεμπετάδικα" if greece_tavernas else "μπουζούκια λαϊκές πίστες"
-    social, social_search = search_social(f"{city} {category} ζωντανή μουσική πρόγραμμα {TODAY[:7]}")
+    if greece_tavernas:
+        rotation = datetime.date.fromisoformat(TODAY).toordinal() % len(GREECE_DISCOVERY_CITIES)
+        cities = (GREECE_DISCOVERY_CITIES[rotation],)
+        category = "μουσικά μεζεδοπωλεία ρεμπετάδικα"
+    else:
+        cities = ("Αθήνα", "Θεσσαλονίκη")
+        category = "μπουζούκια λαϊκές πίστες"
+    social = []
+    social_searches = []
+    for city in cities:
+        matches, search = search_social(f"{city} {category} ζωντανή μουσική πρόγραμμα {TODAY[:7]}")
+        social.extend(matches)
+        social_searches.append(search)
     logger.info("Calling OpenRouter model %s with %d directory pages and %d public social results",
                 MODEL, len(fetched), len(social))
     fetched.extend(f"\nSOURCE {item['url']}\n{item['text']}" for item in social)
@@ -380,9 +402,12 @@ def main(greece_tavernas=False, research_limit=RESEARCH_LIMIT):
     venue_bytes = (json.dumps({"updated": TODAY, "venues": updated}, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
     venue_file.write_bytes(venue_bytes)
     report={"updated":TODAY,"model":MODEL,"sources":sources,"sourceFailures":failures,
-            "socialSearch":social_search,
             "changedIds":changed,"addedIds":added,"warnings":result.get("warnings",[]),"research":research,
             "dataSha256":hashlib.sha256(venue_bytes).hexdigest()}
+    if greece_tavernas:
+        report["socialSearch"] = social_searches[0]
+    else:
+        report["socialSearches"] = social_searches
     report_file.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
     print(json.dumps(report,ensure_ascii=False,indent=2))
 if __name__=="__main__":
