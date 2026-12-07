@@ -1,9 +1,13 @@
 import datetime as dt
+import json
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 from update_israel_tavernas import (
     INSTRUCTIONS, apply_verified, expire_listings, instruction_list, select_discovery_city,
-    show_search_queries, stale_listings,
+    main, show_search_queries, stale_listings,
 )
 
 
@@ -56,6 +60,36 @@ class IsraelUpdaterTests(unittest.TestCase):
         self.assertIn("חיפה", cycle)
         self.assertIn("שער העמקים", cycle)
         self.assertEqual(len(cycle), len(set(cycle)))
+
+    def test_social_discovery_reuses_city_query_and_supplies_search_snippet(self):
+        self.directory.update(schema_version="3.0", upcoming_events=[])
+        self.directory["updater_configuration"]["timezone"] = "Asia/Jerusalem"
+        public_post = {"host": "instagram.com", "url": "https://www.instagram.com/p/example/",
+                       "text": "Test Hall advertises a Greek show."}
+        web = {"host": "example.test", "url": "https://example.test/", "text": "Local event guide."}
+        empty = {key: [] for key in ("patches", "additions", "performers", "events", "warnings")}
+
+        def social_search(query):
+            return [public_post], {"query": query, "results": {"instagram.com": [public_post["url"]]}}
+
+        with TemporaryDirectory() as directory:
+            feed = Path(directory) / "feed.json"
+            report = Path(directory) / "report.json"
+            feed.write_text(json.dumps(self.directory), encoding="utf-8")
+            with (
+                patch.multiple("update_israel_tavernas", VENUES=feed, REPORT=report),
+                patch("update_israel_tavernas.ZoneInfo", return_value=dt.timezone.utc),
+                patch("update_israel_tavernas.search_web", return_value=[web]) as search,
+                patch("update_israel_tavernas.search_social", side_effect=social_search) as social,
+                patch("update_israel_tavernas.request_completion", return_value=empty) as complete,
+            ):
+                main()
+            result = json.loads(report.read_text(encoding="utf-8"))
+        query = search.call_args.args[0]
+        social.assert_called_once_with(query)
+        self.assertIn(result["discoveryCity"], query)
+        self.assertIn(public_post["text"], complete.call_args.args[0])
+        self.assertEqual(result["socialSearch"]["results"]["instagram.com"], [public_post["url"]])
 
     def test_addition_requires_corroborated_venue_in_discovery_city_not_branch_city(self):
         row = {

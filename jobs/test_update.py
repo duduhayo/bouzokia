@@ -3,11 +3,13 @@ import threading
 import time
 import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import AsyncMock, patch
 
 import httpx
 
-from update import fetch, reconcile, request_completion, research_changes, search_venue
+from update import fetch, main, reconcile, request_completion, research_changes, search_venue
 
 
 class CompletionTimeoutTests(unittest.TestCase):
@@ -134,6 +136,39 @@ class CompletionResponseTests(unittest.TestCase):
 
 
 class GreeceSourceTests(unittest.TestCase):
+    def test_public_social_results_reach_proposal_before_any_venue_checks(self):
+        facebook_url = "https://m.facebook.com/venue/posts/123"
+        snippet = "Test Hall announces a live show."
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            venues, tavernas, report = (root / name for name in (
+                "venues.json", "greece-tavernas.json", "last-greece-tavernas-update.json"
+            ))
+            for feed in (venues, tavernas):
+                feed.write_text('{"venues": []}', encoding="utf-8")
+            empty = {"patches": [], "additions": [], "warnings": []}
+            with (
+                patch.multiple("update", ROOT=root, VENUES=venues, GREECE_TAVERNAS=tavernas, TAVILY_KEY="test-key"),
+                patch("update.fetch", return_value="Directory text"),
+                patch("update.requests.post") as post,
+                patch("update.call_llm", return_value=empty) as propose,
+                patch("builtins.print"),
+            ):
+                post.return_value.json.side_effect = [
+                    {"results": [{"url": facebook_url, "content": snippet}]},
+                    {"results": [{"url": "https://instagram.com.example.test/post", "content": snippet}]},
+                ]
+                main(greece_tavernas=True)
+            payloads = [call.kwargs["json"] for call in post.call_args_list]
+            self.assertEqual([body["include_domains"] for body in payloads], [["facebook.com"], ["instagram.com"]])
+            self.assertTrue(all(body["search_depth"] == "basic" and not body["auto_parameters"] for body in payloads))
+            source_text = propose.call_args.args[1]
+            self.assertIn(f"SOURCE {facebook_url}\n{snippet}", source_text)
+            self.assertNotIn("instagram.com.example.test", source_text)
+            result = json.loads(report.read_text(encoding="utf-8"))
+            self.assertEqual(result["socialSearch"]["results"], {"facebook.com": [facebook_url], "instagram.com": []})
+            self.assertEqual(result["research"], [])
+
     def test_fetch_keeps_venue_label_from_image_only_link(self):
         with patch("update.requests.get") as get:
             get.return_value.text = """

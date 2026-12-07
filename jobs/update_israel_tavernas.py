@@ -5,7 +5,7 @@ import re
 import unicodedata
 from zoneinfo import ZoneInfo
 
-from update import JOBS, MODEL, ROOT, match_citations, request_completion, search_web
+from update import JOBS, MODEL, ROOT, match_citations, request_completion, search_social, search_web
 from translations import collect_translations
 
 VENUES = ROOT / "israel-tavernas.json"
@@ -362,6 +362,9 @@ def main():
     for query in queries:
         logger.info("Searching Israel show evidence: %s", query)
         evidence.extend(search_web(query))
+    social, social_search = search_social(queries[-1])
+    seen_urls = {item["url"] for item in evidence}
+    evidence.extend(item for item in social if item["url"] not in seen_urls)
     published = []
     if len({item["host"] for item in evidence}) < 2:
         warnings = ["Not enough independent web results; no research proposals published."]
@@ -383,7 +386,7 @@ def main():
         VENUES.write_text(json.dumps(directory, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     report = {"checked": str(today), "model": MODEL, "searchedBranch": target["id"],
               "searchedEvent": due["event_id"] if due else None, "discoveryCity": discovery_city, "published": published,
-              "stale": stale_listings(directory, today), "warnings": warnings}
+              "socialSearch": social_search, "stale": stale_listings(directory, today), "warnings": warnings}
     REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     logger.info("Published %d Israel changes; %d warnings", len(published), len(warnings))
 

@@ -30,6 +30,8 @@ TAVILY_KEY = os.environ.get("TAVILY_API_KEY", "")
 RESEARCH_LIMIT = 8
 OPENROUTER_ATTEMPT_TIMEOUT = 240
 OPENROUTER_MAX_TOKENS = 4096
+SOCIAL_DOMAINS = ("facebook.com", "instagram.com")
+GREECE_DISCOVERY_CITIES = ("Αθήνα", "Πειραιάς", "Θεσσαλονίκη")
 TAVERNA_TYPE = "Live Taverna"
 BOUZOUKIA_TYPES = {"Bouzoukia / Live Stage", "Club / Music Hall", "Live Music / Rebetiko"}
 TODAY = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=2))).date().isoformat()
@@ -144,13 +146,14 @@ def search_venue(venue, city, proposal):
     return search_web(f"{name} {location} ζωντανή μουσική πρόγραμμα εμφανίσεις {TODAY[:4]}",
                       ("outnow.gr", "kleisetrapezi.gr"))
 
-def search_web(query, excluded=()):
+def search_web(query, excluded=(), *, included=(), depth="advanced"):
     if not TAVILY_KEY: raise RuntimeError("TAVILY_API_KEY is missing; web verification is required")
     response = requests.post(
         "https://api.tavily.com/search", timeout=12,
         headers={"Authorization": f"Bearer {TAVILY_KEY}"},
         json={"query": query,
-              "search_depth": "advanced", "auto_parameters": False, "max_results": 5,
+              "search_depth": depth, "auto_parameters": False, "max_results": 5,
+              "include_domains": list(included),
               "exclude_domains": list(excluded)},
     )
     response.raise_for_status()
@@ -169,11 +172,28 @@ def search_web(query, excluded=()):
             host = (parts.hostname or "").removeprefix("www.")
         except ValueError:
             continue
-        if parts.scheme in ("https", "http") and host and not any(
-            host == domain or host.endswith("." + domain) for domain in excluded
-        ):
-            evidence.append({"url": url, "host": host, "text": text[:1800]})
+        if parts.scheme not in ("https", "http") or not host:
+            continue
+        if any(host == domain or host.endswith("." + domain) for domain in excluded):
+            continue
+        if included and not any(host == domain or host.endswith("." + domain) for domain in included):
+            continue
+        platform = next(
+            (domain for domain in SOCIAL_DOMAINS if host == domain or host.endswith("." + domain)), host
+        )
+        evidence.append({"url": url, "host": platform, "text": text[:1800]})
     return evidence
+
+def search_social(query):
+    evidence = []
+    results = {}
+    for domain in SOCIAL_DOMAINS:
+        logger.info("Searching public %s evidence: %s", domain, query)
+        matches = search_web(query, included=(domain,), depth="basic")
+        results[domain] = [item["url"] for item in matches]
+        evidence.extend(matches)
+        logger.info("Public %s search returned %d results with snippets", domain, len(matches))
+    return evidence, {"query": query, "results": results}
 
 def match_citations(citations, evidence):
     matched = {}
@@ -344,8 +364,13 @@ def main(greece_tavernas=False, research_limit=RESEARCH_LIMIT):
             failures.append(f"{url}: {e}")
             logger.warning("Source fetch failed: %s", failures[-1])
     if len(fetched)<2: raise RuntimeError("Too few sources fetched: "+"; ".join(failures))
-    source_text="\n".join(fetched)
-    logger.info("Calling OpenRouter model %s with %d sources", MODEL, len(fetched))
+    city = GREECE_DISCOVERY_CITIES[datetime.date.fromisoformat(TODAY).toordinal() % len(GREECE_DISCOVERY_CITIES)]
+    category = "μουσικά μεζεδοπωλεία ρεμπετάδικα" if greece_tavernas else "μπουζούκια λαϊκές πίστες"
+    social, social_search = search_social(f"{city} {category} ζωντανή μουσική πρόγραμμα {TODAY[:7]}")
+    logger.info("Calling OpenRouter model %s with %d directory pages and %d public social results",
+                MODEL, len(fetched), len(social))
+    fetched.extend(f"\nSOURCE {item['url']}\n{item['text']}" for item in social)
+    source_text = "\n".join(fetched)
     proposed=call_llm(existing, source_text, proposal_instructions)
     logger.info("OpenRouter proposed %d patches and %d additions (%d warnings)",
                 len(proposed["patches"]), len(proposed["additions"]), len(proposed["warnings"]))
@@ -355,6 +380,7 @@ def main(greece_tavernas=False, research_limit=RESEARCH_LIMIT):
     venue_bytes = (json.dumps({"updated": TODAY, "venues": updated}, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
     venue_file.write_bytes(venue_bytes)
     report={"updated":TODAY,"model":MODEL,"sources":sources,"sourceFailures":failures,
+            "socialSearch":social_search,
             "changedIds":changed,"addedIds":added,"warnings":result.get("warnings",[]),"research":research,
             "dataSha256":hashlib.sha256(venue_bytes).hexdigest()}
     report_file.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
