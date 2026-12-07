@@ -7,7 +7,7 @@ from unittest.mock import AsyncMock, patch
 
 import httpx
 
-from update import reconcile, request_completion, research_changes, search_venue
+from update import fetch, reconcile, request_completion, research_changes, search_venue
 
 
 class CompletionTimeoutTests(unittest.TestCase):
@@ -131,6 +131,30 @@ class CompletionResponseTests(unittest.TestCase):
             with self.assertRaises(httpx.HTTPStatusError):
                 request_completion("prompt", ("patches", "additions"))
             self.assertEqual(post.await_count, 1)
+
+
+class GreeceSourceTests(unittest.TestCase):
+    def test_fetch_keeps_venue_label_from_image_only_link(self):
+        with patch("update.requests.get") as get:
+            get.return_value.text = """
+                <nav><a href="/"><img alt="Site logo">Home</a></nav>
+                <article>
+                    <a href="/venues/test-hall/"><img alt="Test Hall"><img alt="Test Hall"></a>
+                    <p>Friday: Live band</p>
+                </article>
+                <a href="/unlabelled/"><img alt=""></a>
+            """
+            self.assertEqual(fetch("https://example.test"), "Home Test Hall Friday: Live band")
+
+    def test_no_candidates_reports_that_independent_research_was_skipped(self):
+        proposal = {"patches": [{"id": 2, "status": "Open"}], "additions": [], "warnings": []}
+        with patch("update.search_venue") as search:
+            result, checks = research_changes(
+                [{"id": 2, "venue": "Test Hall", "status": "Open"}], proposal, "verify",
+            )
+        self.assertEqual(checks, [])
+        self.assertIn("No actionable proposals; no independent venue checks were run.", result["warnings"])
+        search.assert_not_called()
 
 
 class GreeceTranslationTests(unittest.TestCase):

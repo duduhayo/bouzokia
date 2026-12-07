@@ -41,7 +41,7 @@ Keep an existing Flask Web Service in place until the new Static Site is verifie
 
 The agents write `last-update.json`, `last-greece-tavernas-update.json`, and `last-israel-tavernas-update.json`, respectively. The Israel v3 feed keeps bilingual recurring venue programs and dated Greek live shows in separate arrays. The Israel agent requires two corroborating sources for researched updates, never guesses current lineups, archives past events for 30 days, and reports conflicts and stale checks for review. The initial v3 data was imported as supplied.
 
-The updater logs each source fetch and the start of OpenRouter inference. Each OpenRouter attempt has a four-minute total deadline, including responses that keep sending data; timeouts are retried once. The workflow stops an agent after 23 minutes and skips publishing its output.
+The updater logs each source fetch and the start of OpenRouter inference. The Greece agents also log proposal counts and record a warning when no actionable proposal reaches independent research; that outcome does not mean the listings were independently verified. Each OpenRouter attempt has a four-minute total deadline, including responses that keep sending data; timeouts are retried once. The workflow stops an agent after 23 minutes and skips publishing its output.
 
 The updater requests up to 4,096 output tokens and asks OpenRouter to disable reasoning so JSON has room in the output budget. It retries once if the completion is empty, malformed, or cut short by a length limit. If both attempts fail, the error reports both causes. An unusable retry or an OpenRouter API error fails the agent without publishing its output.
 

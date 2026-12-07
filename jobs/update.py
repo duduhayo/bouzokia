@@ -40,6 +40,14 @@ def fetch(url):
     r.raise_for_status()
     soup = BeautifulSoup(r.text, "html.parser")
     for tag in soup(["script","style","noscript","svg"]): tag.decompose()
+    for link in soup.find_all("a", href=True):
+        if link.get_text(strip=True):
+            continue
+        for image in link.find_all("img", alt=True):
+            label = image.get("alt")
+            if isinstance(label, str) and label.strip():
+                link.append(label.strip())
+                break
     text = " ".join(soup.get_text(" ", strip=True).split())
     return text[:55000]
 
@@ -203,6 +211,11 @@ def research_changes(existing, proposed, instructions, research_limit=RESEARCH_L
                 continue
             city = row.get("city") or listing.get("city", "")
             remaining.append((kind, row, changes, venue, city))
+    if not remaining:
+        warning = "No actionable proposals; no independent venue checks were run."
+        logger.warning("%s", warning)
+        verified["warnings"].append(warning)
+        return verified, checks
     for kind, row, changes, venue, city in remaining:
         if len(checks) >= research_limit:
             verified["warnings"].append(f"{venue}: not researched; daily search limit reached.")
@@ -334,6 +347,8 @@ def main(greece_tavernas=False, research_limit=RESEARCH_LIMIT):
     source_text="\n".join(fetched)
     logger.info("Calling OpenRouter model %s with %d sources", MODEL, len(fetched))
     proposed=call_llm(existing, source_text, proposal_instructions)
+    logger.info("OpenRouter proposed %d patches and %d additions (%d warnings)",
+                len(proposed["patches"]), len(proposed["additions"]), len(proposed["warnings"]))
     result,research=research_changes(existing, scope_proposals(proposed, allowed_types), verification_instructions, research_limit)
     logger.info("Reconciling listings and writing update")
     updated,changed,added=reconcile(existing,result,other_venues,taverna_ids=greece_tavernas)
