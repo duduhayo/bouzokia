@@ -43,7 +43,7 @@ The agents write `last-update.json`, `last-greece-tavernas-update.json`, and `la
 
 The updater logs each source fetch and the start of OpenRouter inference. Each OpenRouter attempt has a four-minute total deadline, including responses that keep sending data; timeouts are retried once. The workflow stops an agent after 23 minutes and skips publishing its output.
 
-The updater retries once if OpenRouter returns an empty or malformed completion. If the retry is also unusable, or OpenRouter reports an API error, the workflow fails without publishing.
+The updater requests up to 4,096 output tokens and asks OpenRouter to disable reasoning so JSON has room in the output budget. It retries once if the completion is empty, malformed, or cut short by a length limit. If both attempts fail, the error reports both causes. An unusable retry or an OpenRouter API error fails the agent without publishing its output.
 
 The agents use Tavily for web evidence and OpenRouter to evaluate it. The daily workflow makes at most nine advanced searches total (18 credits), within Tavily's documented free allowance of 1,000 credits per month for a single daily run. Manual runs and other uses of the same key count toward that allowance. Proposals without corroborating citations stay unpublished. No paid OpenRouter search plugin is used.
 

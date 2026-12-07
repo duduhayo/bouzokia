@@ -65,12 +65,53 @@ class CompletionTimeoutTests(unittest.TestCase):
         self.assertEqual(self.requests, 2)
 
     def test_two_keepalive_timeouts_fail_explicitly(self):
-        with self.assertRaisesRegex(RuntimeError, "timed out after two attempts"):
+        with self.assertRaisesRegex(RuntimeError, r"after two attempts:.*timed out.*retry:.*timed out"):
             request_completion("prompt", ("patches", "additions"))
         self.assertEqual(self.requests, 2)
 
 
 class CompletionResponseTests(unittest.TestCase):
+    def test_length_limited_response_is_retried_with_explicit_output_controls(self):
+        valid = {"patches": [], "additions": [], "warnings": []}
+        requests = []
+
+        def complete(request):
+            body = json.loads(request.content)
+            requests.append(body)
+            if len(requests) == 1:
+                return httpx.Response(200, json={
+                    "model": "liquid/lfm-3-1.7b:free",
+                    "choices": [{"finish_reason": "length", "message": {"content": None}}],
+                })
+            return httpx.Response(200, json={
+                "choices": [{"finish_reason": "stop", "message": {"content": json.dumps(valid)}}],
+            })
+
+        client = httpx.AsyncClient(transport=httpx.MockTransport(complete))
+        retry_client = httpx.AsyncClient(transport=httpx.MockTransport(complete))
+        with patch.multiple("update", API_KEY="test-key", MODEL="openrouter/free"), patch(
+            "update.httpx.AsyncClient", side_effect=[client, retry_client]
+        ):
+            self.assertEqual(request_completion("prompt", ("patches", "additions")), valid)
+
+        self.assertEqual(len(requests), 2)
+        for body in requests:
+            self.assertEqual(body["model"], "openrouter/free")
+            self.assertGreaterEqual(body["max_tokens"], 4096)
+            self.assertEqual(body["reasoning"], {"enabled": False})
+
+    def test_length_limit_then_timeout_reports_both_failures(self):
+        request = httpx.Request("POST", "https://example.test")
+        response = httpx.Response(200, request=request, json={
+            "model": "liquid/lfm-3-1.7b:free",
+            "choices": [{"finish_reason": "length", "message": {"content": ""}}],
+        })
+        with patch("update.API_KEY", "test-key"), patch("update.post_completion", new_callable=AsyncMock) as post:
+            post.side_effect = [response, httpx.ReadTimeout("timed out")]
+            with self.assertRaisesRegex(RuntimeError, r"finish_reason=length.*retry.*timed out"):
+                request_completion("prompt", ("patches", "additions"))
+            self.assertEqual(post.await_count, 2)
+
     def test_malformed_completion_is_retried(self):
         request = httpx.Request("POST", "https://example.test")
         valid = {"patches": [], "additions": [], "warnings": []}

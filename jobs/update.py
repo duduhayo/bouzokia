@@ -29,6 +29,7 @@ BASE_URL = os.environ.get("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1")
 TAVILY_KEY = os.environ.get("TAVILY_API_KEY", "")
 RESEARCH_LIMIT = 8
 OPENROUTER_ATTEMPT_TIMEOUT = 240
+OPENROUTER_MAX_TOKENS = 4096
 TAVERNA_TYPE = "Live Taverna"
 BOUZOUKIA_TYPES = {"Bouzoukia / Live Stage", "Club / Music Hall", "Live Music / Rebetiko"}
 TODAY = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=2))).date().isoformat()
@@ -56,6 +57,8 @@ def parse_completion(response, sections):
     if error or finish == "error":
         code = error.get("code") if isinstance(error, dict) else None
         raise RuntimeError(f"OpenRouter reported an inference error ({context}, code={code})")
+    if finish == "length":
+        raise ValueError(f"OpenRouter hit the completion length limit ({context})")
     message = choice.get("message")
     content = message.get("content") if isinstance(message, dict) else None
     if not isinstance(content, str) or not content.strip():
@@ -94,21 +97,20 @@ SOURCE_TEXT:
 
 def request_completion(prompt, sections):
     if not API_KEY: raise RuntimeError("OPENROUTER_API_KEY is missing")
-    for attempt in (1, 2):
+    first_failure = None
+    for _ in range(2):
         try:
             r = asyncio.run(post_completion(prompt))
             r.raise_for_status()
             return parse_completion(r.json(), sections)
         except (TimeoutError, httpx.TimeoutException):
-            if attempt == 2:
-                raise RuntimeError(
-                    f"OpenRouter request timed out after two attempts (limit {OPENROUTER_ATTEMPT_TIMEOUT}s per attempt)"
-                ) from None
-            logger.warning("OpenRouter request timed out; retrying once")
+            failure = f"OpenRouter request timed out (limit {OPENROUTER_ATTEMPT_TIMEOUT}s per attempt)"
         except ValueError as exc:
-            if attempt == 2:
-                raise RuntimeError(f"OpenRouter returned no usable completion after two attempts: {exc}") from None
-            logger.warning("%s; retrying once", exc)
+            failure = str(exc)
+        if first_failure is not None:
+            raise RuntimeError(f"OpenRouter failed after two attempts: {first_failure}; retry: {failure}")
+        first_failure = failure
+        logger.warning("%s; retrying once", failure)
 
 async def post_completion(prompt):
     async with httpx.AsyncClient(timeout=120) as client:
@@ -116,7 +118,8 @@ async def post_completion(prompt):
             client.post(
                 f"{BASE_URL}/chat/completions",
                 headers={"Authorization": f"Bearer {API_KEY}", "Content-Type": "application/json"},
-                json={"model": MODEL, "temperature": 0, "response_format": {"type": "json_object"},
+                json={"model": MODEL, "temperature": 0, "max_tokens": OPENROUTER_MAX_TOKENS,
+                      "reasoning": {"enabled": False}, "response_format": {"type": "json_object"},
                       "messages": [{"role": "system", "content": "You are a conservative data reconciliation engine. Output valid JSON only."},
                                    {"role": "user", "content": prompt}]},
             ),
