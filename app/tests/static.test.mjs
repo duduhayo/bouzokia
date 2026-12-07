@@ -29,10 +29,37 @@ test('all locale and section URLs contain cards without JavaScript', () => {
   }
 });
 
+test('updates pages show the latest check for each feed without exposing research warnings', () => {
+  const clubs = feed('../last-update.json');
+  const tavernas = feed('../last-greece-tavernas-update.json');
+  const israel = feed('../last-israel-tavernas-update.json');
+  const reports = [
+    ['all', clubs.updated, [...clubs.addedIds, ...clubs.changedIds]],
+    ['tavernas', tavernas.updated, [...tavernas.addedIds, ...tavernas.changedIds]],
+    ['israel', israel.checked, israel.published],
+  ];
+  for (const locale of ['en', 'he', 'el']) {
+    const messages = feed(`src/i18n/messages/${locale}.json`);
+    const html = page(`${locale}/updates/`);
+    assert.ok(html.includes(`<h1>${messages.updates}</h1>`));
+    assert.ok(page(`${locale}/`).includes(`href="/${locale}/updates/"`));
+    for (const [section, date, entries] of reports) {
+      const card = html.match(new RegExp(`<section[^>]*aria-labelledby="update-${section}"[^>]*>(.*?)</section>`, 's'))?.[1];
+      assert.ok(card, `Missing ${section} update card`);
+      assert.ok(card.includes(`<time dateTime="${date}">`));
+      assert.equal(card.includes(messages.noVerifiedUpdates), entries.length === 0);
+    }
+    for (const warning of [...clubs.warnings, ...tavernas.warnings, ...israel.warnings]) {
+      if (warning) assert.ok(!html.includes(warning));
+    }
+  }
+});
+
 test('deployment origin is used in the crawlable sitemap', {skip: !(process.env.SITE_URL || process.env.RENDER_EXTERNAL_URL)}, () => {
   const origin = process.env.SITE_URL || process.env.RENDER_EXTERNAL_URL;
   const sitemap = exported('sitemap.xml');
   assert.ok(exported('robots.txt').includes(`Sitemap: ${new URL('/sitemap.xml', origin).href}`));
-  assert.equal((sitemap.match(/<loc>/g) ?? []).length, 9);
+  assert.equal((sitemap.match(/<loc>/g) ?? []).length, 12);
   assert.ok(sitemap.includes(new URL('/he/israel/', origin).href));
+  assert.ok(sitemap.includes(new URL('/el/updates/', origin).href));
 });

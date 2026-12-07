@@ -55,3 +55,8 @@ a.view-button{text-decoration:none}
 .source-link + .source-link{margin-inline-start:.5em}
 .language-picker{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-block-end:12px}
 [dir="rtl"] h1,[dir="rtl"] .cover-title{letter-spacing:normal}
+.update-card{display:flex;flex-direction:column;align-items:flex-start}
+.update-date,.update-empty{color:var(--m);margin:4px 0 16px}
+.update-list{list-style:none;padding:0;margin:0 0 16px;width:100%}
+.update-list li{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;border-block-start:1px solid var(--line);padding-block:8px}
+.update-card .source-link{margin-block-start:auto;font-size:13px}

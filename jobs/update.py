@@ -123,8 +123,14 @@ async def post_completion(prompt):
             timeout=OPENROUTER_ATTEMPT_TIMEOUT,
         )
 
-def search_venue(venue, city):
-    return search_web(f"{venue} {city} ζωντανή μουσική πρόγραμμα κρατήσεις {TODAY[:4]}",
+def search_venue(venue, city, proposal):
+    def greek_hint(key, fallback):
+        value = proposal.get(key)
+        return value.strip() if isinstance(value, str) and re.search(r"[\u0370-\u03ff\u1f00-\u1fff]", value) else fallback
+
+    name = greek_hint("search_name_el", venue)
+    location = greek_hint("search_location_el", city)
+    return search_web(f"{name} {location} ζωντανή μουσική πρόγραμμα εμφανίσεις {TODAY[:4]}",
                       ("outnow.gr", "kleisetrapezi.gr"))
 
 def search_web(query, excluded=()):
@@ -201,7 +207,7 @@ def research_changes(existing, proposed, instructions, research_limit=RESEARCH_L
         check = {"venue": venue, "checked": TODAY, "citations": []}
         checks.append(check)
         logger.info("Searching for independent evidence: %s", venue)
-        evidence = search_venue(venue, city)
+        evidence = search_venue(venue, city, row)
         if len({item["host"] for item in evidence}) < 2:
             verified["warnings"].append(f"{venue}: not enough independent search results; left unchanged.")
             continue

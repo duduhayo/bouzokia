@@ -19,3 +19,6 @@ services:
         - venues.json
         - greece-tavernas.json
         - israel-tavernas.json
+        - last-update.json
+        - last-greece-tavernas-update.json
+        - last-israel-tavernas-update.json

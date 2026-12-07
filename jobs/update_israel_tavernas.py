@@ -131,7 +131,7 @@ def stale_listings(directory, today):
     }
 
 
-def apply_verified(directory, target, result, evidence, today):
+def apply_verified(directory, target, result, evidence, today, *, discovery_city):
     published = []
     warnings = result["warnings"].copy()
     venues = directory["venues"]
@@ -175,14 +175,25 @@ def apply_verified(directory, target, result, evidence, today):
                     target["source_urls"] = list(dict.fromkeys([*target["source_urls"], *sources]))
                     listing_id = target["id"]
                 else:
-                    same_city = [venue for venue in venues if identity_key(venue["city_en"]) == identity_key(row["city_en"])]
+                    if identity_key(row["city_he"]) != identity_key(discovery_city):
+                        warnings.append(f"{label}: skipped; outside discovery city {discovery_city}.")
+                        continue
+                    if not all(linked_quote(citation, [], aliases) for citation in citations) or not any(
+                        linked_quote(citation, [], (row["city_he"], row["city_en"])) for citation in citations
+                    ):
+                        warnings.append(f"{label}: skipped; citations do not establish the venue and discovery city.")
+                        continue
+                    same_city = [
+                        venue for venue in venues if any(
+                            identity_key(venue[key]) == identity_key(row[key]) for key in ("city_he", "city_en")
+                        )
+                    ]
                     aliases = {identity_key(alias) for alias in aliases}
                     duplicate = any(aliases.intersection(identity_key(venue[key]) for key in IDENTITY[:2])
                                     for venue in same_city)
                     details = row.get("performers")
-                    if (identity_key(row["city_en"]) != identity_key(target["city_en"]) or duplicate
-                            or not isinstance(details, dict) or not text_fields(details, DISPLAY)):
-                        warnings.append(f"{label}: skipped; duplicate, outside selected city, or missing performer display text.")
+                    if duplicate or not isinstance(details, dict) or not text_fields(details, DISPLAY):
+                        warnings.append(f"{label}: skipped; duplicate or missing performer display text.")
                         continue
                     next_id = max(int(venue["id"].removeprefix("il-live-tav-")) for venue in venues) + 1
                     listing_id = f"il-live-tav-{next_id:03d}"
@@ -278,10 +289,62 @@ def apply_verified(directory, target, result, evidence, today):
     return published, warnings
 
 
+def instruction_list(instructions, title):
+    _, heading, section = instructions.partition(f"\n## {title}\n")
+    leads = [line[2:].strip() for line in section.split("\n## ", 1)[0].splitlines()
+             if line.startswith("- ") and line[2:].strip()]
+    if not heading or not leads:
+        raise RuntimeError(f"{INSTRUCTIONS.name} must contain {title}")
+    return leads
+
+
+def hebrew_search_text(*parts):
+    return " ".join(
+        word for part in parts for word in part.split()
+        if re.search(r"[\u05d0-\u05ea]", word) and not re.search(r"[a-zA-Z]", word)
+    )
+
+
+def select_discovery_city(cities, records, today):
+    names = {identity_key(city): city for city in cities}
+    for row in records:
+        city = row["city_he"]
+        names.setdefault(identity_key(city), city)
+    rotation = list(names.values())
+    return rotation[today.toordinal() % len(rotation)]
+
+
+def show_search_queries(target, due, records, leads, today, discovery_city):
+    branch = hebrew_search_text(target["venue_name_he"], target["city_he"])
+    if not branch:
+        raise RuntimeError(f"Selected branch has no Hebrew search name or city: {target['id']}")
+    if due:
+        aliases = {
+            identity_key(record[english]): record[hebrew]
+            for record in records for english, hebrew in (IDENTITY[:2], IDENTITY[2:])
+        }
+        title = due.get("translations", {}).get("event_name", {}).get("he", due["event_name"])
+        venue, city = (aliases.get(identity_key(due[key]), due[key]) for key in ("venue", "city"))
+        lead = hebrew_search_text(title, venue, city)
+        date = dt.date.fromisoformat(due["date"]).strftime("%d/%m/%Y")
+        event_query = f"{lead} הופעה יוונית {date}".strip()
+    else:
+        discovery = [lead for lead in leads if identity_key(lead) != identity_key(branch)]
+        if not discovery:
+            raise RuntimeError("No familiar show leads beyond the selected branch")
+        lead = discovery[today.toordinal() % len(discovery)]
+        event_query = f"{lead} הופעות {today.year}"
+    return [f"{branch} הופעות {today.year}", event_query,
+            f"{discovery_city} טברנה יוונית מוזיקה חיה הופעות קרובות"]
+
+
 def main():
     directory = json.loads(VENUES.read_text(encoding="utf-8"))
     if directory["schema_version"] != "3.0" or not directory["venues"]:
         raise RuntimeError(f"{VENUES.name} must be a nonempty Israel v3 directory")
+    instructions = INSTRUCTIONS.read_text(encoding="utf-8")
+    leads = instruction_list(instructions, "Familiar show leads")
+    cities = instruction_list(instructions, "Discovery cities")
     config = directory["updater_configuration"]
     now = dt.datetime.now(ZoneInfo(config["timezone"]))
     today = now.date()
@@ -293,11 +356,8 @@ def main():
     events = directory["upcoming_events"]
     due_events = [event for event in events if event["event_id"] in stale["named_event"]]
     due = due_events[today.toordinal() % len(due_events)] if due_events else None
-    event_lead = f"{due['event_name']} {due['venue']} {due['date']}" if due else target["city_he"]
-    queries = [
-        f"{target['venue_name_he']} {target['city_he']} טברנה יוונית הופעה חיה זמרים {today.year}",
-        f"{event_lead} הופעות מוזיקה יוונית חיה Greek live shows {today.year}",
-    ]
+    discovery_city = select_discovery_city(cities, records, today)
+    queries = show_search_queries(target, due, records, leads, today, discovery_city)
     evidence = []
     for query in queries:
         logger.info("Searching Israel show evidence: %s", query)
@@ -308,12 +368,13 @@ def main():
     else:
         inputs = {
             "updater_configuration": config, "selected_branch": target, "event_recheck": due,
+            "discovery_city_he": discovery_city,
             "known_branches": [{key: row[key] for key in IDENTITY} for row in records],
             "known_upcoming_events": events, "stale": stale, "evidence": evidence,
         }
-        prompt = f"{INSTRUCTIONS.read_text(encoding='utf-8')}\n\nDATE: {today}\n{json.dumps(inputs, ensure_ascii=False)}"
+        prompt = f"{instructions}\n\nDATE: {today}\n{json.dumps(inputs, ensure_ascii=False)}"
         result = request_completion(prompt, ("patches", "additions", "performers", "events"))
-        published, warnings = apply_verified(directory, target, result, evidence, today)
+        published, warnings = apply_verified(directory, target, result, evidence, today, discovery_city=discovery_city)
     if json.dumps(directory) != before:
         directory.setdefault("seed_generated_at", directory["generated_at"])
         events.sort(key=lambda event: (event["date"], event["time"]))
@@ -321,7 +382,7 @@ def main():
                          upcoming_event_count=len(events))
         VENUES.write_text(json.dumps(directory, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     report = {"checked": str(today), "model": MODEL, "searchedBranch": target["id"],
-              "searchedEvent": due["event_id"] if due else None, "published": published,
+              "searchedEvent": due["event_id"] if due else None, "discoveryCity": discovery_city, "published": published,
               "stale": stale_listings(directory, today), "warnings": warnings}
     REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     logger.info("Published %d Israel changes; %d warnings", len(published), len(warnings))

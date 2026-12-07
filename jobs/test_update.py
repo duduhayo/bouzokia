@@ -7,7 +7,7 @@ from unittest.mock import AsyncMock, patch
 
 import httpx
 
-from update import reconcile, request_completion, research_changes
+from update import reconcile, request_completion, research_changes, search_venue
 
 
 class CompletionTimeoutTests(unittest.TestCase):
@@ -93,6 +93,13 @@ class CompletionResponseTests(unittest.TestCase):
 
 
 class GreeceTranslationTests(unittest.TestCase):
+    def test_search_uses_greek_venue_and_neighborhood_when_available(self):
+        with patch("update.TODAY", "2026-12-03"), patch("update.search_web") as search:
+            search_venue("Spaggos", "Piraeus", {"search_name_el": "Σπάγγος", "search_location_el": "Μικρολίμανο"})
+            query, excluded = search.call_args.args
+            self.assertEqual(query, "Σπάγγος Μικρολίμανο ζωντανή μουσική πρόγραμμα εμφανίσεις 2026")
+            self.assertEqual(excluded, ("outnow.gr", "kleisetrapezi.gr"))
+
     def test_only_confirmed_fresh_translations_are_published(self):
         existing = [{
             "id": 2, "venue": "Test Hall", "city": "Athens", "area": "Athens", "price": "€100",

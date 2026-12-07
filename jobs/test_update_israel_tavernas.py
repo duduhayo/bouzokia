@@ -1,13 +1,17 @@
 import datetime as dt
 import unittest
 
-from update_israel_tavernas import apply_verified, expire_listings, stale_listings
+from update_israel_tavernas import (
+    INSTRUCTIONS, apply_verified, expire_listings, instruction_list, select_discovery_city,
+    show_search_queries, stale_listings,
+)
 
 
 class IsraelUpdaterTests(unittest.TestCase):
     def setUp(self):
         self.target = {
             "id": "il-live-tav-001", "venue_name_en": "Test Taverna", "venue_name_he": "טברנה",
+            "city_en": "Jerusalem", "city_he": "ירושלים",
             "performers": {"current_names": [], "names_published": False},
             "verification": {"checked_at": "2026-11-30"},
         }
@@ -21,12 +25,55 @@ class IsraelUpdaterTests(unittest.TestCase):
         }
         self.today = dt.date(2026, 12, 1)
 
-    def apply(self, kind, row, *quotes):
+    def apply(self, kind, row, *quotes, discovery_city="חיפה"):
         result = {key: [] for key in ("patches", "additions", "performers", "events", "warnings")}
         evidence = [{"host": f"source{i}.example", "url": f"https://source{i}.example/", "text": quote}
                     for i, quote in enumerate(quotes)]
         result[kind] = [{**row, "citations": [{"source": i, "quote": quote} for i, quote in enumerate(quotes)]}]
-        return apply_verified(self.directory, self.target, result, evidence, self.today)
+        return apply_verified(self.directory, self.target, result, evidence, self.today, discovery_city=discovery_city)
+
+    def test_hebrew_search_prioritizes_known_branch_and_rotates_familiar_leads(self):
+        target = {**self.target, "city_en": "Haifa", "city_he": "חיפה"}
+        leads = instruction_list(INSTRUCTIONS.read_text(encoding="utf-8"), "Familiar show leads")
+        self.assertIn("טברנה דליה מגדל", leads)
+        first, second, _ = show_search_queries(target, None, [target], leads, self.today, "עכו")
+        self.assertEqual(first, "טברנה חיפה הופעות 2026")
+        self.assertIn(second.removesuffix(" הופעות 2026"), leads)
+        self.assertNotEqual(second, show_search_queries(target, None, [target], leads, self.today + dt.timedelta(days=1), "עכו")[1])
+
+    def test_stale_show_recheck_uses_hebrew_aliases_and_show_date(self):
+        target = {**self.target, "city_en": "Haifa", "city_he": "חיפה"}
+        due = {**self.directory["upcoming_events"][0], "venue": "Test Taverna"}
+        _, second, third = show_search_queries(target, due, [target], ["טברנה דליה מגדל"], self.today, "עכו")
+        self.assertEqual(second, "טברנה חיפה הופעה יוונית 04/12/2026")
+        self.assertEqual(third, "עכו טברנה יוונית מוזיקה חיה הופעות קרובות")
+
+    def test_discovery_rotates_through_haifa_and_existing_directory_cities(self):
+        cities = instruction_list(INSTRUCTIONS.read_text(encoding="utf-8"), "Discovery cities")
+        records = [{"city_he": "שער העמקים"}]
+        cycle = [select_discovery_city(cities, records, self.today + dt.timedelta(days=offset))
+                 for offset in range(len(cities) + 1)]
+        self.assertIn("חיפה", cycle)
+        self.assertIn("שער העמקים", cycle)
+        self.assertEqual(len(cycle), len(set(cycle)))
+
+    def test_addition_requires_corroborated_venue_in_discovery_city_not_branch_city(self):
+        row = {
+            "venue_name_he": "טברנת בדיקה", "venue_name_en": "Discovery Taverna",
+            "city_he": "חיפה", "city_en": "Haifa", "source_post_date": "2026-11-29",
+            "schedule_text_he": "מוזיקה יוונית חיה בכל שבת", "schedule_text_en": "Live Greek music every Saturday",
+            "recurring_schedule": [{"days": ["Saturday"], "time_label": "20:00", "pattern": "weekly"}],
+            "performers": {"booking_model": "table", "display_text_he": "נגנים חיים", "display_text_en": "Live musicians"},
+        }
+        dated = "29/11/2026: Discovery Taverna in Haifa hosts live Greek musicians every Saturday."
+        second = "טברנת בדיקה: מוזיקה יוונית חיה בכל שבת ב-20:00"
+        published, _ = self.apply("additions", row, dated, second, discovery_city="עכו")
+        self.assertEqual(published, [])
+        published, _ = self.apply("additions", row, dated, "Greek musicians play every Saturday at another venue.")
+        self.assertEqual(published, [])
+        published, _ = self.apply("additions", row, dated, second)
+        self.assertEqual(published[0]["kind"], "additions")
+        self.assertEqual(self.directory["venues"][-1]["city_he"], "חיפה")
 
     def test_performer_requires_dated_branch_evidence_and_expires_after_show(self):
         row = {"id": self.target["id"], "performer_name": "Test Singer",
