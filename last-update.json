@@ -13,44 +13,14 @@
   "changedIds": [],
   "addedIds": [],
   "warnings": [
-    "NOX Athens: sealed by City of Athens on 20 Nov 2026; OutNow still shows it as opening 6/11. Reopening unconfirmed as of 7 Dec.",
-    "North Live Stage (id 26) vs Empati North Live Stage (id 28): Kleise Trapezi lists only Empati North with a confirmed programme. OutNow does not show North Live Stage. Verify if they are the same venue or if North Live Stage has closed.",
-    "Vox Athens: OutNow lists as ΑΝΑΜΕΝΕΤΑΙ (expected); Kleise Trapezi lists a Fri/Sat season line-up. Status kept as Expected pending venue confirmation.",
-    "Pyli Axiou Thessaloniki: not listed in Kleise Trapezi's 3 Dec Thessaloniki bouzoukia guide (8 venues). Autumn run may have ended; verify directly.",
-    "Hotel 130 vs Hotel Music Hall: separate venues. Hotel 130 on Paraliaki (Riviera); Hotel Music Hall on Pireos Street. Do not merge.",
-    "Hotel 130: not researched; daily search limit reached.",
-    "Doors Live Art: not researched; daily search limit reached.",
-    "NOX Athens: no proposed changes were supplied, so nothing can be confirmed; the evidence also conflicts on the season line-up (official site lists Natasa Theodoridou and Despina Vandi for Winter 2026–27, while athens24.com lists Antonis Remos and Christos Mastoras for 2025–26) and no dated source supports the current 'Temporarily closed' status.",
-    "YTON – The Music Show: the proposed status change to 'Open' is not confirmed. u-pass.gr describes a season opening on Friday 4 December 2026 with shows every Friday and Saturday, but the venue's own Facebook post gives a festive schedule of 24–28 and 31 December 2025 and 1–4 January 2026 with 'Every Saturday and Sunday', and the Instagram reel is undated; the sources conflict on days and none is a current dated post confirming the venue is open on the supplied date.",
-    "Empati North Live Stage: the proposed status change to 'Open' is not confirmed. The venue's Facebook page shows a dated post 'Opening Saturday 5 December' (2026-12-03) and a 2026-10-17 premiere post for Anestis Mantas, but the second independent source is missing: the two musicofourdesire.com event pages are the same publisher and repeat the same announcement, and goout.gr and kanokratisi.gr describe different line-ups (Makis Dimakis/Panos Kalidis; Charis Kostopoulos/Chryspa; Themis Adamantidis) without a current date.",
-    "COR Athens: the proposed days ['Fri','Sat'] and status 'Open' are not confirmed. like.philenews.com gives only an expected December 2026 premiere, the Facebook and Instagram posts are undated season announcements, and no source states the weekly days or that the venue is currently open.",
-    "NOX Athens: proposal not corroborated; left unchanged.",
-    "YTON – The Music Show: proposal not corroborated; left unchanged.",
-    "Empati North Live Stage: proposal not corroborated; left unchanged.",
-    "COR Athens: proposal not corroborated; left unchanged."
+    "NOX Athens is marked as temporarily closed in existing data but Kleise Trapezi indicates expected reopening on Fri 4 Dec; need to verify current status",
+    "Akti Pireos shows conflicting day information (Fri/Sat in existing data vs. Thu in source text) requiring confirmation",
+    "Cabana Live Stage has inconsistent artist listings across sources (Evita Sereti vs. Panos Kalidis vs. Sotis Volanis) needing verification",
+    "Empati North Live Stage shows conflicting status (needs confirmation in existing data vs. closed in OutNow) requiring verification",
+    "Doors Kolonaki is marked as needs confirmation in existing data but Facebook post indicates opening 5/12; need to verify actual status",
+    "No actionable proposals; no independent venue checks were run."
   ],
-  "research": [
-    {
-      "venue": "NOX Athens",
-      "checked": "2026-12-07",
-      "citations": []
-    },
-    {
-      "venue": "YTON – The Music Show",
-      "checked": "2026-12-07",
-      "citations": []
-    },
-    {
-      "venue": "Empati North Live Stage",
-      "checked": "2026-12-07",
-      "citations": []
-    },
-    {
-      "venue": "COR Athens",
-      "checked": "2026-12-07",
-      "citations": []
-    }
-  ],
+  "research": [],
   "dataSha256": "9d39094ae00e78a90e0085d657fa72ff8407a63bae27ed68d8d6692a0c9176d2",
   "socialSearches": [
     {
@@ -59,9 +29,9 @@
         "facebook.com": [
           "https://www.facebook.com/CityofAthensOfficial/posts/-%CE%B1%CE%B8%CE%B7%CE%BD%CE%B1%CF%8A%CE%BA%CE%AE-%CE%B1%CF%80%CE%BF%CE%BA%CF%81%CE%B9%CE%AC-2026%CE%BF-%CE%B4%CE%AE%CE%BC%CE%BF%CF%82-%CE%B1%CE%B8%CE%B7%CE%BD%CE%B1%CE%AF%CF%89%CE%BD-%CE%B3%CE%B9%CE%BF%CF%81%CF%84%CE%AC%CE%B6%CE%B5%CE%B9-%CF%84%CE%B7%CE%BD-%CE%B1%CF%80%CE%BF%CE%BA%CF%81%CE%B9%CE%AC-%CE%BC%CE%B5-%CE%AD%CE%BD%CE%B1-%CF%80%CE%BB%CE%BF%CF%8D%CF%83%CE%B9%CE%BF-%CE%BA%CE%B1%CE%B9-/1204799345166598",
           "https://www.facebook.com/61566848243642/videos/-rox-music-hall-the-live-experience-%CF%84%CF%81%CE%B5%CE%B9%CF%82-%CF%83%CF%80%CE%BF%CF%85%CE%B4%CE%B1%CE%AF%CE%B5%CF%82-%CE%BB%CE%B1%CF%8A%CE%BA%CE%AD%CF%82-%CF%86%CF%89%CE%BD%CE%AD%CF%82-%CE%AD%CE%BD%CE%B1-%CE%BC%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CF%8C-%CF%83%CF%87%CE%AE/1745808033176322",
-          "https://www.facebook.com/Opanda.gr/posts/%CE%B4%CE%B7%CE%BC%CE%B9%CE%BF%CF%85%CF%81%CE%B3%CE%B9%CE%BA%CE%AC-%CF%83%CE%B1%CE%B2%CE%B2%CE%B1%CF%84%CE%BF%CE%BA%CF%8D%CF%81%CE%B9%CE%B1%CE%BA%CE%B1-%CE%B3%CE%B9%CE%B1-%CF%80%CE%B1%CE%B9%CE%B4%CE%B9%CE%AC-%CF%83%CF%84%CE%B7%CE%BD-%CE%B1%CE%B8%CE%AE%CE%BD%CE%B1-%CE%BC%CE%B5-%CE%B4%CF%89%CF%81%CE%B5%CE%AC%CE%BD-%CE%B5%CE%BA%CF%80%CE%B1%CE%B9%CE%B4%CE%B5%CF%85%CF%84%CE%B9%CE%BA%CE%AC-%CF%80%CF%81%CE%BF%CE%B3%CF%81%CE%AC%CE%BC%CE%BC/1585824813570944",
-          "https://www.facebook.com/PlakaTavernCy/videos/%CE%B6%CF%89%CE%BD%CF%84%CE%B1%CE%BD%CE%AE-%CE%BC%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CE%AE-%CE%BA%CE%AC%CE%B8%CE%B5-%CF%80%CE%B1%CF%81%CE%B1%CF%83%CE%BA%CE%B5%CF%85%CE%AE-%CE%BA%CE%B1%CE%B9-%CF%83%CE%AC%CE%B2%CE%B2%CE%B1%CF%84%CE%BF-%CE%BC%CE%B5-%CF%84%CE%BF%CE%BD-leontios-georgiou-%CE%BA%CE%B1%CE%B9-%CF%84%CE%BF%CE%BD-%CE%B3%CE%B9%CF%8E%CF%81/1618457803263545",
-          "https://www.facebook.com/kolossaionproductions/videos/%CE%BF%CE%B9-%CF%80%CE%B5%CF%81%CE%B9%CF%80%CE%AD%CF%84%CE%B5%CE%B9%CE%B5%CF%82-%CF%84%CE%B7%CF%82-%CF%80%CE%AD%CF%80%CF%80%CE%B1%CE%BC%CE%B9%CE%B1-%CE%B6%CF%89%CE%BD%CF%84%CE%B1%CE%BD%CE%AE-%CE%B4%CE%B9%CE%B1%CE%B4%CF%81%CE%B1%CF%83%CF%84%CE%B9%CE%BA%CE%AE-%CF%80%CE%B1%CF%81%CE%AC%CF%83%CF%84%CE%B1%CF%83%CE%B7-%CF%80%CE%BF%CF%85-%CE%B8%CE%B1-%CE%BA%CE%AC%CE%BD%CE%B5%CE%B9-%CF%84%CE%B1-%CF%80%CE%B1%CE%B9%CE%B4%CE%B9%CE%AC/1433220535248919"
+          "https://www.facebook.com/groups/377573203526384",
+          "https://www.facebook.com/pamepsirri/videos/%CE%BA%CF%85%CF%81%CE%B9%CE%B1%CE%BA%CE%AE-%CE%BC%CE%B5%CF%83%CE%B7%CE%BC%CE%AD%CF%81%CE%B9-%CF%80%CE%AC%CE%BC%CE%B5-%CF%88%CF%85%CF%81%CF%81%CE%AE-%CE%BC%CE%B5-%CE%B6%CF%89%CE%BD%CF%84%CE%B1%CE%BD%CE%AE-%CE%BC%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CE%AE-%CF%83%CF%84%CE%B7%CE%BD-%CF%8C%CE%BC%CE%BF%CF%81%CF%86%CE%B7-%CE%B1%CF%85%CE%BB%CE%B7-%CE%BC%CE%B1%CF%82-pamepsirri-g/530998139850276",
+          "https://www.facebook.com/pamepsirri/videos/%CE%BA%CE%B1%CE%B9-%CE%BA%CF%85%CF%81%CE%B9%CE%B1%CE%BA%CE%AE-%CE%BC%CE%B5%CF%83%CE%B7%CE%BC%CE%AD%CF%81%CE%B9-%CF%80%CE%AC%CE%BC%CE%B5-%CF%88%CF%85%CF%81%CF%81%CE%AE-%CE%BC%CE%B5-%CE%B6%CF%89%CE%BD%CF%84%CE%B1%CE%BD%CE%AE-%CE%BC%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CE%AE/2870222889885820"
         ],
         "instagram.com": [
           "https://www.instagram.com/p/DgKO9wbCsFG",
@@ -76,18 +46,18 @@
       "query": "Θεσσαλονίκη μπουζούκια λαϊκές πίστες ζωντανή μουσική πρόγραμμα 2026-12",
       "results": {
         "facebook.com": [
-          "https://www.facebook.com/thessalonikicityguide",
-          "https://www.facebook.com/ktimathymeli",
-          "https://www.facebook.com/DimitrisMystakidisOfficial",
-          "https://www.facebook.com/acropolistavern",
-          "https://www.facebook.com/underdogentertain"
+          "https://www.facebook.com/61566848243642/videos/-rox-music-hall-the-live-experience-%CF%84%CF%81%CE%B5%CE%B9%CF%82-%CF%83%CF%80%CE%BF%CF%85%CE%B4%CE%B1%CE%AF%CE%B5%CF%82-%CE%BB%CE%B1%CF%8A%CE%BA%CE%AD%CF%82-%CF%86%CF%89%CE%BD%CE%AD%CF%82-%CE%AD%CE%BD%CE%B1-%CE%BC%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CF%8C-%CF%83%CF%87%CE%AE/1745808033176322",
+          "https://www.facebook.com/kolossaionproductions/videos/%CE%BF%CE%B9-%CF%80%CE%B5%CF%81%CE%B9%CF%80%CE%AD%CF%84%CE%B5%CE%B9%CE%B5%CF%82-%CF%84%CE%B7%CF%82-%CF%80%CE%AD%CF%80%CF%80%CE%B1%CE%BC%CE%B9%CE%B1-%CE%B6%CF%89%CE%BD%CF%84%CE%B1%CE%BD%CE%AE-%CE%B4%CE%B9%CE%B1%CE%B4%CF%81%CE%B1%CF%83%CF%84%CE%B9%CE%BA%CE%AE-%CF%80%CE%B1%CF%81%CE%AC%CF%83%CF%84%CE%B1%CF%83%CE%B7-%CF%80%CE%BF%CF%85-%CE%B8%CE%B1-%CE%BA%CE%AC%CE%BD%CE%B5%CE%B9-%CF%84%CE%B1-%CF%80%CE%B1%CE%B9%CE%B4%CE%B9%CE%AC/1433220535248919",
+          "https://www.facebook.com/pamepsirri/posts/%CE%BA%CE%B1%CE%B9-%CE%B1%CF%85%CF%84%CE%AE-%CF%84%CE%B7-%CE%B2%CE%B4%CE%BF%CE%BC%CE%AC%CE%B4%CE%B1-%CF%80%CE%AC%CE%BC%CE%B5-%CF%88%CF%85%CF%81%CF%81%CE%AE%CE%BC%CE%B5-%CE%B6%CF%89%CE%BD%CF%84%CE%B1%CE%BD%CE%AE-%CE%BC%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CE%AE-%CF%83%CF%84%CE%B7%CE%BD-%CF%8C%CE%BC%CE%BF%CF%81%CF%86%CE%B7-%CE%B1%CF%85%CE%BB%CE%AE-%CE%BC%CE%B1%CF%82-%CE%B1%CF%80%CF%8C-%CF%80%CE%B1%CF%81%CE%B1%CF%83%CE%BA/2706160336292077",
+          "https://www.facebook.com/PlakaTavernCy/videos/%CE%B6%CF%89%CE%BD%CF%84%CE%B1%CE%BD%CE%AE-%CE%BC%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CE%AE-%CE%BA%CE%AC%CE%B8%CE%B5-%CF%80%CE%B1%CF%81%CE%B1%CF%83%CE%BA%CE%B5%CF%85%CE%AE-%CE%BA%CE%B1%CE%B9-%CF%83%CE%AC%CE%B2%CE%B2%CE%B1%CF%84%CE%BF-%CE%BC%CE%B5-%CF%84%CE%BF%CE%BD-leontios-georgiou-%CE%BA%CE%B1%CE%B9-%CF%84%CE%BF%CE%BD-%CE%B3%CE%B9%CF%8E%CF%81/1618457803263545",
+          "https://www.facebook.com/PlakaTavernCy/posts/%CE%B6%CF%89%CE%BD%CF%84%CE%B1%CE%BD%CE%AE-%CE%BC%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CE%AE-%CF%83%CF%84%CE%B7%CE%BD-%CF%80%CE%BB%CE%AC%CE%BA%CE%B1-%CF%84%CE%B1%CE%B2%CE%AD%CF%81%CE%BD%CE%B1-%CE%BA%CE%AC%CE%B8%CE%B5-%CF%80%CE%B1%CF%81%CE%B1%CF%83%CE%BA%CE%B5%CF%85%CE%AE-%CF%83%CE%AC%CE%B2%CE%B2%CE%B1%CF%84%CE%BF-%CF%83%CE%B1%CF%82-%CF%80%CE%B5%CF%81%CE%B9%CE%BC%CE%AD%CE%BD%CE%BF%CF%85%CE%BC%CE%B5-%CE%BC%CE%B5-%CF%81%CF%85%CE%B8/1426068762534975"
         ],
         "instagram.com": [
           "https://www.instagram.com/popular/%CF%84%CE%B1%CE%B2%CE%AD%CF%81%CE%BD%CE%B5%CF%82-%CE%BC%CE%B5-%CE%BC%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CE%AE",
           "https://www.instagram.com/p/DSfcvFXjSbi?hl=en",
-          "https://www.instagram.com/reel/DW_gsH5jzk9",
           "https://www.instagram.com/reel/DXT1orRDcQd",
-          "https://www.instagram.com/reel/DbF1I8Tgq4y"
+          "https://www.instagram.com/reel/DbF1I8Tgq4y",
+          "https://www.instagram.com/p/DW-7ICGjGuJ"
         ]
       }
     }
