@@ -15,7 +15,7 @@ Each research agent owns one feed:
 
 | Agent instructions | Feed | Run locally | Daily search cap |
 |---|---|---|---|
-| [Greece Bouzoukia](./jobs/bouzoukia-instructions.md) | [venues.json](./venues.json) | `python jobs/update.py --research-limit 4` | 4 |
+| [Greece Bouzoukia](./jobs/bouzoukia-instructions.md) | [venues.json](./venues.json) | `python jobs/update.py --research-limit 6` | 6 |
 | [Greece Tavernas](./jobs/greece-tavernas-instructions.md) | [greece-tavernas.json](./greece-tavernas.json) | `python jobs/update.py --greece-tavernas --research-limit 2` | 2 |
 | [Israel Tavernas](./jobs/israel-tavernas-instructions.md) | [israel-tavernas.json](./israel-tavernas.json) | `python jobs/update_israel_tavernas.py` | 3 |
 
@@ -47,7 +47,7 @@ To see what the agents send to OpenRouter, enable **Log full OpenRouter prompts*
 
 The updater requests up to 4,096 output tokens and asks OpenRouter to disable reasoning so JSON has room in the output budget. It retries once if the completion is empty, malformed, or cut short by a length limit. If both attempts fail, the error reports both causes. An unusable retry or an OpenRouter API error fails the agent without publishing its output.
 
-The agents use Tavily for web evidence and OpenRouter to evaluate it. The daily workflow makes at most nine advanced searches and eight basic searches (26 credits, at most 806 in a 31-day month), within Tavily's documented free allowance of 1,000 credits per month. Manual runs and other uses of the same key count toward that allowance. Proposals without corroborating citations stay unpublished. No paid OpenRouter search plugin is used.
+The agents use Tavily for web evidence and OpenRouter to evaluate it. The daily workflow makes at most eleven advanced searches and eight basic searches (30 credits, at most 930 in a 31-day month), within Tavily's documented free allowance of 1,000 credits per month. Manual runs and other uses of the same key count toward that allowance. Proposals without corroborating citations stay unpublished. No paid OpenRouter search plugin is used.
 
 The Bouzoukia agent checks directory pages and searches public Facebook and Instagram for both Athens and Thessaloniki every run. The Greece Tavernas agent still rotates through Athens, Piraeus, and Thessaloniki. Both use social snippets as discovery leads alongside directory pages; their separate venue checks use open-web results and prefer Greek names and neighborhoods. Public results are not exhaustive, and the daily verification caps still apply. The Israel agent searches in Hebrew: it checks a known branch, rechecks a stale show or rotates through familiar leads, and searches a rotating city for new tavernas or shows, including on both platforms. Its report records the city under `discoveryCity`.
 

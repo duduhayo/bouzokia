@@ -38,7 +38,7 @@ jobs:
         agent:
           - name: Greece Bouzoukia
             id: bouzoukia
-            command: jobs/update.py --research-limit 4
+            command: jobs/update.py --research-limit 6
             feed: venues.json
             report: last-update.json
           - name: Greece Tavernas
