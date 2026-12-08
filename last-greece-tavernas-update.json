@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "model": "openrouter/free",
   "sources": [
     "https://outnow.gr/athina/mezedopoleia/",
@@ -10,58 +10,50 @@
   "changedIds": [],
   "addedIds": [],
   "warnings": [
-    "No new venues found in Thessaloniki area; all additions are in Athens.",
-    "Spaggos existing entry (id 60) already listed with Friday/Saturday shows; Facebook confirmation adds Saturday confirmation but no new days or venue changes.",
-    "Hotel Music Hall and Plaka Tavern are new additions but were not present in existing_data; verified via Facebook posts with specific dates and artist names.",
-    "Pame Psirri existing entry (id 63) shows Tuesday/Friday/Saturday days; Facebook post confirms Sunday noon show, adding new day without conflicting with existing schedule.",
-    "Plaka Tavern: not researched; daily search limit reached.",
-    "Pame Psirri: not researched; daily search limit reached.",
-    "The proposed venue 'Spaggos' is located in Mikrolimano, Piraeus, not Mikrolimano, Athens as stated in the proposed changes.",
-    "The proposed area 'Mikrolimano, Piraeus' is correct, but the city 'Athens' is inaccurate; Spaggos is in Piraeus.",
-    "The proposed artists 'Live Greek laiko ensemble' is too generic; the confirmed artists are Barbaris Giannis, Maria Nomikou, and Panos Manesis, a trio, not an ensemble.",
-    "The proposed price 'Not published' is correct as no price is listed in the evidence.",
-    "The proposed days 'Fri', 'Sat' are correct for Spaggos, but the evidence shows performances every Sunday as well, so the schedule is not limited to Friday and Saturday.",
-    "The proposed status 'Open' is correct, but the evidence indicates a recurring weekly schedule, not a single open event.",
-    "The proposed type 'Live Taverna' is correct, but the evidence specifies it as a 'traditional island celebration' with live music and dance, not a general taverna.",
-    "The proposed changes for Hotel Music Hall include artists 'Paola, Dimitra Anastasiadis, Alexandra Panagiotarou, Ilenia Williams, Emily, others', but the evidence only confirms Paola, Dimos Anastasiadis, Alexandra Bounatsa, Emily Lymperopoulou, and Ilenia Williams; 'Dimitra Anastasiadis' and 'Alexandra Panagiotarou' are not mentioned.",
-    "The proposed days 'Fri', 'Sat' are correct for Hotel Music Hall, but the evidence states shows run every Friday and Saturday, so this is accurate.",
-    "The proposed price 'Not published' is correct as no price is listed in the evidence.",
-    "The proposed status 'Open' is correct, but the evidence indicates a recurring weekly schedule, not a single open event.",
-    "The proposed type 'Live Taverna' is correct, but the evidence specifies it as a 'live Greek-music venue' with specific artists, not a general taverna.",
-    "The evidence shows Spaggos hosts performances every Sunday, so the claim that it only runs Friday and Saturday is inaccurate.",
-    "The evidence shows Hotel Music Hall hosts shows every Friday and Saturday, so the days are correctly identified.",
-    "Spaggos: proposal not corroborated; left unchanged.",
-    "Hotel Music Hall: proposal not corroborated; left unchanged."
+    "No new evidence found for Geros tou Moria, Stou Thoma, Lyra, Kotili, Stou Korre, or the listed screenshot leads (Nisos, Old Itaki, Pama Psiri, Briktris, Aristotel, Korona Gramta, To Kafilio, Agnoyiri). Verify spellings and exact locations before adding.",
+    "Kotili (id 59) claims daily live music from 19:00, but source text only confirms weekend hours. Confirm daily schedule with venue before updating.",
+    "Bodega Live (id 63) has no confidence score and no Greek venue name. Verify Greek spelling and exact location before adding.",
+    "Οινοσχολείο - Μουσικό Μεζεδοπωλείο: not enough independent search results; left unchanged.",
+    "Vergina Theatro: not researched; daily search limit reached.",
+    "The venue 'Πάμε ψυρρή' is confirmed with evidence from Instagram and e-restaurants.gr, but the proposed area 'Ερμού 26, εντός Στοάς Νέας Αγοράς' is not explicitly stated in the evidence; the venue's address in e-restaurants.gr is 'Κατσικογιάννη 5', which may indicate a different location or a discrepancy.",
+    "The proposed price '10€/άτομο' is not mentioned in any evidence; e-restaurants.gr lists a price range of '15€ - 25€', and no specific '10€/άτομο' pricing is found, so the price remains unconfirmed.",
+    "The proposed city 'Thessaloniki' is not supported by any evidence; the venue's address in e-restaurants.gr is in Athens, Greece, so this change is unconfirmed.",
+    "The proposed artists 'Αργύριου Μάριος, Στέργιου Γιώργος, Καραϊσκάκη Εύα' are mentioned in Instagram posts, but the evidence does not confirm they are the same as the previously listed artists, and no independent source verifies this ensemble.",
+    "The proposed days ['Fri', 'Sat', 'Sun'] are mentioned in Instagram posts, but the evidence also states 'Συνεχίζουμε δυναμικά και το 2026!' and 'Πάμε Ψυρρή live ξανά μαζί για ένα δυνατό χειμώνα!' which implies ongoing activity, but no explicit weekly schedule is confirmed, so the days are tentative.",
+    "The status 'Open' is not explicitly confirmed in the evidence; while the Facebook post states 'Open now', this refers to the current status at the time of posting, not a permanent operational status for December 2026.",
+    "The venue type 'Live Taverna' is inferred from Instagram text but not explicitly stated in any evidence; it is not confirmed by a direct source.",
+    "The proposed changes for area, artists, price, and city are not fully supported by independent evidence; only the venue name and some operational details are confirmed.",
+    "Πάμε ψυρρή: proposal not corroborated; left unchanged."
   ],
   "research": [
     {
-      "venue": "Spaggos",
-      "checked": "2026-12-07",
+      "venue": "Πάμε ψυρρή",
+      "checked": "2026-12-08",
       "citations": []
     },
     {
-      "venue": "Hotel Music Hall",
-      "checked": "2026-12-07",
+      "venue": "Οινοσχολείο - Μουσικό Μεζεδοπωλείο",
+      "checked": "2026-12-08",
       "citations": []
     }
   ],
-  "dataSha256": "eb4461fe69b9a864bb3b39dc2bb4ee1a3019a9632ffab9dba66c0b1edc7c358f",
+  "dataSha256": "47e056f56bbba938fc46ccb2a34599acb23dd2c0125eac613fee1c862b69767e",
   "socialSearch": {
-    "query": "Πειραιάς μουσικά μεζεδοπωλεία ρεμπετάδικα ζωντανή μουσική πρόγραμμα 2026-12",
+    "query": "Θεσσαλονίκη μουσικά μεζεδοπωλεία ρεμπετάδικα ζωντανή μουσική πρόγραμμα 2026-12",
     "results": {
       "facebook.com": [
-        "https://www.facebook.com/SpaggosMusicRestaurant",
-        "https://www.facebook.com/gpstomusic/posts/-%CF%80%CE%AC%CE%BF%CE%BB%CE%B1-%CE%B4%CE%AE%CE%BC%CE%BF%CF%82-%CE%B1%CE%BD%CE%B1%CF%83%CF%84%CE%B1%CF%83%CE%B9%CE%AC%CE%B4%CE%B7%CF%82-%CF%84%CE%B1-%CF%80%CE%B9%CE%BF-%CF%83%CF%85%CE%BD%CE%B1%CF%81%CF%80%CE%B1%CF%83%CF%84%CE%B9%CE%BA%CE%AC-%CE%BC%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CE%AC-%CE%B2%CF%81%CE%AC%CE%B4%CE%B9%CE%B1-%CF%83%CF%84%CE%BF-hotel-music-hal/122229413666063337",
+        "https://www.facebook.com/kolossaionproductions/videos/%CE%BF%CE%B9-%CF%80%CE%B5%CF%81%CE%B9%CF%80%CE%AD%CF%84%CE%B5%CE%B9%CE%B5%CF%82-%CF%84%CE%B7%CF%82-%CF%80%CE%AD%CF%80%CF%80%CE%B1%CE%BC%CE%B9%CE%B1-%CE%B6%CF%89%CE%BD%CF%84%CE%B1%CE%BD%CE%AE-%CE%B4%CE%B9%CE%B1%CE%B4%CF%81%CE%B1%CF%83%CF%84%CE%B9%CE%BA%CE%AE-%CF%80%CE%B1%CF%81%CE%AC%CF%83%CF%84%CE%B1%CF%83%CE%B7-%CF%80%CE%BF%CF%85-%CE%B8%CE%B1-%CE%BA%CE%AC%CE%BD%CE%B5%CE%B9-%CF%84%CE%B1-%CF%80%CE%B1%CE%B9%CE%B4%CE%B9%CE%AC/1433220535248919",
         "https://www.facebook.com/PlakaTavernCy/videos/%CE%B6%CF%89%CE%BD%CF%84%CE%B1%CE%BD%CE%AE-%CE%BC%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CE%AE-%CE%BA%CE%AC%CE%B8%CE%B5-%CF%80%CE%B1%CF%81%CE%B1%CF%83%CE%BA%CE%B5%CF%85%CE%AE-%CE%BA%CE%B1%CE%B9-%CF%83%CE%AC%CE%B2%CE%B2%CE%B1%CF%84%CE%BF-%CE%BC%CE%B5-%CF%84%CE%BF%CE%BD-leontios-georgiou-%CE%BA%CE%B1%CE%B9-%CF%84%CE%BF%CE%BD-%CE%B3%CE%B9%CF%8E%CF%81/1618457803263545",
-        "https://www.facebook.com/pamepsirri/videos/%CE%BA%CF%85%CF%81%CE%B9%CE%B1%CE%BA%CE%AE-%CE%BC%CE%B5%CF%83%CE%B7%CE%BC%CE%AD%CF%81%CE%B9-%CF%80%CE%AC%CE%BC%CE%B5-%CF%88%CF%85%CF%81%CF%81%CE%AE-%CE%BC%CE%B5-%CE%B6%CF%89%CE%BD%CF%84%CE%B1%CE%BD%CE%AE-%CE%BC%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CE%AE-%CF%83%CF%84%CE%B7%CE%BD-%CF%8C%CE%BC%CE%BF%CF%81%CF%86%CE%B7-%CE%B1%CF%85%CE%BB%CE%B7-%CE%BC%CE%B1%CF%82-pamepsirri-g/530998139850276",
-        "https://www.facebook.com/PlakaTavernCy/posts/%CE%B6%CF%89%CE%BD%CF%84%CE%B1%CE%BD%CE%AE-%CE%BC%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CE%AE-%CF%83%CF%84%CE%B7%CE%BD-%CF%80%CE%BB%CE%AC%CE%BA%CE%B1-%CF%84%CE%B1%CE%B2%CE%AD%CF%81%CE%BD%CE%B1-%CE%BA%CE%AC%CE%B8%CE%B5-%CF%80%CE%B1%CF%81%CE%B1%CF%83%CE%BA%CE%B5%CF%85%CE%AE-%CF%83%CE%AC%CE%B2%CE%B2%CE%B1%CF%84%CE%BF-%CF%83%CE%B1%CF%82-%CF%80%CE%B5%CF%81%CE%B9%CE%BC%CE%AD%CE%BD%CE%BF%CF%85%CE%BC%CE%B5-%CE%BC%CE%B5-%CF%81%CF%85%CE%B8/1426068762534975"
+        "https://www.facebook.com/www.voiceofgreece24hr/posts/%CE%AC%CE%B3%CF%81%CE%B9%CE%BF-%CE%B5%CF%80%CE%B5%CE%B9%CF%83%CF%8C%CE%B4%CE%B9%CE%BF-%CF%83%CF%84%CE%B7-%CE%B8%CE%B5%CF%83%CF%83%CE%B1%CE%BB%CE%BF%CE%BD%CE%AF%CE%BA%CE%B7-%CF%81%CE%BF%CE%BC%CE%AC-%CE%BE%CF%85%CE%BB%CE%BF%CE%BA%CF%8C%CF%80%CE%B7%CF%83%CE%B1%CE%BD-60%CF%87%CF%81%CE%BF%CE%BD%CE%BF-%CF%80%CE%BF%CF%85-%CF%84%CE%BF%CF%85%CF%82-%CE%AD%CE%BA%CE%B1%CE%BD%CE%B5-%CF%80%CE%B1%CF%81%CE%B1%CF%84%CE%AE%CF%81%CE%B7/2012427396172652",
+        "https://www.facebook.com/PlakaTavernCy/posts/%CE%B6%CF%89%CE%BD%CF%84%CE%B1%CE%BD%CE%AE-%CE%BC%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CE%AE-%CF%83%CF%84%CE%B7%CE%BD-%CF%80%CE%BB%CE%AC%CE%BA%CE%B1-%CF%84%CE%B1%CE%B2%CE%AD%CF%81%CE%BD%CE%B1-%CE%BA%CE%AC%CE%B8%CE%B5-%CF%80%CE%B1%CF%81%CE%B1%CF%83%CE%BA%CE%B5%CF%85%CE%AE-%CF%83%CE%AC%CE%B2%CE%B2%CE%B1%CF%84%CE%BF-%CF%83%CE%B1%CF%82-%CF%80%CE%B5%CF%81%CE%B9%CE%BC%CE%AD%CE%BD%CE%BF%CF%85%CE%BC%CE%B5-%CE%BC%CE%B5-%CF%81%CF%85%CE%B8/1426068762534975",
+        "https://www.facebook.com/pamepsirri/posts/%CE%BA%CE%B1%CE%B9-%CE%B1%CF%85%CF%84%CE%AE-%CF%84%CE%B7-%CE%B2%CE%B4%CE%BF%CE%BC%CE%AC%CE%B4%CE%B1-%CF%80%CE%AC%CE%BC%CE%B5-%CF%88%CF%85%CF%81%CF%81%CE%AE%CE%BC%CE%B5-%CE%B6%CF%89%CE%BD%CF%84%CE%B1%CE%BD%CE%AE-%CE%BC%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CE%AE-%CF%83%CF%84%CE%B7%CE%BD-%CF%8C%CE%BC%CE%BF%CF%81%CF%86%CE%B7-%CE%B1%CF%85%CE%BB%CE%AE-%CE%BC%CE%B1%CF%82-%CE%B1%CF%80%CF%8C-%CF%80%CE%B1%CF%81%CE%B1%CF%83%CE%BA/2706160336292077"
       ],
       "instagram.com": [
-        "https://www.instagram.com/p/DUi-aHjDLkn",
+        "https://www.instagram.com/epomenistasi.koinsep?hl=en",
         "https://www.instagram.com/reel/DW_gsH5jzk9",
         "https://www.instagram.com/reel/DXT1orRDcQd",
         "https://www.instagram.com/reel/Df7TNlvKSNP",
-        "https://www.instagram.com/pente_efkaliptoi_mezedopolio"
+        "https://www.instagram.com/giannisploutarchos?hl=en"
       ]
     }
   }

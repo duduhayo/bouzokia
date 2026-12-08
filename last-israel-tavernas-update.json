@@ -1,26 +1,26 @@
 {
-  "checked": "2026-12-07",
+  "checked": "2026-12-08",
   "model": "openrouter/free",
-  "searchedBranch": "il-live-tav-008",
-  "searchedEvent": "il-gr-evt-2026-12-17-trio-athina",
-  "discoveryCity": "מגדל",
+  "searchedBranch": "il-live-tav-009",
+  "searchedEvent": "il-gr-evt-2026-12-17-glykeria-yoav",
+  "discoveryCity": "טבריה",
   "published": [],
   "socialSearch": {
-    "query": "מגדל טברנה יוונית מוזיקה חיה הופעות קרובות",
+    "query": "טבריה טברנה יוונית מוזיקה חיה הופעות קרובות",
     "results": {
       "facebook.com": [
-        "https://www.facebook.com/shukemekhefer/videos/-%D7%A4%D7%95%D7%AA%D7%97%D7%99%D7%9D-%D7%A9%D7%A0%D7%94-%D7%91%D7%A9%D7%95%D7%A7-%D7%A2%D7%9E%D7%A7-%D7%97%D7%A4%D7%A8-%D7%A2%D7%A8%D7%91-%D7%97%D7%92%D7%99%D7%92%D7%99-%D7%A9%D7%9C-%D7%98%D7%A2%D7%9E%D7%99%D7%9D-%D7%9E%D7%95%D7%96%D7%99%D7%A7%D7%94-%D7%A9%D7%95%D7%A7-%D7%95%D7%90%D7%A0%D7%A9%D7%99%D7%9D-%D7%98%D7%95%D7%91%D7%99%D7%9D-%D7%9C%D7%9B%D7%91%D7%95%D7%93-%D7%94%D7%A9%D7%A0%D7%94-%D7%94/2343226136431919",
-        "https://www.facebook.com/leylotyavan/videos/%D7%A1%D7%95%D7%A3-%D7%A9%D7%91%D7%95%D7%A2-%D7%A9%D7%9C-%D7%A9%D7%9E%D7%97%D7%95%D7%AA-%D7%95%D7%9B%D7%99%D7%A3-%D7%99%D7%95%D7%A6%D7%90-%D7%9C%D7%93%D7%A8%D7%9B%D7%95-%D7%91%D7%A4%D7%A8%D7%90%D7%A8%D7%90%D7%A7%D7%90%D7%9C%D7%95-%D7%A2%D7%9D-%D7%98%D7%91%D7%A8%D7%A0%D7%94-%D7%99%D7%95%D7%95%D7%A0%D7%99%D7%AA-%D7%91%D7%94%D7%95%D7%A4%D7%A2%D7%94-%D7%97%D7%99%D7%94-%D7%9B%D7%9E%D7%95-%D7%A9%D7%A8%D7%A7-/419056700130685?locale=ms_MY",
-        "https://www.facebook.com/61575945385012/videos/%D7%9E%D7%94%D7%99%D7%95%D7%9D-%D7%94%D7%97%D7%92%D7%99%D7%92%D7%94-%D7%A0%D7%9E%D7%A9%D7%9B%D7%AA-%D7%91%D7%90%D7%AA%D7%95%D7%A0%D7%94-%D7%AA%D7%95%D7%9B%D7%9C%D7%95-%D7%9C%D7%94%D7%A4%D7%99%D7%A7-%D7%90%D7%99%D7%A8%D7%95%D7%A2%D7%99%D7%9D-%D7%91%D7%94%D7%AA%D7%90%D7%9E%D7%94-%D7%90%D7%99%D7%A9%D7%99%D7%AA-%D7%A2%D7%9D-%D7%9B%D7%9C-%D7%9E%D7%94-%D7%A9%D7%A2%D7%95%D7%A9%D7%94-%D7%A2%D7%A8%D7%91-%D7%9C%D7%91/1480979280564072",
+        "https://www.facebook.com/leylotyavan",
         "https://www.facebook.com/leylotyavan/videos/%D7%A1%D7%95%D7%A3-%D7%A9%D7%91%D7%95%D7%A2-%D7%99%D7%95%D7%95%D7%A0%D7%99-%D7%A9%D7%9C-%D7%94%D7%95%D7%A4%D7%A2%D7%95%D7%AA-%D7%97%D7%99%D7%95%D7%AA-%D7%A9%D7%9E%D7%A9-%D7%99%D7%9D-%D7%91%D7%95%D7%96%D7%95%D7%A7%D7%99-%D7%95%D7%90%D7%95%D7%9B%D7%9C-%D7%9E%D7%A9%D7%95%D7%91%D7%97-%D7%A8%D7%A7-%D7%91%D7%A4%D7%90%D7%A8%D7%90%D7%A7%D7%90%D7%9C%D7%95%D7%91%D7%97%D7%9E%D7%99%D7%A9%D7%99-%D7%98%D7%91%D7%A8%D7%A0%D7%94/1076784806298507",
-        "https://www.facebook.com/leylotyavan"
+        "https://www.facebook.com/leylotyavan/videos/amos-live-%D7%9E%D7%95%D7%A2%D7%93%D7%95%D7%9F-%D7%9E%D7%97%D7%A4%D7%A9%D7%99%D7%9D-%D7%9E%D7%95%D7%A2%D7%93%D7%95%D7%9F-%D7%9E%D7%95%D7%96%D7%99%D7%A7%D7%94-%D7%99%D7%95%D7%95%D7%A0%D7%99%D7%AA-%D7%A2%D7%9D-%D7%94%D7%95%D7%A4%D7%A2%D7%95%D7%AA-%D7%97%D7%99%D7%95%D7%AA-%D7%9B%D7%9E%D7%95-%D7%A9%D7%A6%D7%A8%D7%99%D7%9A-%D7%9E%D7%95%D7%A2%D7%93%D7%95%D7%9F-%CE%B1mm/1262332692406733",
+        "https://www.facebook.com/groups/298603276859228",
+        "https://www.facebook.com/grecogreekfood/videos/%D7%94%D7%95%D7%A4%D7%A2%D7%95%D7%AA-%D7%97%D7%99%D7%95%D7%AA-%D7%91%D7%92%D7%A8%D7%A7%D7%95/2266910386716023"
       ],
       "instagram.com": [
-        "https://www.instagram.com/reel/DNDTa32N-tt",
-        "https://www.instagram.com/reel/Dfejj64qu22",
-        "https://www.instagram.com/p/DRfBevFDGe0",
-        "https://www.instagram.com/reel/DNJV3HSoFm0",
-        "https://www.instagram.com/reel/DGVgZpGOIZg"
+        "https://www.instagram.com/reel/DMX3X4DIhsc",
+        "https://www.instagram.com/reel/DcJeLO8N21Q",
+        "https://www.instagram.com/reel/Db-C2bet6vE",
+        "https://www.instagram.com/reel/DMVa4Ootz70?hl=en",
+        "https://www.instagram.com/reel/Dc2-Pdbu0No?hl=en"
       ]
     }
   },
@@ -36,9 +36,5 @@
     "recurring_schedule": [],
     "venue_open_status": []
   },
-  "warnings": [
-    "רפאיל מוראיטיס: skipped; fewer than two corroborating citations.",
-    "רפאיל מוראיטיס: skipped; fewer than two corroborating citations.",
-    "Greek celebration at Yassou Tel Aviv: skipped; fewer than two corroborating citations."
-  ]
+  "warnings": []
 }
