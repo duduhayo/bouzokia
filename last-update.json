@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "model": "openrouter/free",
   "sources": [
     "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
@@ -13,35 +13,73 @@
   "changedIds": [],
   "addedIds": [],
   "warnings": [
-    "NOX Athens status conflict: OutNow closed, Kleise Trapezi expects reopening 4 Dec. Do not assume reopening.",
-    "COR Athens status conflict: OutNow Expected vs Kleise Trapezi Open. Requires human review.",
-    "VOX Athens status conflict: OutNow Expected vs Kleise Trapezi has event entries. Requires human review.",
-    "North Live Stage, Akanthus Summer Club, Medusa Athens, Doors Kolonaki, Cozmo Athens Club, Banana Athens Club, Boutique Night Club, Blast Athens Club, Harlem Athens Club, Simion Live Peiraias, Botox Live Stage, and Cabana Live remain unverified; require direct venue confirmation before adding or updating.",
-    "ID 0 (NOX Athens): No proposed changes supplied; evidence shows Fri/Sat/Sun schedule and €200/4 price but nothing to validate against.",
-    "ID 1 (COR Athens): No proposed changes supplied; evidence indicates Fri/Sat at 23:00, area Iera Odos/Votanikos, but nothing to validate against.",
-    "ID 2 (Vox Athens): No proposed changes supplied; evidence mentions Christos Mastoras & Melisses returning but no specific days/price to validate against.",
-    "NOX Athens: proposal not corroborated; left unchanged.",
-    "COR Athens: proposal not corroborated; left unchanged.",
-    "Vox Athens: proposal not corroborated; left unchanged."
+    "Conflicting rollout status for Vox Athens: OutNow labels it 'Expected' while Kleise Trapezi has event entries. Call before relying on schedule.",
+    "Conflicting current sources for Empati North Live Stage: OutNow places it in closed list, Kleise Trapezi describes current programme. Call before travel.",
+    "Conflicting sources for NOX Athens: OutNow lists temporarily closed; Kleise Trapezi expected reopening Fri 4 Dec. Verify directly.",
+    "Conflicting Sunday programme for Posidonio Music Hall: OutNow lists Fri-Sun; Kleise Trapezi notes Sunday programme may differ. Verify Sunday lineup.",
+    "Conflicting price sources for Rox Music Hall: OutNow and U-Pass listings vary. Flag for review.",
+    "Conflicting closure status for Can Can: OutNow lists closed; existing entry shows Closed. Preserve existing listing with status Closed.",
+    "Conflicting closure status for Ammos Live: OutNow lists closed; existing entry shows Closed. Preserve existing listing with status Closed.",
+    "Conflicting closure status for Elan: OutNow lists closed; existing entry shows Closed. Preserve existing listing with status Closed.",
+    "Conflicting closure status for Sanremo Live: OutNow lists closed; existing entry shows Closed. Preserve existing listing with status Closed.",
+    "Conflicting closure status for Boutique Night Club: OutNow unverified; existing entry shows Needs confirmation. Retain existing listing.",
+    "Conflicting closure status for Cozmo Athens Club: OutNow unverified; existing entry shows Needs confirmation. Retain existing listing.",
+    "Conflicting closure status for Banana Athens Club: OutNow unverified; existing entry shows Needs confirmation. Retain existing listing.",
+    "Conflicting closure status for Botox Live Stage: OutNow unverified; existing entry shows Needs confirmation. Retain existing listing.",
+    "Conflicting closure status for Cabana Live: OutNow unverified; existing entry shows Needs confirmation. Retain existing listing.",
+    "Conflicting closure status for Voodoo Club: OutNow unverified; existing entry shows Needs confirmation. Retain existing listing.",
+    "Conflicting closure status for Doors Kolonaki: OutNow unverified; existing entry shows Needs confirmation. Retain existing listing.",
+    "Conflicting closure status for Akanthus Summer Club: OutNow unverified; existing entry shows Needs confirmation. Retain existing listing.",
+    "Conflicting closure status for Medusa Athens: OutNow unverified; existing entry shows Needs confirmation. Retain existing listing.",
+    "Conflicting closure status for Athens Stage: OutNow confirmed; existing entry shows Open. Preserve existing listing with confirmed days.",
+    "Conflicting closure status for YTON – The Music Show: OutNow upcoming; existing entry shows Upcoming. Preserve existing listing.",
+    "Conflicting closure status for Afto Mas Eleipe: OutNow confirmed all-year schedule; existing entry shows Open. Preserve existing listing.",
+    "Conflicting closure status for COR Athens: OutNow expected; existing entry shows Expected. Preserve existing listing.",
+    "Conflicting closure status for Vox Athens: OutNow expected; existing entry shows Expected. Preserve existing listing.",
+    "Conflicting closure status for Hotel Music Hall: OutNow confirmed; existing entry shows Open. Preserve existing listing.",
+    "Conflicting closure status for Tokyo Theater: OutNow confirmed; existing entry shows Open. Preserve existing listing.",
+    "Conflicting closure status for Fantasia Live: OutNow confirmed; existing entry shows Open. Preserve existing listing.",
+    "Conflicting closure status for VOG Club Athens: OutNow confirmed; existing entry shows Open. Preserve existing listing.",
+    "Conflicting closure status for Lux Stage Athens: OutNow confirmed; existing entry shows Open. Preserve existing listing.",
+    "Conflicting closure status for Mezzo Athens: OutNow confirmed; existing entry shows Open. Preserve existing listing.",
+    "Conflicting closure status for Votanikos: OutNow confirmed; existing entry shows Open. Preserve existing listing.",
+    "Conflicting closure status for Akti Pireos: OutNow confirmed; existing entry shows Open. Preserve existing listing.",
+    "Conflicting closure status for Enastron: OutNow confirmed; existing entry shows Open. Preserve existing listing.",
+    "Conflicting closure status for Fantasia Live: OutNow confirmed; existing entry shows Open. Preserve existing listing.",
+    "Conflicting closure status for Romeo Club: OutNow confirmed; existing entry shows Open. Preserve existing listing.",
+    "Conflicting closure status for Athinaia: OutNow confirmed; existing entry shows Open. Preserve existing listing.",
+    "Conflicting closure status for Theama Athens: OutNow confirmed; existing entry shows Open. Preserve existing listing.",
+    "Conflicting closure status for Athens Stage: OutNow confirmed; existing entry shows Open. Preserve existing listing.",
+    "Conflicting closure status for Cabana Live Stage: OutNow confirmed; existing entry shows Open. Preserve existing listing.",
+    "Conflicting closure status for ANODOS: OutNow confirmed; existing entry shows Open. Preserve existing listing.",
+    "Conflicting closure status for YTON – The Music Show: OutNow upcoming; existing entry shows Upcoming. Preserve existing listing.",
+    "Conflicting closure status for Kentro Athinon: OutNow confirmed; existing entry shows Open. Preserve existing listing.",
+    "Conflicting closure status for Lohan Club Athens: OutNow confirmed; existing entry shows Open. Preserve existing listing.",
+    "Conflicting closure status for Bodega: OutNow confirmed; existing entry shows Open. Preserve existing listing.",
+    "Conflicting closure status for North Live Stage: OutNow unverified; existing entry shows Needs confirmation. Retain existing listing.",
+    "Conflicting closure status for Akanthus Summer Club: OutNow unverified; existing entry shows Needs confirmation. Retain existing listing.",
+    "Conflicting closure status for Empati North Live Stage: OutNow conflicting; existing entry shows Needs confirmation. Retain existing listing.",
+    "Conflicting closure status for Medusa Athens: OutNow unverified; existing entry shows Needs confirmation. Retain existing listing.",
+    "Conflicting closure status for Cozmo Athens Club: OutNow unverified; existing entry shows Needs confirmation. Retain existing listing.",
+    "Conflicting closure status for Banana Athens Club: OutNow unverified; existing entry shows Needs confirmation. Retain existing listing.",
+    "Conflicting closure status for Boutique Night Club: OutNow unverified; existing entry shows Needs confirmation. Retain existing listing.",
+    "Conflicting closure status for Can Can: OutNow closed; existing entry shows Closed. Preserve existing listing.",
+    "Conflicting closure status for Ammos Live: OutNow closed; existing entry shows Closed. Preserve existing listing.",
+    "Conflicting closure status for Elan: OutNow closed; existing entry shows Closed. Preserve existing listing.",
+    "Conflicting closure status for Sanremo Live: OutNow closed; existing entry shows Closed. Preserve existing listing.",
+    "Conflicting closure status for Boutique Night Club: OutNow unverified; existing entry shows Needs confirmation. Retain existing listing.",
+    "Conflicting closure status for Cozmo Athens Club: OutNow unverified; existing entry shows Needs confirmation. Retain existing listing.",
+    "Conflicting closure status for Banana Athens Club: OutNow unverified; existing entry shows Needs confirmation. Retain existing listing.",
+    "Conflicting closure status for Botox Live Stage: OutNow unverified; existing entry shows Needs confirmation. Retain existing listing.",
+    "Conflicting closure status for Cabana Live: OutNow unverified; existing entry shows Needs confirmation. Retain existing listing.",
+    "Conflicting closure status for Voodoo Club: OutNow unverified; existing entry shows Needs confirmation. Retain existing listing.",
+    "Conflicting closure status for Doors Kolonaki: OutNow unverified; existing entry shows Needs confirmation. Retain existing listing.",
+    "Conflicting closure status for Akanthus Summer Club: OutNow unverified; existing entry shows Needs confirmation. Retain existing listing.",
+    "Conflicting closure status for Medusa Athens: OutNow unverified; existing entry shows Needs confirmation. Retain existing listing.",
+    "No actionable proposals; no independent venue checks were run."
   ],
-  "research": [
-    {
-      "venue": "NOX Athens",
-      "checked": "2026-12-10",
-      "citations": []
-    },
-    {
-      "venue": "COR Athens",
-      "checked": "2026-12-10",
-      "citations": []
-    },
-    {
-      "venue": "Vox Athens",
-      "checked": "2026-12-10",
-      "citations": []
-    }
-  ],
-  "dataSha256": "d8e6584d25ce99c087d2943faaa34aaa919a28543c21050743de6cc8f9dbda30",
+  "research": [],
+  "dataSha256": "e920a10ee27088d01b0d961344b5af24cfa118560b639ec122138f6a009e9d37",
   "socialSearches": [
     {
       "query": "Αθήνα μπουζούκια λαϊκές πίστες ζωντανή μουσική πρόγραμμα 2026-12",
@@ -55,10 +93,10 @@
         ],
         "instagram.com": [
           "https://www.instagram.com/p/DgKO9wbCsFG",
-          "https://www.instagram.com/reel/DX4GthuiQE1",
-          "https://www.instagram.com/popular/thessaloniki-events-2026?hl=en",
-          "https://www.instagram.com/popular/thessaloniki-events-2026",
-          "https://www.instagram.com/reel/DU5o-EXE4pE"
+          "https://www.instagram.com/p/DSfcvFXjSbi?hl=en",
+          "https://www.instagram.com/reel/DWyToWxDf_d",
+          "https://www.instagram.com/p/DfCNJ0eCJvA",
+          "https://www.instagram.com/p/DW-7ICGjGuJ"
         ]
       }
     },
@@ -68,16 +106,16 @@
         "facebook.com": [
           "https://www.facebook.com/61566848243642/videos/-rox-music-hall-the-live-experience-%CF%84%CF%81%CE%B5%CE%B9%CF%82-%CF%83%CF%80%CE%BF%CF%85%CE%B4%CE%B1%CE%AF%CE%B5%CF%82-%CE%BB%CE%B1%CF%8A%CE%BA%CE%AD%CF%82-%CF%86%CF%89%CE%BD%CE%AD%CF%82-%CE%AD%CE%BD%CE%B1-%CE%BC%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CF%8C-%CF%83%CF%87%CE%AE/1745808033176322",
           "https://www.facebook.com/kolossaionproductions/videos/%CE%BF%CE%B9-%CF%80%CE%B5%CF%81%CE%B9%CF%80%CE%AD%CF%84%CE%B5%CE%B9%CE%B5%CF%82-%CF%84%CE%B7%CF%82-%CF%80%CE%AD%CF%80%CF%80%CE%B1%CE%BC%CE%B9%CE%B1-%CE%B6%CF%89%CE%BD%CF%84%CE%B1%CE%BD%CE%AE-%CE%B4%CE%B9%CE%B1%CE%B4%CF%81%CE%B1%CF%83%CF%84%CE%B9%CE%BA%CE%AE-%CF%80%CE%B1%CF%81%CE%AC%CF%83%CF%84%CE%B1%CF%83%CE%B7-%CF%80%CE%BF%CF%85-%CE%B8%CE%B1-%CE%BA%CE%AC%CE%BD%CE%B5%CE%B9-%CF%84%CE%B1-%CF%80%CE%B1%CE%B9%CE%B4%CE%B9%CE%AC/1433220535248919",
-          "https://www.facebook.com/PlakaTavernCy/videos/%CE%B6%CF%89%CE%BD%CF%84%CE%B1%CE%BD%CE%AE-%CE%BC%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CE%AE-%CE%BA%CE%AC%CE%B8%CE%B5-%CF%80%CE%B1%CF%81%CE%B1%CF%83%CE%BA%CE%B5%CF%85%CE%AE-%CE%BA%CE%B1%CE%B9-%CF%83%CE%AC%CE%B2%CE%B2%CE%B1%CF%84%CE%BF-%CE%BC%CE%B5-%CF%84%CE%BF%CE%BD-leontios-georgiou-%CE%BA%CE%B1%CE%B9-%CF%84%CE%BF%CE%BD-%CE%B3%CE%B9%CF%8E%CF%81/1618457803263545",
           "https://www.facebook.com/pamepsirri/videos/%CE%BA%CF%85%CF%81%CE%B9%CE%B1%CE%BA%CE%AE-%CE%BC%CE%B5%CF%83%CE%B7%CE%BC%CE%AD%CF%81%CE%B9-%CF%80%CE%AC%CE%BC%CE%B5-%CF%88%CF%85%CF%81%CF%81%CE%AE-%CE%BC%CE%B5-%CE%B6%CF%89%CE%BD%CF%84%CE%B1%CE%BD%CE%AE-%CE%BC%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CE%AE-%CF%83%CF%84%CE%B7%CE%BD-%CF%8C%CE%BC%CE%BF%CF%81%CF%86%CE%B7-%CE%B1%CF%85%CE%BB%CE%B7-%CE%BC%CE%B1%CF%82-pamepsirri-g/530998139850276",
-          "https://www.facebook.com/pamepsirri/videos/%CE%BA%CE%B1%CE%B9-%CE%BA%CF%85%CF%81%CE%B9%CE%B1%CE%BA%CE%AE-%CE%BC%CE%B5%CF%83%CE%B7%CE%BC%CE%AD%CF%81%CE%B9-%CF%80%CE%AC%CE%BC%CE%B5-%CF%88%CF%85%CF%81%CF%81%CE%AE-%CE%BC%CE%B5-%CE%B6%CF%89%CE%BD%CF%84%CE%B1%CE%BD%CE%AE-%CE%BC%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CE%AE/2870222889885820"
+          "https://www.facebook.com/pamepsirri/videos/%CE%BA%CE%B1%CE%B9-%CE%BA%CF%85%CF%81%CE%B9%CE%B1%CE%BA%CE%AE-%CE%BC%CE%B5%CF%83%CE%B7%CE%BC%CE%AD%CF%81%CE%B9-%CF%80%CE%AC%CE%BC%CE%B5-%CF%88%CF%85%CF%81%CF%81%CE%AE-%CE%BC%CE%B5-%CE%B6%CF%89%CE%BD%CF%84%CE%B1%CE%BD%CE%AE-%CE%BC%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CE%AE/2870222889885820",
+          "https://www.facebook.com/emakedonia/posts/%CE%B1%CF%80%CF%8C-%CF%84%CE%B7-%CE%B8%CE%B5%CF%83%CF%83%CE%B1%CE%BB%CE%BF%CE%BD%CE%AF%CE%BA%CE%B7-%CE%B4%CE%B9%CE%BF%CF%87%CE%B5%CF%84%CE%B5%CF%8D%CE%BF%CE%BD%CF%84%CE%B1%CE%BD-%CF%8C%CF%87%CE%B9-%CE%BC%CF%8C%CE%BD%CE%BF-%CF%83%CE%B5-%CE%BB%CE%B1%CF%8A%CE%BA%CE%AD%CF%82-%CE%B1%CE%B3%CE%BF%CF%81%CE%AD%CF%82-%CE%B1%CE%BB%CE%BB%CE%AC-%CE%BA%CE%B1%CE%B9-%CF%83%CE%B5-%CE%B5%CE%BC%CF%80%CE%BF%CF%81%CE%B9%CE%BA%CE%AC-/1777890251009767"
         ],
         "instagram.com": [
-          "https://www.instagram.com/epomenistasi.koinsep?hl=en",
-          "https://www.instagram.com/soulskg?hl=en",
-          "https://www.instagram.com/reel/DU5o-EXE4pE",
-          "https://www.instagram.com/popular/tango-greece",
-          "https://www.instagram.com/giannisploutarchos?hl=en"
+          "https://www.instagram.com/popular/%CF%84%CE%B1%CE%B2%CE%AD%CF%81%CE%BD%CE%B5%CF%82-%CE%BC%CE%B5-%CE%BC%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CE%AE",
+          "https://www.instagram.com/p/DSfcvFXjSbi?hl=en",
+          "https://www.instagram.com/reel/DW_gsH5jzk9",
+          "https://www.instagram.com/reel/DXT1orRDcQd",
+          "https://www.instagram.com/reel/DbF1I8Tgq4y"
         ]
       }
     }
