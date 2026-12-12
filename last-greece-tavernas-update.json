@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "model": "openrouter/free",
   "sources": [
     "https://outnow.gr/athina/mezedopoleia/",
@@ -10,47 +10,52 @@
   "changedIds": [],
   "addedIds": [],
   "warnings": [
-    "No new tavernas with announced live shows found in Athens beyond existing listings. Athens listings remain unchanged.",
-    "Thessaloniki live music venues identified from Facebook and Instagram posts are added, but some may not be classified as traditional tavernas or mezedopoleia as per criteria.",
-    "Μέγαρο Μουσικής Θεσσαλονίκης / Thessaloniki Concert Hall: not researched; daily search limit reached.",
-    "Οινοσχολείο: not researched; daily search limit reached.",
-    "Only one confirmed event found; insufficient independent sources to establish a recurring schedule or multiple dates.",
-    "The proposed venue change to 'Λεωφοροσ Ν.ικολα' and artist list 'Γιώργος Παναγιωτου, Παναγιώτη' is supported by a single Facebook post dated 2026-12-03 referencing 6 Δεκεμβρίου, but no second independent source confirms the same venue, performers, and date.",
-    "Price remains 'Not published' with no pricing evidence from any source.",
-    "The Acropolis Tavern entry has conflicting location data (Cyprus vs Thessaloniki) and no Thessaloniki-specific confirmed events for the target date.",
-    "No Greek-language Instagram or Facebook posts were found for Acropolis Tavern confirming a performance on 2026-12-11.",
-    "Μεζεδοπωλείο \"Το όνειρο\": proposal not corroborated; left unchanged.",
-    "Acropolis Tavern: proposal not corroborated; left unchanged."
+    "Duplicate entries for Στου Θωμά and Σπασγος found in source text; existing data already includes these venues with confirmed status.",
+    "No new evidence found for Geros tou Moria, Stou Thoma, Lyra, Kotili, Stou Korre, or other watchlist leads as of 2026-12-12; verify spellings and exact locations before inclusion.",
+    "Bodega Live (id 63) shows inconsistent day reporting (Tue, Fri, Sat) with no confidence score; requires verification against primary source.",
+    "Kotili advertises daily live music but existing data lists only Mon-Sun; confirm if daily programming is accurate or if specific days are misreported.",
+    "Stou Korre (watchlist) has no published schedule in source text; Instagram posts suggest daily live music but lack explicit day confirmation.",
+    "Σπαγγος: not researched; daily search limit reached.",
+    "Κανελλα Πειραιας: not researched; daily search limit reached.",
+    "Μαντάμ Πελαζί: not researched; daily search limit reached.",
+    "Σπάνιος: not researched; daily search limit reached.",
+    "Στου Θωμά: not researched; daily search limit reached.",
+    "Σπασγος: not researched; daily search limit reached.",
+    "Κανελλα Πειραιας: not researched; daily search limit reached.",
+    "Στου Κορρέ: Proposed daily schedule (Mon–Sun) not confirmed; sources show recurring live music but no explicit 7‑day schedule. Area 'Κέντρο' inferred from Psyrri address; no independent source confirms 'Κέντρο' as official area. Artists 'Live Greek music' confirmed generically; no specific lineup or recurring ensemble identified. Price 'Not published' confirmed (no price in sources).",
+    "Στου Θωμά: Insufficient independent evidence. Only one venue‑owned Instagram post (2026‑11‑07) mentions 'Σαββατόβραδο και Κυριακή μεσημέρι στου Θωμά' with live music; no second independent source confirms venue, artists, area (Agia Sofia, Piraeus), or recurring Fri/Sat/Sun schedule. Proposed details remain unconfirmed.",
+    "Στου Κορρέ: proposal not corroborated; left unchanged.",
+    "Στου Θωμά: proposal not corroborated; left unchanged."
   ],
   "research": [
     {
-      "venue": "Μεζεδοπωλείο \"Το όνειρο\"",
-      "checked": "2026-12-11",
+      "venue": "Στου Κορρέ",
+      "checked": "2026-12-12",
       "citations": []
     },
     {
-      "venue": "Acropolis Tavern",
-      "checked": "2026-12-11",
+      "venue": "Στου Θωμά",
+      "checked": "2026-12-12",
       "citations": []
     }
   ],
-  "dataSha256": "e13b956e0c256f1940f117007b91b02cef32a3386267317e50cbfa6c19fb0ce7",
+  "dataSha256": "07239c88c1f9e1bf67b1bd69e33343a0bd6f5b806670ab1dba15a83749ff08fe",
   "socialSearch": {
-    "query": "Θεσσαλονίκη μουσικά μεζεδοπωλεία ρεμπετάδικα ζωντανή μουσική πρόγραμμα 2026-12",
+    "query": "Αθήνα μουσικά μεζεδοπωλεία ρεμπετάδικα ζωντανή μουσική πρόγραμμα 2026-12",
     "results": {
       "facebook.com": [
-        "https://www.facebook.com/thessalonikicityguide",
-        "https://www.facebook.com/vitruvianthing",
-        "https://www.facebook.com/oneirosoufli",
-        "https://www.facebook.com/acropolistavern",
-        "https://www.facebook.com/MegaroMousikisThessalonikis"
+        "https://www.facebook.com/diplohordo.laikoteron",
+        "https://www.facebook.com/athensmusicweek",
+        "https://www.facebook.com/mperketi",
+        "https://www.facebook.com/technopoliscityofathens",
+        "https://www.facebook.com/acropolistavern"
       ],
       "instagram.com": [
-        "https://www.instagram.com/epomenistasi.koinsep?hl=en",
         "https://www.instagram.com/oinosxoleio",
-        "https://www.instagram.com/reel/DW_gsH5jzk9",
-        "https://www.instagram.com/reel/DXT1orRDcQd",
-        "https://www.instagram.com/reel/Df7TNlvKSNP"
+        "https://www.instagram.com/p/DgKO9wbCsFG",
+        "https://www.instagram.com/reel/DX4GthuiQE1",
+        "https://www.instagram.com/stou.korre?hl=en",
+        "https://www.instagram.com/reel/DZ-EdSuEqWT"
       ]
     }
   }
