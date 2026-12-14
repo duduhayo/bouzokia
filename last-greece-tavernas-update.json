@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "model": "openrouter/free",
   "sources": [
     "https://outnow.gr/athina/mezedopoleia/",
@@ -10,30 +10,60 @@
   "changedIds": [],
   "addedIds": [],
   "warnings": [
-    "The proposed day 'Sat' is not confirmed; the venue's Facebook post advertises a performance for Sunday 2026-12-06, while thespotlight.gr indicates a recurring schedule of Friday and Saturday. The date 2026-12-13 is a Sunday, but no specific performance for that date is confirmed by two independent sources.",
-    "Σπάγγος: proposal not corroborated; left unchanged."
+    "Bodega Live: not researched; daily search limit reached.",
+    "Anefani Athens: not researched; daily search limit reached.",
+    "Epi to Laikoteron: not researched; daily search limit reached.",
+    "Diplochordo Live: not researched; daily search limit reached.",
+    "Gymnasio Mezedopoleio: not researched; daily search limit reached.",
+    "Ta Pano Kato: not researched; daily search limit reached.",
+    "To Kantaraki: not researched; daily search limit reached.",
+    "Vyronos Politeia: not researched; daily search limit reached.",
+    "Oinoscholeio: not researched; daily search limit reached.",
+    "Krasopenies: not researched; daily search limit reached.",
+    "Ellados Eikones: not researched; daily search limit reached.",
+    "Spaggos: not researched; daily search limit reached.",
+    "Stou Thoma: not researched; daily search limit reached.",
+    "Korydallos: not researched; daily search limit reached.",
+    "Agioneri Mezedotechneio: not researched; daily search limit reached.",
+    "Madam Pelazi: not researched; daily search limit reached.",
+    "Etsi ki Allios: not researched; daily search limit reached.",
+    "Mousiki Gonia: not researched; daily search limit reached.",
+    "Kresento: not researched; daily search limit reached.",
+    "Acropolis Tavern: not researched; daily search limit reached.",
+    "Epomeni Stasi: not researched; daily search limit reached.",
+    "The proposed change for Spaggos adds Sunday to the days, but the evidence only confirms Friday and Saturday performances. No independent source confirms Sunday availability.",
+    "Doors Live Art's proposed schedule includes Sunday, but only Friday and Saturday are confirmed by multiple sources; Sunday is only mentioned in a single Instagram post without independent verification.",
+    "The price for Doors Live Art is listed in the proposal but not explicitly confirmed in the evidence; the evidence only mentions general pricing categories without specific amounts.",
+    "The venue 'Spaggos' and 'Doors Live Art' are identified by multiple sources, but the evidence does not confirm a recurring weekly schedule for the proposed changes, only specific dates for performances.",
+    "Spaggos: proposal not corroborated; left unchanged.",
+    "Doors Live Art: proposal not corroborated; left unchanged."
   ],
   "research": [
     {
-      "venue": "Σπάγγος",
-      "checked": "2026-12-13",
+      "venue": "Spaggos",
+      "checked": "2026-12-14",
+      "citations": []
+    },
+    {
+      "venue": "Doors Live Art",
+      "checked": "2026-12-14",
       "citations": []
     }
   ],
-  "dataSha256": "66c704b713f398622397919fecb940c1452e2c2c1056352f759cbb3fc3f18b27",
+  "dataSha256": "31764643b5f3971b00f42fc204a53a7b468c41afe2fd407ad4d6529f44516b54",
   "socialSearch": {
-    "query": "Πειραιάς μουσικά μεζεδοπωλεία ρεμπετάδικα ζωντανή μουσική πρόγραμμα 2026-12",
+    "query": "Θεσσαλονίκη μουσικά μεζεδοπωλεία ρεμπετάδικα ζωντανή μουσική πρόγραμμα 2026-12",
     "results": {
       "facebook.com": [
-        "https://www.facebook.com/YiannisMoralis",
-        "https://www.facebook.com/SpaggosMusicRestaurant",
-        "https://www.facebook.com/hcmaPiraeus",
-        "https://www.facebook.com/mperketi",
-        "https://www.facebook.com/ViralMusicGroupCompany"
+        "https://www.facebook.com/skinothetes?locale=el_GR",
+        "https://www.facebook.com/thessalonikicityguide",
+        "https://www.facebook.com/vitruvianthing",
+        "https://www.facebook.com/acropolistavern",
+        "https://www.facebook.com/MegaroMousikisThessalonikis"
       ],
       "instagram.com": [
-        "https://www.instagram.com/p/DUi-aHjDLkn",
-        "https://www.instagram.com/reel/DW_gsH5jzk9",
+        "https://www.instagram.com/epomenistasi.koinsep?hl=en",
+        "https://www.instagram.com/oinosxoleio",
         "https://www.instagram.com/reel/Df7TNlvKSNP",
         "https://www.instagram.com/reel/DbF1I8Tgq4y",
         "https://www.instagram.com/p/DW-7ICGjGuJ"
