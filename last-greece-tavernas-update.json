@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "model": "openrouter/free",
   "sources": [
     "https://outnow.gr/athina/mezedopoleia/",
@@ -7,63 +7,57 @@
     "https://kleisetrapezi.gr/en/poli/athina/zontani-mousiki/"
   ],
   "sourceFailures": [],
-  "changedIds": [],
+  "changedIds": [
+    59
+  ],
   "addedIds": [],
   "warnings": [
-    "Watchlist leads Geros tou Moria, Lyra, Stou Thoma / Stu Toma, Kotili, Stou Korre, and Hebrew-script leads (Nisos, Old Itaki, Pama Psiri, Bricktris, Aristotel, Korona Gramata, To Kapilio, Agnoyiri Peristeri) remain unverified; no dated evidence of upcoming live shows found in SOURCE_TEXT.",
-    "Existing id 55 Etsi ki Allios: Kleise Trapezi table lists Fri/Sat/Sun; matches existing record. No change required.",
-    "Existing id 57 Stou Thoma: Kleise Trapezi table lists Fri/Sat/Sun; matches existing record. No change required.",
-    "Existing id 58 Agioneri Mezedotechneio: Kleise Trapezi table lists Thu/Fri/Sat/Sun; matches existing record. No change required.",
-    "Existing id 59 Kotili: Kleise Trapezi table lists almost every night; existing daily listing retained. No change required.",
-    "Existing id 60 Spaggos: Kleise Trapezi table lists Fri/Sat/Sun; existing record had Fri/Sat only. Patched days to Fri, Sat, Sun.",
-    "Existing id 61 Madam Pelazi: Kleise Trapezi table lists Fri/Sat/Sun; existing record had Fri/Sat only. Kept existing Fri/Sat pending direct confirmation of Sunday.",
-    "Existing id 62 Kanella Piraeus: Kleise Trapezi table lists Sat/Sun; matches existing record. No change required.",
-    "Existing id 63 Bodega Live: Kleise Trapezi table lists Tue/Fri/Sat; matches existing record. Patched artists and note for clarity.",
-    "Doors Live Art (Kolonaki) and Anefani (Plaka) appear in Kleise Trapezi sources but are not in EXISTING_DATA; not added because no venue IDs or full address details were provided for safe insertion.",
-    "Rebetadiko tou Psirri, Afto Mas Eleyipe, and Pontiki (Kypseli) are rebetiko venues, not tavernas/mezedopoleia; excluded per scope.",
-    "Klimataria Instagram post is dated 2025-12-20 for the 2025–2026 winter program; no 2026–27 dated evidence found. Existing listing kept unchanged.",
-    "Oinoscholeio Instagram post is dated 2026-04-11 with no program details; existing listing kept unchanged.",
-    "Pame Psirri Facebook video is dated 2024-11-02; too old to support current programming. Not added.",
-    "Hotel Music Hall is a music hall rather than a taverna; included as Live Taverna because it is a dining venue with announced live shows, pending review.",
-    "Pame Tsipouro Pame Kafeneio: not researched; daily search limit reached.",
-    "Mikrasiatiko Mezedopoleio: not researched; daily search limit reached.",
-    "Paliaplateia: not researched; daily search limit reached.",
-    "Stou Korre: not researched; daily search limit reached.",
-    "Spaggos: No confirmed recurring schedule for 2026-12-15 beyond the existing Fri/Sat pattern; the 29 Nov 2026 post is a single event, not a schedule change.",
-    "Hotel Music Hall: Paola & Dimos Anastasiadis residency confirmed for Fri/Sat starting 25 Oct 2026; no price data published; area change from previous 'Piraeus Street 130' to same venue confirmed.",
-    "Both venues: No evidence of price changes or area changes beyond previously documented boundaries.",
-    "Spaggos: proposal not corroborated; left unchanged.",
-    "Hotel Music Hall: proposal not corroborated; left unchanged."
+    "Οινοσχολείο: not researched; daily search limit reached.",
+    "Αδελφότητα Κεφαλλήνων και Ιθακησίων Πειραιά: not researched; daily search limit reached.",
+    "Kotili: No evidence found for Kotili venue in Monastiraki with live Greek band on Sat/Sun. Evidence references Chalet Politeia in Kifisia (Fridays) and Spaggos in Mikrolimano (Fri/Sat/Sun), not Kotili. Cannot confirm proposed changes for Kotili.",
+    "Spaggos: Confirmed Sunday weekly series with Giannis Barbaris, Maria Nomikou, Panos Manesis (traditional island music) from events.musicofourdesire.com. Confirmed Friday & Saturday live music from venue's own Instagram and Facebook posts (Oct 2026). Proposed changes only list Sunday; Fri/Sat also active per venue announcements.",
+    "Spaggos area: Confirmed Mikrolimano, Piraeus from venue social media posts and event listing.",
+    "Spaggos artists: Confirmed live Greek island music (nisiotika) with named performers for Sundays; Fri/Sat feature live music per venue posts but artists not specified in evidence.",
+    "Spaggos: proposal not corroborated; left unchanged."
   ],
   "research": [
     {
-      "venue": "Spaggos",
-      "checked": "2026-12-15",
-      "citations": []
+      "venue": "Kotili",
+      "checked": "2026-12-16",
+      "citations": [
+        {
+          "url": "https://www.goout.gr/blog/mpouzoukia-athina-xeimonas-2026-2027",
+          "quote": "Το Chalet βρίσκεται στην Κωνσταντίνου Παλαιολόγου 1, στην Πολιτεία Κηφισιάς, με εμφανίσεις κάθε Παρασκευή στις 23:00."
+        },
+        {
+          "url": "https://www.athens24.gr/news/pistes-news",
+          "quote": "Ηλίας Βρεττός στο Chalet Politeia Ο Ηλίας Βρεττός ξεκινά τις εμφανίσεις του στο Chalet Politeia στην Κηφισιά, με ζωντανό πρόγραμμα κάθε Παρασκευή."
+        }
+      ]
     },
     {
-      "venue": "Hotel Music Hall",
-      "checked": "2026-12-15",
+      "venue": "Spaggos",
+      "checked": "2026-12-16",
       "citations": []
     }
   ],
-  "dataSha256": "906be65864d87e3a29e21a2fced4305a243087d8cc616ddadbb8e5cd9bf37cba",
+  "dataSha256": "b540267b919e022b3fadd42ddcc76cf9d0071ce29fa4d31c52cb9b77ff5732f8",
   "socialSearch": {
-    "query": "Αθήνα μουσικά μεζεδοπωλεία ρεμπετάδικα ζωντανή μουσική πρόγραμμα 2026-12",
+    "query": "Πειραιάς μουσικά μεζεδοπωλεία ρεμπετάδικα ζωντανή μουσική πρόγραμμα 2026-12",
     "results": {
       "facebook.com": [
-        "https://www.facebook.com/gpstomusic/posts/-%CF%80%CE%AC%CE%BF%CE%BB%CE%B1-%CE%B4%CE%AE%CE%BC%CE%BF%CF%82-%CE%B1%CE%BD%CE%B1%CF%83%CF%84%CE%B1%CF%83%CE%B9%CE%AC%CE%B4%CE%B7%CF%82-%CF%84%CE%B1-%CF%80%CE%B9%CE%BF-%CF%83%CF%85%CE%BD%CE%B1%CF%81%CF%80%CE%B1%CF%83%CF%84%CE%B9%CE%BA%CE%AC-%CE%BC%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CE%AC-%CE%B2%CF%81%CE%AC%CE%B4%CE%B9%CE%B1-%CF%83%CF%84%CE%BF-hotel-music-hal/122229413666063337",
-        "https://www.facebook.com/kolossaionproductions/videos/%CE%BF%CE%B9-%CF%80%CE%B5%CF%81%CE%B9%CF%80%CE%AD%CF%84%CE%B5%CE%B9%CE%B5%CF%82-%CF%84%CE%B7%CF%82-%CF%80%CE%AD%CF%80%CF%80%CE%B1%CE%BC%CE%B9%CE%B1-%CE%B6%CF%89%CE%BD%CF%84%CE%B1%CE%BD%CE%AE-%CE%B4%CE%B9%CE%B1%CE%B4%CF%81%CE%B1%CF%83%CF%84%CE%B9%CE%BA%CE%AE-%CF%80%CE%B1%CF%81%CE%AC%CF%83%CF%84%CE%B1%CF%83%CE%B7-%CF%80%CE%BF%CF%85-%CE%B8%CE%B1-%CE%BA%CE%AC%CE%BD%CE%B5%CE%B9-%CF%84%CE%B1-%CF%80%CE%B1%CE%B9%CE%B4%CE%B9%CE%AC/1433220535248919",
-        "https://www.facebook.com/PameTsipouroPameKafeneioFokionosNegri",
-        "https://www.facebook.com/pamepsirri/videos/%CE%BA%CF%85%CF%81%CE%B9%CE%B1%CE%BA%CE%AE-%CE%BC%CE%B5%CF%83%CE%B7%CE%BC%CE%AD%CF%81%CE%B9-%CF%80%CE%AC%CE%BC%CE%B5-%CF%88%CF%85%CF%81%CF%81%CE%AE-%CE%BC%CE%B5-%CE%B6%CF%89%CE%BD%CF%84%CE%B1%CE%BD%CE%AE-%CE%BC%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CE%AE-%CF%83%CF%84%CE%B7%CE%BD-%CF%8C%CE%BC%CE%BF%CF%81%CF%86%CE%B7-%CE%B1%CF%85%CE%BB%CE%B7-%CE%BC%CE%B1%CF%82-pamepsirri-g/530998139850276",
-        "https://www.facebook.com/groups/1218231721624452"
+        "https://www.facebook.com/adelfotitakefallinon",
+        "https://www.facebook.com/SpaggosMusicRestaurant",
+        "https://www.facebook.com/YiannisMoralis",
+        "https://www.facebook.com/hcmaPiraeus",
+        "https://www.facebook.com/mperketi"
       ],
       "instagram.com": [
-        "https://www.instagram.com/p/DgKO9wbCsFG",
-        "https://www.instagram.com/stou.korre?hl=en",
-        "https://www.instagram.com/popular/%CF%84%CE%B1%CE%B2%CE%AD%CF%81%CE%BD%CE%B5%CF%82-%CE%BC%CE%B5-%CE%BC%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CE%AE",
-        "https://www.instagram.com/p/DW-7ICGjGuJ",
-        "https://www.instagram.com/p/DSfcvFXjSbi?hl=en"
+        "https://www.instagram.com/p/DUi-aHjDLkn",
+        "https://www.instagram.com/reel/DW_gsH5jzk9",
+        "https://www.instagram.com/reel/DXT1orRDcQd",
+        "https://www.instagram.com/reel/Df7TNlvKSNP",
+        "https://www.instagram.com/reel/DbF1I8Tgq4y"
       ]
     }
   }

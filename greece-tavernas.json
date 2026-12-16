@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "venues": [
     {
       "id": 55,
@@ -72,11 +72,6 @@
       "area": "Monastiraki",
       "artists": "Live Greek band",
       "days": [
-        "Mon",
-        "Tue",
-        "Wed",
-        "Thu",
-        "Fri",
         "Sat",
         "Sun"
       ],
@@ -86,9 +81,9 @@
       "confidence": "Venue program cross-checked with Nomadic Niko",
       "type": "Live Taverna",
       "image": "",
-      "sourceName": "Kotili",
-      "sourceUrl": "https://www.kotili.gr/en/kotili",
-      "checked": "2026-11-30"
+      "sourceName": "goout.gr",
+      "sourceUrl": "https://www.goout.gr/blog/mpouzoukia-athina-xeimonas-2026-2027",
+      "checked": "2026-12-16"
     },
     {
       "id": 60,

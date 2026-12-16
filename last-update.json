@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "model": "openrouter/free",
   "sources": [
     "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
@@ -10,91 +10,94 @@
     "https://kleisetrapezi.gr/en/poli/thessaloniki/bouzoukia/"
   ],
   "sourceFailures": [],
-  "changedIds": [],
-  "addedIds": [
-    64
+  "changedIds": [
+    22
   ],
+  "addedIds": [],
   "warnings": [
-    "NOX Athens: Sealed by City of Athens on 20 Nov; Kleise Trapezi expected reopening 4 Dec. Status remains Temporarily closed until reopening confirmed.",
-    "Can Can: OutNow shows OPENING 5 Dec; Kleise Trapezi lists under Closed 2026-27 but also shows event entries. Direct venue confirmation required.",
-    "Vox Athens: OutNow labels Expected; Kleise Trapezi has event entries for Fri/Sat. Rollout status conflicting.",
-    "Empati North Live Stage: Kleise Trapezi describes current programme; OutNow places in closed list. Call before travel.",
-    "Hotel 130 vs Hotel Music Hall: Distinct venues. Hotel 130 listed closed; Hotel Music Hall (Pireos) open.",
-    "Athinon Arena vs Kentro Athinon: Distinct venues. Athinon Arena closed 2026-27; Kentro Athinon open.",
-    "Vog Thessaloniki vs VOG Athens: Do not merge. Vog Thessaloniki is an unverified lead; VOG Athens is confirmed open.",
-    "Mina Thessaloniki: Unverified lead; no current source confirmation.",
-    "11:11 Piraeus: Kleise Trapezi lists '11:11 Food & Music Experience' under Live Music Athens. Verify if same as user lead for club venue.",
-    "Athinon Arena: not researched; daily search limit reached.",
-    "Vog Thessaloniki: not researched; daily search limit reached.",
+    "NOX Athens sealed by City of Athens on 20 Nov 2026; reopening date unconfirmed.",
+    "VOX Stage status conflicts: OutNow lists as Expected, Kleise Trapezi shows event entries. Call venue.",
+    "Empati North Live Stage: OutNow lists in closed venues, Kleise Trapezi shows active programme. Call before travel.",
+    "Hotel 130 and Hotel Music Hall are separate venues; do not merge.",
+    "Athinon Arena and Kentro Athinon are separate venues; do not merge.",
+    "Vogue Thessaloniki and VOG Athens are separate venues; do not merge.",
+    "Mina Thessaloniki: name uncertain; verify before adding.",
+    "Doors Live Art (Kolonaki) and Doors Kolonaki (id 32) may be the same venue; verify identity.",
+    "Can Can listed as OPENING 05/12 on OutNow but marked Closed in existing data (id 41). Verify current status.",
     "Mina Thessaloniki: not researched; daily search limit reached.",
-    "11:11 Piraeus: not researched; daily search limit reached.",
-    "ID 2 (Vox Athens): No current, dated evidence from two independent sources confirming artists (Christos Mastoras, Melisses), days (Fri, Sat), price, or status for the 2026-2027 season. Facebook posts only show generic 'Coming soon' teasers from Nov 2026; Greek City Times post is from Jul 2026. No official lineup or schedule announcement found.",
-    "ID 3 (Can Can): No evidence found for this venue in the supplied research data. The goout.gr and philenews articles list other venues (NOX, Botanikos, LOHAN, COR, etc.) but do not mention Can Can or Giannis Kapsalis.",
-    "YTON – The Music Show: proposal not corroborated; left unchanged.",
-    "Vox Athens: proposal not corroborated; left unchanged.",
-    "Can Can: proposal not corroborated; left unchanged.",
-    "Cabana Live Stage: proposal not corroborated; left unchanged.",
-    "Hotel 130: proposal not corroborated; left unchanged."
+    "ID 1: Hotel 130 proposed as Closed, but evidence shows Hotel Music Hall (same address) open with Paola & Dimos Anastasiadis on Fri/Sat; no evidence supports closure.",
+    "ID 2: Athinon Arena proposed as Closed; evidence mentions Anna Vissi cancelling winter 2026-27 program but also lists other events (Konstantinos Argyros, Nikos Apergis) at different venues; no direct confirmation that Athinon Arena itself is closed.",
+    "ID 3: VOX Stage proposed with artists Christos Mastoras & Melisses on Fri/Sat; evidence source 0 mentions them for 2026-27 season but no days/venue confirmation; source 1 lists unrelated events; sources 2-4 irrelevant. Insufficient independent confirmation.",
+    "ID 4: 11:11 Food & Music Experience proposed as Needs confirmation; evidence shows active Instagram posts Dec 2026 but no schedule, artists, or pricing details from independent sources.",
+    "ID 5: Vogue Thessaloniki proposed as Needs confirmation; evidence shows active program with Lena Zevgara from Nov 14, 2026 on Fri/Sat with prices, but only from venue site and musicity.gr (same publisher); lacks second independent source.",
+    "Hotel 130: proposal not corroborated; left unchanged.",
+    "Athinon Arena: proposal not corroborated; left unchanged.",
+    "VOX Stage: proposal not corroborated; left unchanged.",
+    "11:11 Food & Music Experience: proposal not corroborated; left unchanged.",
+    "Vogue Thessaloniki: proposal not corroborated; left unchanged."
   ],
   "research": [
     {
       "venue": "YTON – The Music Show",
-      "checked": "2026-12-15",
-      "citations": []
-    },
-    {
-      "venue": "Doors Live Art",
-      "checked": "2026-12-15",
+      "checked": "2026-12-16",
       "citations": [
         {
-          "url": "https://events.musicofourdesire.com/event/3gsr-katerina-papoutsake-basiles-demas-marianta-pieride-live-athens-greece",
-          "quote": "Doors in Kolonaki presents a multidimensional live music program for the 2026-2027 winter season. Every Friday, Katerina Papoutsaki and Jerome offer a unique music-theatre experience, on Saturdays Vasilis Dimas, Marianda Pieridi, and Idra Kayne lead an upbeat laiko program, while on Sundays Georgia Nikaki takes over the stage."
+          "url": "https://yton.gr",
+          "quote": "Student Sunday: 160€ / 6 people (with 2 student passes) · Prices may vary on public holidays"
         },
         {
-          "url": "https://kratisoula.gr/en/bouzoukia/athens/doors-kolonaki",
-          "quote": "Doors Live Art is a live-music stage in Kolonaki, with a different line-up every Friday, Saturday and Sunday in the 2026-27 season."
+          "url": "https://u-pass.gr/en/bouzoukia/yton",
+          "quote": "Student deals run on: Sunday, from €160 a bottle for 6 people"
+        },
+        {
+          "url": "https://www.musicity.gr/yton-nikos-vertis",
+          "quote": "Έναρξη: Παρασκευή 4 Δεκεμβρίου 2026"
         }
       ]
     },
     {
-      "venue": "Vox Athens",
-      "checked": "2026-12-15",
-      "citations": []
-    },
-    {
-      "venue": "Can Can",
-      "checked": "2026-12-15",
-      "citations": []
-    },
-    {
-      "venue": "Cabana Live Stage",
-      "checked": "2026-12-15",
-      "citations": []
-    },
-    {
       "venue": "Hotel 130",
-      "checked": "2026-12-15",
+      "checked": "2026-12-16",
+      "citations": []
+    },
+    {
+      "venue": "Athinon Arena",
+      "checked": "2026-12-16",
+      "citations": []
+    },
+    {
+      "venue": "VOX Stage",
+      "checked": "2026-12-16",
+      "citations": []
+    },
+    {
+      "venue": "11:11 Food & Music Experience",
+      "checked": "2026-12-16",
+      "citations": []
+    },
+    {
+      "venue": "Vogue Thessaloniki",
+      "checked": "2026-12-16",
       "citations": []
     }
   ],
-  "dataSha256": "4bdf0831488bc69189820730a462a680242c8a64e52368337084d0daec5f239a",
+  "dataSha256": "85362eb3dc6ae3be9e71c146b42c1906367db7dc78bc8c39857a12a55ab3ed11",
   "socialSearches": [
     {
       "query": "Αθήνα μπουζούκια λαϊκές πίστες ζωντανή μουσική πρόγραμμα 2026-12",
       "results": {
         "facebook.com": [
-          "https://www.facebook.com/acropolistavern",
-          "https://www.facebook.com/athensmusicweek",
-          "https://www.facebook.com/ktimathymeli",
-          "https://www.facebook.com/omadatheatroulastrada",
-          "https://www.facebook.com/AthensAtticaHotelsAssociation"
+          "https://www.facebook.com/CityofAthensOfficial/posts/-%CE%B1%CE%B8%CE%B7%CE%BD%CE%B1%CF%8A%CE%BA%CE%AE-%CE%B1%CF%80%CE%BF%CE%BA%CF%81%CE%B9%CE%AC-2026%CE%BF-%CE%B4%CE%AE%CE%BC%CE%BF%CF%82-%CE%B1%CE%B8%CE%B7%CE%BD%CE%B1%CE%AF%CF%89%CE%BD-%CE%B3%CE%B9%CE%BF%CF%81%CF%84%CE%AC%CE%B6%CE%B5%CE%B9-%CF%84%CE%B7%CE%BD-%CE%B1%CF%80%CE%BF%CE%BA%CF%81%CE%B9%CE%AC-%CE%BC%CE%B5-%CE%AD%CE%BD%CE%B1-%CF%80%CE%BB%CE%BF%CF%8D%CF%83%CE%B9%CE%BF-%CE%BA%CE%B1%CE%B9-/1204799345166598",
+          "https://www.facebook.com/culturenow.gr/posts/%CE%B1%CF%85%CF%84%CF%8C-%CF%84%CE%BF-%CF%83%CE%B1%CE%B2%CE%B2%CE%B1%CF%84%CE%BF%CE%BA%CF%8D%CF%81%CE%B9%CE%B1%CE%BA%CE%BF-12-13-%CE%B4%CE%B5%CE%BA%CE%B5%CE%BC%CE%B2%CF%81%CE%AF%CE%BF%CF%85-2026-%CF%83%CF%84%CE%B7%CE%BD-%CE%B1%CE%B8%CE%AE%CE%BD%CE%B1-%CE%BC%CF%80%CE%BF%CF%81%CE%B5%CE%AF%CF%84%CE%B5-%CE%BD%CE%B1-%CE%B5%CF%80%CE%B9%CE%BB%CE%AD%CE%BE%CE%B5%CF%84%CE%B5-%CE%B1%CE%BD/1664394399054546",
+          "https://www.facebook.com/groups/1458832180882563",
+          "https://www.facebook.com/groups/65933361544"
         ],
         "instagram.com": [
           "https://www.instagram.com/p/DgKO9wbCsFG",
           "https://www.instagram.com/reel/DU5o-EXE4pE",
-          "https://www.instagram.com/oinosxoleio",
-          "https://www.instagram.com/p/DSfcvFXjSbi?hl=en",
-          "https://www.instagram.com/p/DUKygZFDjgI"
+          "https://www.instagram.com/reel/DCrj76ENLo8",
+          "https://www.instagram.com/reel/Dd8j8XDMG6L",
+          "https://www.instagram.com/reel/Dg7MMZ8qrxm"
         ]
       }
     },
@@ -102,11 +105,11 @@
       "query": "Θεσσαλονίκη μπουζούκια λαϊκές πίστες ζωντανή μουσική πρόγραμμα 2026-12",
       "results": {
         "facebook.com": [
-          "https://www.facebook.com/acropolistavern",
-          "https://www.facebook.com/thessalonikicityguide",
-          "https://www.facebook.com/vitruvianthing",
-          "https://www.facebook.com/skinothetes?locale=el_GR",
-          "https://www.facebook.com/ktimathymeli"
+          "https://www.facebook.com/omadatheatroulastrada",
+          "https://www.facebook.com/StavrosXarchakosofficial/videos/%CF%83%CF%84%CE%B1%CF%8D%CF%81%CE%BF%CF%82-%CE%BE%CE%B1%CF%81%CF%87%CE%AC%CE%BA%CE%BF%CF%82-5-%CE%BB%CE%B1%CF%8A%CE%BA%CE%AD%CF%82-%CE%BC%CE%BF%CF%81%CF%86%CE%AD%CF%82-%CE%BC%CE%B5-%CF%84%CF%81%CF%8C%CF%80%CE%BF%CE%BD-%CE%B5%CE%BD%CF%84%CF%8C%CE%BD%CF%89%CF%82-%CE%B5%CF%81%CF%89%CF%84%CE%B9%CE%BA%CF%8C%CE%BD-%CF%80%CE%B1%CE%BB%CE%BB%CE%AC%CF%82-20-04-%CE%B5%CE%B9%CF%83%CE%B9%CF%84%CE%AE%CF%81/1392981955488451",
+          "https://www.facebook.com/groups/326960710682951",
+          "https://www.facebook.com/groups/430181133778678",
+          "https://www.facebook.com/groups/65933361544"
         ],
         "instagram.com": [
           "https://www.instagram.com/epomenistasi.koinsep?hl=en",

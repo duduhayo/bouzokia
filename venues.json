@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "venues": [
     {
       "id": 1,
@@ -433,15 +433,15 @@
         "Sun"
       ],
       "price": "Standard €190 / 4",
-      "status": "Upcoming",
+      "status": "Open",
       "note": "Opening Saturday 5 Dec 2026. Sunday arrival around 20:00; student bottle €160 / 6 on Sunday.",
       "confidence": "Confirmed upcoming",
       "city": "Athens",
       "type": "Bouzoukia / Live Stage",
       "image": "https://ts1.mm.bing.net/th?id=OIF.sZ13gG7iQ4%2FydRzdxzQZUA&pid=15.1",
-      "sourceName": "Kleise Trapezi",
-      "sourceUrl": "https://kleisetrapezi.gr/en/events/yton-vertis-lila-2026-27/",
-      "checked": "29 Nov 2026"
+      "sourceName": "yton.gr",
+      "sourceUrl": "https://yton.gr",
+      "checked": "2026-12-16"
     },
     {
       "id": 23,
