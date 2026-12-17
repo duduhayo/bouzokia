@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-17",
   "venues": [
     {
       "id": 1,
@@ -433,15 +433,15 @@
         "Sun"
       ],
       "price": "Standard €190 / 4",
-      "status": "Upcoming",
+      "status": "Open",
       "note": "Opening Saturday 5 Dec 2026. Sunday arrival around 20:00; student bottle €160 / 6 on Sunday.",
       "confidence": "Confirmed upcoming",
       "city": "Athens",
       "type": "Bouzoukia / Live Stage",
       "image": "https://ts1.mm.bing.net/th?id=OIF.sZ13gG7iQ4%2FydRzdxzQZUA&pid=15.1",
-      "sourceName": "Kleise Trapezi",
-      "sourceUrl": "https://kleisetrapezi.gr/en/events/yton-vertis-lila-2026-27/",
-      "checked": "29 Nov 2026"
+      "sourceName": "yton.gr",
+      "sourceUrl": "https://yton.gr",
+      "checked": "2026-12-16"
     },
     {
       "id": 23,
@@ -1104,6 +1104,71 @@
       "sourceName": "Kleise Trapezi",
       "sourceUrl": "https://kleisetrapezi.gr/en/nightclubs/%CE%B1%CF%85%CF%84%CF%8C-%CE%BC%CE%B1%CF%82-%CE%AD%CE%BB%CE%B5%CE%B9%CF%80%CE%B5/",
       "checked": "29 Nov 2026"
+    },
+    {
+      "days": [
+        "Fri",
+        "Sat",
+        "Sun"
+      ],
+      "artists": "Tzortzina Nikaki, Jerome Kaluta, Katerina Papoutsaki, Vasilis Dimas, Marianta Pieridi",
+      "city": "Athens",
+      "confidence": "",
+      "sourceUrl": "https://events.musicofourdesire.com/event/3gsr-katerina-papoutsake-basiles-demas-marianta-pieride-live-athens-greece",
+      "checked": "2026-12-15",
+      "sourceName": "events.musicofourdesire.com",
+      "area": "Kolonaki",
+      "status": "Open",
+      "type": "Club / Music Hall",
+      "note": "",
+      "image": "",
+      "price": "From €140 / 4",
+      "venue": "Doors Live Art",
+      "translations": {
+        "area": {
+          "he": "קולונאקי",
+          "el": "Κολωνάκι"
+        },
+        "artists": {
+          "he": "צורטזינה ניקאקי, ג'רום קלוטה, קתרינה פפוצאקי, ואסיליס דימאס, מריאנטה פיירידי",
+          "el": "Τζωρτζίνα Νικάκη, Τζέρομ Καλούτα, Κατερίνα Παπουτσάκη, Βασίλης Δήμας, Μαριάντα Πιερίδη"
+        },
+        "price": {
+          "he": "מ-€140 / 4",
+          "el": "Από €140 / 4"
+        }
+      },
+      "id": 64
+    },
+    {
+      "artists": "Christos Mastoras & Melisses",
+      "days": [
+        "Fri",
+        "Sat"
+      ],
+      "price": "Not announced",
+      "city": "Athens",
+      "area": "Athens",
+      "confidence": "",
+      "checked": "2026-12-17",
+      "image": "",
+      "sourceName": "greekcitytimes.com",
+      "venue": "VOX Stage",
+      "note": "",
+      "status": "Expected",
+      "sourceUrl": "https://greekcitytimes.com/2026/07/30/christos-mastoras-at-vox-athens-surprise-live-programme-for-the-new-season-2026-2027",
+      "type": "Bouzoukia / Live Stage",
+      "translations": {
+        "artists": {
+          "he": "כריסטוס מסטוראס ומליסס",
+          "el": "Χρήστος Μάστορας & Μέλισσες"
+        },
+        "price": {
+          "he": "לא פורסם",
+          "el": "Δεν έχει δημοσιευτεί"
+        }
+      },
+      "id": 66
     }
   ]
 }

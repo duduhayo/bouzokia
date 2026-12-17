@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-16",
   "venues": [
     {
       "id": 55,
@@ -72,11 +72,6 @@
       "area": "Monastiraki",
       "artists": "Live Greek band",
       "days": [
-        "Mon",
-        "Tue",
-        "Wed",
-        "Thu",
-        "Fri",
         "Sat",
         "Sun"
       ],
@@ -86,9 +81,9 @@
       "confidence": "Venue program cross-checked with Nomadic Niko",
       "type": "Live Taverna",
       "image": "",
-      "sourceName": "Kotili",
-      "sourceUrl": "https://www.kotili.gr/en/kotili",
-      "checked": "2026-11-30"
+      "sourceName": "goout.gr",
+      "sourceUrl": "https://www.goout.gr/blog/mpouzoukia-athina-xeimonas-2026-2027",
+      "checked": "2026-12-16"
     },
     {
       "id": 60,
@@ -98,7 +93,8 @@
       "artists": "Live Greek laiko ensemble",
       "days": [
         "Fri",
-        "Sat"
+        "Sat",
+        "Sun"
       ],
       "price": "Not published",
       "status": "Open",
@@ -106,9 +102,9 @@
       "confidence": "Friday and Saturday confirmed by the venue and the 2026–27 guide",
       "type": "Live Taverna",
       "image": "",
-      "sourceName": "Kleise Trapezi",
-      "sourceUrl": "https://kleisetrapezi.gr/nightclubs/spaggos-athina/",
-      "checked": "2026-11-30"
+      "sourceName": "instagram.com",
+      "sourceUrl": "https://www.instagram.com/reel/DeekGsCIQNU",
+      "checked": "2026-12-16"
     },
     {
       "id": 61,
