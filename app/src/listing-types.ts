@@ -47,6 +47,7 @@ export interface IsraelVenue {
 export interface IsraelDirectory {
   generated_at: string;
   venues: IsraelVenue[];
+  event_history?: IsraelDirectory['upcoming_events'];
   upcoming_events: {
     event_id: string;
     event_name: string;

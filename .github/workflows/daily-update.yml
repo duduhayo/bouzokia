@@ -92,11 +92,16 @@ jobs:
         with:
           pattern: venue-agent-*
           path: ${{ runner.temp }}/agent-results
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - name: Publish successful agents
         env:
           TARGET_REF: ${{ github.ref }}
         run: |
           results="$RUNNER_TEMP/agent-results"
+          node --experimental-strip-types jobs/retain-updates.mjs "$results"
+          git add -- recent-updates.json
           publish_agent() {
             local agent="$1" feed="$2" report="$3"
             local folder="$results/venue-agent-$agent"

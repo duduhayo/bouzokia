@@ -1,11 +1,12 @@
 {
   "name": "bouzokia",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "typecheck": "next typegen && tsc --noEmit",
-    "test:static": "node --test tests/static.test.mjs"
+    "test:static": "node --experimental-strip-types --test tests/static.test.mjs"
   },
   "engines": {
     "node": ">=22 <27"

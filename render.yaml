@@ -22,3 +22,4 @@ services:
         - last-update.json
         - last-greece-tavernas-update.json
         - last-israel-tavernas-update.json
+        - recent-updates.json
