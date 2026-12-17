@@ -45,6 +45,16 @@
   "browseListings": "Browse {section}",
   "allVenues": "All Venues",
   "liveTavernas": "Live Tavernas",
+  "tavernaGuide": {
+    "title": "Greece taverna guide",
+    "intro": "Browse by atmosphere. These categories and time notes are recommendations, not verified schedules. Check with the venue before booking.",
+    "israeliParty": "Type 1 • Israeli-style party",
+    "greekParty": "Type 2 • Greek-style party",
+    "authentic": "Type 3 • Good music, good food and authenticity",
+    "oldIthakiLunch": "Friday and Saturday lunchtime",
+    "oldIthakiEvening": "Evenings with a live band",
+    "toTefteri": "Greece of days gone by • Live music"
+  },
   "israelTavernas": "Israel Tavernas",
   "israelTitle": "Greek tavernas with live shows in Israel",
   "israelIntro": "Schedules come from the supplied directory. Confirm show dates, reservations, and kashrut with the venue before going.",

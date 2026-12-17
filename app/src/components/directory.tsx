@@ -3,6 +3,7 @@ import clubs from '../../../venues.json';
 import tavernas from '../../../greece-tavernas.json';
 import israel from '../../../israel-tavernas.json';
 import {GreeceListings} from './greece-listings';
+import {GreeceTavernaGuide} from './greece-taverna-guide';
 import {IsraelListings} from './israel-listings';
 import {LatestUpdates} from './latest-updates';
 import {languageNames, routing, type Locale} from '../i18n/routing';
@@ -44,6 +45,7 @@ export default async function Directory({locale, section}: {locale: Locale; sect
       </nav>
     </header>
     <main className="wrap">
+      {showsTavernas && <GreeceTavernaGuide locale={locale} listings={greece} />}
       {isUpdates ? <LatestUpdates locale={locale} /> : isIsrael
         ? <IsraelListings directory={israel} today={jerusalemToday()} />
         : <GreeceListings listings={showsTavernas ? tavernas.venues : greece} tavernas={showsTavernas} />}

@@ -5,7 +5,7 @@ import {test} from 'node:test';
 const exported = path => readFileSync(new URL(`../out/${path}`, import.meta.url), 'utf8');
 const page = path => exported(`${path}index.html`).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
 const feed = path => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'));
-const cardCount = html => (html.match(/<article class="card">/g) ?? []).length;
+const cardCount = html => (html.match(/<article class="card"(?=[ >])/g) ?? []).length;
 
 test('all locale and section URLs contain cards without JavaScript', () => {
   const tavernas = feed('../greece-tavernas.json').venues.length;
@@ -26,6 +26,30 @@ test('all locale and section URLs contain cards without JavaScript', () => {
           `Missing ${alternate} alternate on /${locale}/${section}`);
       }
     }
+  }
+});
+
+test('Greece taverna guide shows the supplied groups without promoting leads to listings', () => {
+  const groups = {
+    israeliParty: ['Stou Thoma', 'Pame Psiri', 'Nissos', 'Old Ithaki'],
+    greekParty: ['Agioneri Peristeri', 'Agioneri Panormou', 'Aristotle - Piraeus', 'THEAMA', 'Ammos Live', 'Mayor Kolonaki'],
+    authentic: ['To Tefteri Tou Vyrona', 'Old Ithaki', 'Peran', 'Archdiacon', 'Eliott'],
+  };
+  for (const locale of ['en', 'he', 'el']) {
+    const html = page(`${locale}/tavernas/`);
+    const messages = feed(`src/i18n/messages/${locale}.json`);
+    assert.ok(html.includes(messages.tavernaGuide.intro));
+    for (const [key, names] of Object.entries(groups)) {
+      const group = html.match(new RegExp(`<section[^>]*aria-labelledby="guide-${key}"[^>]*>(.*?)</section>`, 's'))?.[1];
+      assert.ok(group?.includes(messages.tavernaGuide[key]), `Missing ${locale} ${key} guide group`);
+      assert.equal((group.match(/<li>/g) ?? []).length, names.length);
+      for (const name of names) assert.ok(group.includes(`<bdi>${name}</bdi>`));
+      if (key === 'israeliParty') assert.ok(group.includes(messages.tavernaGuide.oldIthakiLunch));
+      if (key === 'authentic') assert.ok(group.includes(messages.tavernaGuide.oldIthakiEvening));
+    }
+    assert.ok(html.includes('href="#venue-57"') && html.includes('id="venue-57"'));
+    assert.ok(html.includes(`href="/${locale}/#venue-38"`) && page(`${locale}/`).includes('id="venue-38"'));
+    assert.ok(!page(`${locale}/`).includes('id="taverna-guide"'));
   }
 });
 

@@ -14,6 +14,16 @@ Return JSON only with `patches`, `additions`, and `warnings`. Patches contain an
 
 Watchlist (leads, not evidence): [Geros tou Moria](https://g.co/kgs/TwzSY8K), [Stou Thoma / Stu Toma](https://wa.me/p/7494354400586696/306946421813), [Lyra](https://g.co/kgs/tepHHX1), [Kotili](https://g.co/kgs/8uzqkua), [Stou Korre](https://share.google/FjqKA6Lcqhh33BflC), and the screenshot leads ניסוס, אולד איטקי, פמה פסירי, בריקטריס (הירוקה), אריסטוטל, קורונה גרמטה, טו קפיליו, and אגנויירי (פריסטרי). Verify spellings and exact locations.
 
+## Taverna guide research leads
+
+Use the guide groups to recognize leads in the discovery results. Neither the categories nor the time notes are evidence. Verify exact venue names and locations, distinguish branches, and apply the same inclusion and verification rules as for any other lead.
+
+1. **חאפלה ישראלית (Israeli-style party):** Stou Thoma (סטו תומה), Pame Psiri (פאמה פסירי), Nissos (ניסוס), and Old Ithaki (אולד איטאקי; Friday and Saturday lunch is a lead to check).
+2. **חאפלה יוונית (Greek-style party):** Agioneri Peristeri (אגיונרי פריסטרי), Agioneri Panormou (אגיונרי פאנורמו), Aristotle - Piraeus (אריסטוטל), THEAMA (תאמה), Ammos Live (אמוס לייב), and Mayor Kolonaki (מאיור קולונאקי).
+3. **מוזיקה טובה, אוכל טוב ואותנטיות (Good music, good food, and authenticity):** To Tefteri Tou Vyrona (טופטרי טו וירונה; described as “יוון של פעם • מוזיקה חיה”), Old Ithaki (evenings with a live band is a separate lead to check for the same venue), Peran (פראן), Archdiacon (ארכידיאקון), and Eliott (אליוט).
+
+THEAMA and Ammos Live already appear in the bouzoukia feed; do not duplicate them in the taverna feed. A guide mention does not override an existing closure.
+
 ## Verification
 
 Use only `RESEARCH_DATA`. Prefer Greek sources, especially dated public Facebook or Instagram posts from the venue, artist, or promoter; English sources can supplement them. Prefer direct post links over profile pages; a profile snippet counts only if it includes the relevant dated post text. Require two independent sites identifying the same venue, live performers or ensemble, and upcoming show date or active recurring schedule. The same publisher on Facebook and Instagram, or reposts of the same announcement, are not independent. Reservation announcements count only when they advertise a performance. Do not turn a single event into a weekly schedule, and do not confirm an empty proposal.

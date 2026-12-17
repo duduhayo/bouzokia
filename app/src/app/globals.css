@@ -60,3 +60,9 @@ a.view-button{text-decoration:none}
 .update-list{list-style:none;padding:0;margin:0 0 16px;width:100%}
 .update-list li{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;border-block-start:1px solid var(--line);padding-block:8px}
 .update-card .source-link{margin-block-start:auto;font-size:13px}
+.guide-card h3{margin:0 0 8px}
+.guide-card ul{margin:0;padding-inline-start:20px}
+.guide-card li + li{margin-block-start:8px}
+.guide-card a{color:#c4b5fd}
+.guide-card li div{color:var(--m);font-size:13px}
+.card[id]{scroll-margin-top:90px}

@@ -53,7 +53,7 @@ function GreeceCard({venue: v, label}: {venue: GreeceVenue; label: (value: strin
   const locale = useLocale();
   const t = useTranslations();
   const format = useFormatter();
-  return <article className="card">
+  return <article className="card" id={`venue-${v.id}`}>
     <div className="cover">
       {v.image && !imageFailed && <img src={v.image} alt={t('imageAlt', {venue: v.venue})}
         loading="lazy" onError={() => setImageFailed(true)} />}

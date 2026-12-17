@@ -25,6 +25,8 @@ The agents request English, Hebrew, and Greek display text for supported fields 
 
 Both Greece feeds contain `updated` (an ISO date) and `venues` (the array of listing records). **All Venues** combines them; **Live Tavernas** reads just the Greek taverna feed. Israel Tavernas remains separate.
 
+**Live Tavernas** also has an editorial guide grouped by atmosphere. The guide links to existing listings where available, but its recommendations and time notes are not verified schedules and do not change either feed.
+
 The **Updates** tab shows the last check and verified changes for each feed, not a history of past runs. Proposal notes, unverified leads, and research warnings are not shown on the site.
 
 ## Website and Render deployment
