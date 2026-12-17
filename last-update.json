@@ -11,72 +11,99 @@
   ],
   "sourceFailures": [],
   "changedIds": [],
-  "addedIds": [
-    66
-  ],
+  "addedIds": [],
   "warnings": [
-    "NOX Athens: sealed by City of Athens on 20 Nov; reopening date unconfirmed.",
-    "VOX Athens: OutNow lists as 'Expected' while Kleise Trapezi shows event entries; status conflict.",
-    "Empati North Live Stage: OutNow weekly schedule lists it as closed; Kleise Trapezi guide lists it as open with a programme. Call before travel.",
-    "Pyli Axiou Thessaloniki: autumn run may have ended before YTON Athens opening; verify if Thessaloniki programme continues.",
-    "Hotel 130 and Athinon Arena appear in closed lists for 2026-27; do not assume they are operating.",
-    "Doors Live Art (Kolonaki) and Doors (Piraeus) are separate venues; user lead mentions 'Doors (check which location)'.",
-    "Vog/Vogue Thessaloniki: name uncertain; do not merge with VOG Athens.",
-    "Item 1 (Athinon Arena): No evidence found for Athinon Arena; cannot confirm area, artists, days, price, or status.",
-    "Hotel 130: proposal not corroborated; left unchanged.",
-    "Athinon Arena: proposal not corroborated; left unchanged.",
-    "VOX Stage: incomplete Hebrew/Greek translations for area; using source text.",
-    "11:11 Food & Music Experience: proposal not corroborated; left unchanged."
+    "Conflicting rollout status for VOX Athens: OutNow labels it 'Expected' while Kleise Trapezi has event entries; call before relying on schedule.",
+    "Conflicting current sources for Empati North Live Stage: OutNow places it in closed list but detailed guides describe a current programme; call before travel.",
+    "Conflicting Sunday schedule for Posidonio Music Hall: OutNow lists Fri-Sun but price guides conflict across sources; verify Sunday lineup.",
+    "Confirmed closures preserved: Sanremo Live, Elan, Ammos Live, Can Can remain listed with status Closed.",
+    "User lead 'Doors (check which location)' and 'Athinon Arena vs Kentro Athinon' require manual verification; do not auto-match.",
+    "User lead 'Hotel 130' not assumed as Hotel Music Hall; existing id 8 remains unchanged.",
+    "User lead 'Kentro Athinon' already listed id 23; do not duplicate.",
+    "User lead 'Posidonio' already listed id 11; do not duplicate.",
+    "User lead 'Romeo Club' already listed id 15; do not duplicate.",
+    "User lead 'NOX Athens' already listed id 17 with status Temporarily closed; do not merge with VOG Athens.",
+    "User lead 'Pyli Axiou Thessaloniki' already listed id 30; status Change noted for season transition.",
+    "User lead 'Vog/Vogue Thessaloniki' name uncertain; do not merge with VOG Athens.",
+    "User lead 'Mina' Thessaloniki name uncertain; requires individual check.",
+    "User lead 'Room Live Stage' already listed id 53; do not duplicate.",
+    "User lead 'Lido' already listed id 54; do not duplicate.",
+    "User lead 'Scorpios' already listed id 48; do not duplicate.",
+    "User lead 'Etoile' already listed id 50; do not duplicate.",
+    "User lead 'Ifigeneia' already listed id 51; do not duplicate.",
+    "User lead 'Mona Lisa' already listed id 49; do not duplicate.",
+    "User lead 'Act One' already listed id 52; do not duplicate.",
+    "User lead 'Pyli Axiou' already listed id 30; do not duplicate.",
+    "User lead 'North Live Stage' already listed id 26; confidence Unverified as of 29 Nov 2026.",
+    "User lead 'Akanthus Summer Club' already listed id 27; confidence Unverified as of 29 Nov 2026.",
+    "User lead 'Empati North Live Stage' already listed id 28; confidence Conflicting current sources.",
+    "User lead 'Medusa Athens' already listed id 29; confidence Unverified as of 29 Nov 2026.",
+    "User lead 'Boutique Night Club' already listed id 35; confidence Unverified as of 29 Nov 2026.",
+    "User lead 'Banana Athens Club' already listed id 34; confidence Unverified as of 29 Nov 2026.",
+    "User lead 'CoZmo Athens Club' already listed id 33; confidence Unverified as of 29 Nov 2026.",
+    "User lead 'Blast Athens Club' already listed id 36; confidence Unverified as of 29 Nov 2026.",
+    "User lead 'Harlem Athens Club' already listed id 37; confidence Unverified as of 29 Nov 2026.",
+    "User lead 'Simion Live Peiraias' already listed id 39; confidence Unverified as of 29 Nov 2026.",
+    "User lead 'Botox Live Stage' already listed id 40; confidence Unverified as of 29 Nov 2026.",
+    "User lead 'Cabana Live' already listed id 45; confidence Unverified as of 29 Nov 2026.",
+    "User lead 'Can Can' already listed id 41; status Closed in current weekly guide.",
+    "User lead 'W Club Thessaloniki' already listed id 46; confirmed current Thessaloniki guide.",
+    "User lead 'AYLA Thessaloniki' already listed id 47; confirmed current Thessaloniki guide.",
+    "User lead 'Lido Live Thessaloniki' already listed id 54; confirmed current Thessaloniki guide.",
+    "User lead 'Afto Mas Eleipe' already listed id 56; confirmed all-year schedule.",
+    "User lead 'Doors Live Art' (events.musicofourdesire.com) id 64; venue name spelling variant check needed.",
+    "User lead 'VOX Stage' (greekcitytimes.com) id 66; expected status, not yet operating.",
+    "User lead 'Theama Athens' already listed id 18; confirmed by OutNow.",
+    "User lead 'Athens Stage' already listed id 19; confirmed by both sources.",
+    "User lead 'Cabana Live Stage' already listed id 20; confirmed.",
+    "User lead 'ANODOS' already listed id 21; confirmed opened 27 Nov 2026.",
+    "User lead 'YTON – The Music Show' already listed id 22; confirmed upcoming opening 5 Dec 2026.",
+    "User lead 'Kentro Athinon' already listed id 23; confirmed by Kleise Trapezi.",
+    "User lead 'Lohan Club Athens' already listed id 24; confirmed current listing.",
+    "User lead 'Bodega' already listed id 25; current venue guide; prices vary by source.",
+    "User lead 'North Live Stage' already listed id 26; unverified.",
+    "User lead 'Akanthus Summer Club' already listed id 27; unverified.",
+    "User lead 'Empati North Live Stage' already listed id 28; conflicting sources.",
+    "User lead 'Medusa Athens' already listed id 29; unverified.",
+    "User lead 'CoZmo Athens Club' already listed id 33; unverified.",
+    "User lead 'Banana Athens Club' already listed id 34; unverified.",
+    "User lead 'Boutique Night Club' already listed id 35; unverified.",
+    "User lead 'Blast Athens Club' already listed id 36; unverified.",
+    "User lead 'Harlem Athens Club' already listed id 37; unverified.",
+    "User lead 'Simion Live Peiraias' already listed id 39; unverified.",
+    "User lead 'Botox Live Stage' already listed id 40; unverified.",
+    "User lead 'Can Can' already listed id 41; closed.",
+    "User lead 'W Club Thessaloniki' already listed id 46; confirmed.",
+    "User lead 'AYLA Thessaloniki' already listed id 47; confirmed.",
+    "User lead 'Scorpios Studio Live' already listed id 48; confirmed.",
+    "User lead 'MonaLisa Music Hall' already listed id 49; confirmed.",
+    "User lead 'Etoile SKG' already listed id 50; confirmed.",
+    "User lead 'Ifigeneia Live Basement' already listed id 51; confirmed.",
+    "User lead 'Act One Live Clubbing' already listed id 52; confirmed.",
+    "User lead 'Room Live Stage' already listed id 53; confirmed.",
+    "User lead 'Lido Live Thessaloniki' already listed id 54; confirmed.",
+    "User lead 'Afto Mas Eleipe' already listed id 56; confirmed.",
+    "No actionable proposals; no independent venue checks were run."
   ],
-  "research": [
-    {
-      "venue": "Hotel 130",
-      "checked": "2026-12-17",
-      "citations": []
-    },
-    {
-      "venue": "Athinon Arena",
-      "checked": "2026-12-17",
-      "citations": []
-    },
-    {
-      "venue": "VOX Stage",
-      "checked": "2026-12-17",
-      "citations": [
-        {
-          "url": "https://greekcitytimes.com/2026/07/30/christos-mastoras-at-vox-athens-surprise-live-programme-for-the-new-season-2026-2027",
-          "quote": "Christos Mastoras at VOX Athens: Surprise Live Programme for the New Season 2026–2027"
-        },
-        {
-          "url": "https://www.glentzes.gr/kallitexnes/kakosaios-giorgos",
-          "quote": "Vox Stage – Χρήστος Μάστορας & Μέλισσες"
-        }
-      ]
-    },
-    {
-      "venue": "11:11 Food & Music Experience",
-      "checked": "2026-12-17",
-      "citations": []
-    }
-  ],
+  "research": [],
   "dataSha256": "01cd4d44cd0254464d1dac513f6af1af3ba9886bc214a22d205f85ca3c929811",
   "socialSearches": [
     {
       "query": "Αθήνα μπουζούκια λαϊκές πίστες ζωντανή μουσική πρόγραμμα 2026-12",
       "results": {
         "facebook.com": [
+          "https://www.facebook.com/athensmusicweek",
           "https://www.facebook.com/ktimathymeli",
           "https://www.facebook.com/omadatheatroulastrada",
           "https://www.facebook.com/AthensAtticaHotelsAssociation",
-          "https://www.facebook.com/technopoliscityofathens",
-          "https://www.facebook.com/Metaxou.gr"
+          "https://www.facebook.com/technopoliscityofathens"
         ],
         "instagram.com": [
           "https://www.instagram.com/p/DgKO9wbCsFG",
-          "https://www.instagram.com/reel/DWyToWxDf_d",
-          "https://www.instagram.com/p/DTxCL5TiIjJ",
-          "https://www.instagram.com/p/DgLcLcUHZW1",
-          "https://www.instagram.com/p/DfXUX_dT7fA"
+          "https://www.instagram.com/oinosxoleio",
+          "https://www.instagram.com/reel/DU5o-EXE4pE",
+          "https://www.instagram.com/metaxou.ath?hl=en",
+          "https://www.instagram.com/p/DZU6VSIllvs"
         ]
       }
     },
@@ -87,15 +114,15 @@
           "https://www.facebook.com/acropolistavern",
           "https://www.facebook.com/underdogentertain",
           "https://www.facebook.com/vitruvianthing",
-          "https://www.facebook.com/skinothetes?locale=el_GR",
-          "https://www.facebook.com/vedetas"
+          "https://www.facebook.com/ktimathymeli",
+          "https://www.facebook.com/groups/1463067343920282"
         ],
         "instagram.com": [
-          "https://www.instagram.com/epomenistasi.koinsep?hl=en",
-          "https://www.instagram.com/uchicollegium?hl=en",
-          "https://www.instagram.com/reel/DU5o-EXE4pE",
-          "https://www.instagram.com/acropolistravel",
-          "https://www.instagram.com/popular/thessaloniki-events-2026?hl=en"
+          "https://www.instagram.com/city.of.thessaloniki?hl=en",
+          "https://www.instagram.com/p/DWOtBSrDras",
+          "https://www.instagram.com/p/Dg5gSaBDz4S",
+          "https://www.instagram.com/p/DWiia3DD_Y9",
+          "https://www.instagram.com/p/DdoYr8MtQZL"
         ]
       }
     }
