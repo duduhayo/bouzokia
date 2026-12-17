@@ -18,7 +18,7 @@ Return JSON only, as an object with keys `patches`, `additions`, and `warnings`.
 2. Never invent artists, dates, days, prices, addresses, photos, or statuses.
 3. Use the weekly OutNow page for operating day/status and Kleise Trapezi for venue details, prices, and location.
 4. If sources conflict, do not silently choose. Include a patch with the listing `id`, the conflicting fields if known, and `confidence` set to `Conflicting sources`; explain the conflict in `note` and `warnings`.
-5. A stale event page must not override a newer closure or change report. Preserve existing listings; confirmed closures remain listed with status `Closed`.
+5. A stale event page must not override a newer closure or change report. For a venue marked `Temporarily closed`, look for current venue announcements and independently listed shows dated after the closure; an old closure report does not establish that it is still closed. Preserve existing listings; confirmed closures remain listed with status `Closed`.
 6. Translate Greek content into concise English. `days` must use `Mon`, `Tue`, `Wed`, `Thu`, `Fri`, `Sat`, `Sun`, or `TBA`.
 7. Do not add a venue that already exists under a spelling variant.
 

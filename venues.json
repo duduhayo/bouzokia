@@ -333,15 +333,15 @@
         "Sun"
       ],
       "price": "From €200 / 4",
-      "status": "Temporarily closed",
-      "note": "Sealed by the City of Athens on 20 Nov. Kleise Trapezi expected reopening on Fri 4 Dec; call before booking.",
-      "confidence": "Temporarily closed; reopening unconfirmed",
+      "status": "Open",
+      "note": "NOX lists regular Friday to Sunday shows. Kleise Trapezi also lists Christmas and New Year shows; confirm holiday times and prices before booking.",
+      "confidence": "Official NOX program and Kleise Trapezi holiday listings",
       "city": "Athens",
       "type": "Bouzoukia / Live Stage",
       "image": "https://ts3.mm.bing.net/th?id=OIF.IE1QNTp5jxT%2FB75eXkq7Fg&pid=15.1",
-      "sourceName": "Kleise Trapezi",
-      "sourceUrl": "https://kleisetrapezi.gr/en/nightclubs/nox-athina/",
-      "checked": "29 Nov 2026"
+      "sourceName": "NOX Athens",
+      "sourceUrl": "https://www.noxathens.com/season/",
+      "checked": "2026-12-17"
     },
     {
       "id": 18,
