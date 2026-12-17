@@ -46,11 +46,11 @@
   "allVenues": "All Venues",
   "liveTavernas": "Live Tavernas",
   "tavernaGuide": {
-    "title": "Greece taverna guide",
-    "intro": "Browse by atmosphere. These categories and time notes are recommendations, not verified schedules. Check with the venue before booking.",
-    "israeliParty": "Type 1 • Israeli-style party",
-    "greekParty": "Type 2 • Greek-style party",
-    "authentic": "Type 3 • Good music, good food and authenticity",
+    "atmosphere": "Atmosphere",
+    "allAtmospheres": "All atmospheres",
+    "israeliParty": "Israeli-style party",
+    "greekParty": "Greek-style party",
+    "authentic": "Good music, good food and authenticity",
     "oldIthakiLunch": "Friday and Saturday lunchtime",
     "oldIthakiEvening": "Evenings with a live band",
     "toTefteri": "Greece of days gone by • Live music"

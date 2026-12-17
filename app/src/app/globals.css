@@ -43,7 +43,7 @@ h2{font-size:21px;line-height:1.15;margin:0 0 6px}
 .confidence{font-size:11px;color:#93c5fd;border-top:1px solid var(--line);padding-top:10px}
 .footer{border-top:1px solid var(--line);padding:26px 0;color:var(--m);font-size:12px}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}
-.filters{grid-template-columns:1fr;position:relative;top:auto}
+.filters{grid-template-columns:minmax(0,1fr);position:relative;top:auto}
 }
 @media(max-width:580px){.grid{grid-template-columns:1fr}
 .days button{flex:1;padding:0 8px}
@@ -60,9 +60,3 @@ a.view-button{text-decoration:none}
 .update-list{list-style:none;padding:0;margin:0 0 16px;width:100%}
 .update-list li{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;border-block-start:1px solid var(--line);padding-block:8px}
 .update-card .source-link{margin-block-start:auto;font-size:13px}
-.guide-card h3{margin:0 0 8px}
-.guide-card ul{margin:0;padding-inline-start:20px}
-.guide-card li + li{margin-block-start:8px}
-.guide-card a{color:#c4b5fd}
-.guide-card li div{color:var(--m);font-size:13px}
-.card[id]{scroll-margin-top:90px}

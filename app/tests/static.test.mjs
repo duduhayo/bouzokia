@@ -35,27 +35,20 @@ test('all locale and section URLs contain cards without JavaScript', () => {
   }
 });
 
-test('Greece taverna guide shows the supplied groups without promoting leads to listings', () => {
-  const groups = {
-    israeliParty: ['Stou Thoma', 'Pame Psiri', 'Nissos', 'Old Ithaki'],
-    greekParty: ['Agioneri Peristeri', 'Agioneri Panormou', 'Aristotle - Piraeus', 'THEAMA', 'Ammos Live', 'Mayor Kolonaki'],
-    authentic: ['To Tefteri Tou Vyrona', 'Old Ithaki', 'Peran', 'Archdiacon', 'Eliott'],
-  };
+test('only Greece Live Tavernas offers the atmosphere filter', () => {
   for (const locale of ['en', 'he', 'el']) {
     const html = page(`${locale}/tavernas/`);
     const messages = feed(`src/i18n/messages/${locale}.json`);
-    assert.ok(html.includes(messages.tavernaGuide.intro));
-    for (const [key, names] of Object.entries(groups)) {
-      const group = html.match(new RegExp(`<section[^>]*aria-labelledby="guide-${key}"[^>]*>(.*?)</section>`, 's'))?.[1];
-      assert.ok(group?.includes(messages.tavernaGuide[key]), `Missing ${locale} ${key} guide group`);
-      assert.equal((group.match(/<li>/g) ?? []).length, names.length);
-      for (const name of names) assert.ok(group.includes(`<bdi>${name}</bdi>`));
-      if (key === 'israeliParty') assert.ok(group.includes(messages.tavernaGuide.oldIthakiLunch));
-      if (key === 'authentic') assert.ok(group.includes(messages.tavernaGuide.oldIthakiEvening));
+    const filterLabel = `aria-label="${messages.tavernaGuide.atmosphere}"`;
+    const options = html.match(new RegExp(`<select[^>]*${filterLabel}[^>]*>(.*?)</select>`, 's'))?.[1];
+    assert.ok(options, `Missing ${locale} atmosphere filter`);
+    for (const key of ['israeliParty', 'greekParty', 'authentic']) {
+      assert.ok(options.includes(`<option value="${key}">${messages.tavernaGuide[key]}</option>`));
     }
-    assert.ok(html.includes('href="#venue-57"') && html.includes('id="venue-57"'));
-    assert.ok(html.includes(`href="/${locale}/#venue-38"`) && page(`${locale}/`).includes('id="venue-38"'));
-    assert.ok(!page(`${locale}/`).includes('id="taverna-guide"'));
+    assert.ok(!html.includes('id="taverna-guide"'));
+    assert.ok(!html.includes('Old Ithaki'));
+    assert.ok(!page(`${locale}/`).includes(filterLabel));
+    assert.ok(!page(`${locale}/israel/`).includes(filterLabel));
   }
 });
 
