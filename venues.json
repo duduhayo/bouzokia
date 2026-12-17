@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "venues": [
     {
       "id": 1,
@@ -1139,6 +1139,36 @@
         }
       },
       "id": 64
+    },
+    {
+      "artists": "Christos Mastoras & Melisses",
+      "days": [
+        "Fri",
+        "Sat"
+      ],
+      "price": "Not announced",
+      "city": "Athens",
+      "area": "Athens",
+      "confidence": "",
+      "checked": "2026-12-17",
+      "image": "",
+      "sourceName": "greekcitytimes.com",
+      "venue": "VOX Stage",
+      "note": "",
+      "status": "Expected",
+      "sourceUrl": "https://greekcitytimes.com/2026/07/30/christos-mastoras-at-vox-athens-surprise-live-programme-for-the-new-season-2026-2027",
+      "type": "Bouzoukia / Live Stage",
+      "translations": {
+        "artists": {
+          "he": "כריסטוס מסטוראס ומליסס",
+          "el": "Χρήστος Μάστορας & Μέλισσες"
+        },
+        "price": {
+          "he": "לא פורסם",
+          "el": "Δεν έχει δημοσιευτεί"
+        }
+      },
+      "id": 66
     }
   ]
 }
