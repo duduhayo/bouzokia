@@ -1,33 +1,31 @@
 {
-  "checked": "2026-12-17",
+  "checked": "2026-12-18",
   "model": "openrouter/free",
-  "searchedBranch": "il-live-tav-003",
+  "searchedBranch": "il-live-tav-004",
   "searchedEvent": "il-gr-evt-2026-12-18-amir-schreiber",
-  "discoveryCity": "רעננה",
+  "discoveryCity": "כפר סבא",
   "published": [],
   "socialSearch": {
-    "query": "רעננה טברנה יוונית מוזיקה חיה הופעות קרובות",
+    "query": "כפר סבא טברנה יוונית מוזיקה חיה הופעות קרובות",
     "results": {
       "facebook.com": [
-        "https://www.facebook.com/leylotyavan",
-        "https://www.facebook.com/leylotyavan/posts/%D7%98%D7%91%D7%A8%D7%A0%D7%94-%D7%99%D7%95%D7%95%D7%A0%D7%99%D7%AA-%D7%90%D7%9E%D7%99%D7%AA%D7%99%D7%AA-%D7%A2%D7%9D-%D7%94%D7%95%D7%A4%D7%A2%D7%94-%D7%97%D7%99%D7%94-%D7%A9%D7%9C-%D7%9E%D7%99%D7%98%D7%91-%D7%94%D7%96%D7%9E%D7%A8%D7%99%D7%9D-%D7%9E%D7%99%D7%95%D7%95%D7%9F-%D7%91%D7%9B%D7%9C-%D7%A8%D7%90%D7%A9%D7%95%D7%9F-%D7%9E-2000-%D7%91%D7%92%D7%A8%D7%A7%D7%95-%D7%94%D7%A8%D7%A6/3002202843181982",
-        "https://www.facebook.com/groups/643971826348064/posts/2364884504256779",
-        "https://www.facebook.com/groups/293211390783742",
-        "https://www.facebook.com/RaananaMunicipality/posts/%D7%94%D7%99%D7%95%D7%9D-%D7%96%D7%94-%D7%A7%D7%95%D7%A8%D7%94-%D7%9E%D7%93%D7%A8%D7%97%D7%95%D7%91-%D7%A8%D7%97%D7%95%D7%91-%D7%94%D7%A9%D7%95%D7%A7-%D7%9E%D7%AA%D7%A2%D7%95%D7%A8%D7%A8-%D7%A9%D7%95%D7%91-%D7%9C%D7%97%D7%99%D7%99%D7%9D-%D7%95%D7%94%D7%95%D7%A4%D7%9A-%D7%9C%D7%91%D7%95%D7%A7%D7%A8-%D7%A9%D7%9C-%D7%90%D7%95%D7%95%D7%99%D7%A8%D7%94-%D7%AA%D7%95%D7%A1%D7%A1%D7%AA-%D7%90%D7%95%D7%9E%D7%A0%D7%95/1574809021355683"
+        "https://www.facebook.com/RafiSMayor",
+        "https://www.facebook.com/PatiphoneBar/posts/%D7%98%D7%91%D7%A8%D7%A0%D7%94-%D7%99%D7%95%D7%95%D7%A0%D7%99%D7%AA-%D7%90%D7%9E%D7%99%D7%AA%D7%99%D7%AA-%D7%97%D7%92%D7%99%D7%92%D7%94-%D7%A9%D7%9C-%D7%9E%D7%95%D7%A1%D7%99%D7%A7%D7%94-%D7%97%D7%99%D7%94-%D7%A2%D7%9D-%D7%9E%D7%99%D7%98%D7%91-%D7%94%D7%90%D7%9E%D7%A0%D7%99%D7%9D-%D7%A1%D7%A4%D7%99%D7%A8%D7%95%D7%A1-%D7%A7%D7%99%D7%A7%D7%99-%D7%95%D7%99%D7%95%D7%A8%D7%92%D7%95-%D7%A2%D7%A8%D7%91-%D7%91%D7%9C/1547170404113774",
+        "https://www.facebook.com/61550769760665/videos/%D7%A2%D7%A8%D7%91-%D7%99%D7%95%D7%95%D7%A0%D7%99-%D7%9B%D7%9E%D7%95-%D7%91%D7%99%D7%95%D7%95%D7%9F-%D7%9B%D7%90%D7%9F-%D7%90%D7%A6%D7%9C%D7%A0%D7%95-%D7%9E%D7%96%D7%9E%D7%99%D7%A0%D7%99%D7%9D-%D7%90%D7%AA%D7%9B%D7%9D-%D7%9C%D7%A2%D7%A8%D7%91-%D7%A9%D7%9B%D7%95%D7%9C%D7%95-%D7%A9%D7%9E%D7%97-%D7%98%D7%A2%D7%9E%D7%99%D7%9D-%D7%A7%D7%A6%D7%91-%D7%95%D7%90%D7%95%D7%95%D7%99%D7%A8%D7%94-%D7%A9%D7%97%D7%A8/907321331819149",
+        "https://www.facebook.com/groups/salonikisheli.tipimlemetaylim/posts/1446419610062360",
+        "https://www.facebook.com/100092428083547/videos/%D7%90%D7%A0%D7%97%D7%A0%D7%95-%D7%99%D7%9B%D7%95%D7%9C%D7%99%D7%9D-%D7%9C%D7%A1%D7%A4%D7%A8-%D7%9C%D7%9B%D7%9D-%D7%A9%D7%A2%D7%95%D7%AA-%D7%9E%D7%94-%D7%94%D7%95%D7%9C%D7%9A-%D7%9C%D7%94%D7%99%D7%95%D7%AA-%D7%912810%D7%90%D7%91%D7%9C-%D7%99%D7%A9-%D7%93%D7%91%D7%A8%D7%99%D7%9D-%D7%A9%D7%A4%D7%A9%D7%95%D7%98-%D7%A6%D7%A8%D7%99%D7%9A-%D7%9C%D7%97%D7%95%D7%95%D7%AA%D7%98%D7%91%D7%A8%D7%A0%D7%94/1579966660026891"
       ],
       "instagram.com": [
-        "https://www.instagram.com/p/C81Y6JroApo",
         "https://www.instagram.com/babesa_rebetiko_ensemble",
-        "https://www.instagram.com/greek_nights",
-        "https://www.instagram.com/reel/DbGcw9eOi_v",
+        "https://www.instagram.com/p/DbuwSI3FuSO",
+        "https://www.instagram.com/p/C5Dknwgoy0T?hl=am-et",
+        "https://www.instagram.com/reel/Dg8MgLnOso-",
         "https://www.instagram.com/popular/%D7%98%D7%91%D7%A8%D7%A0%D7%94"
       ]
     }
   },
   "stale": {
     "named_event": [
-      "il-gr-evt-2026-12-17-trio-athina",
-      "il-gr-evt-2026-12-17-glykeria-yoav",
       "il-gr-evt-2026-12-18-amir-schreiber",
       "il-gr-evt-2026-12-21-amir-schreiber",
       "il-gr-evt-2027-01-07-trio-athina"
@@ -52,10 +50,9 @@
     "venue_open_status": []
   },
   "warnings": [
-    "il-live-tav-003: skipped; no dated branch citation.",
-    "מאיה סול: skipped; fewer than two corroborating citations.",
-    "לפטריס דליס: skipped; fewer than two corroborating citations.",
+    "יניב הראל: skipped; fewer than two corroborating citations.",
     "איציק גבאי: skipped; fewer than two corroborating citations.",
+    "לפטריס דליס: skipped; fewer than two corroborating citations.",
     "בועז טביב: skipped; fewer than two corroborating citations."
   ]
 }
