@@ -10,23 +10,5 @@
     "id": 17,
     "date": "2026-12-17",
     "label": "updateChanged"
-  },
-  {
-    "section": "all",
-    "id": 22,
-    "date": "2026-12-16",
-    "label": "updateChanged"
-  },
-  {
-    "section": "tavernas",
-    "id": 60,
-    "date": "2026-12-16",
-    "label": "updateChanged"
-  },
-  {
-    "section": "tavernas",
-    "id": 59,
-    "date": "2026-12-16",
-    "label": "updateChanged"
   }
 ]
