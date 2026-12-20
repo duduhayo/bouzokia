@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-20",
   "model": "openrouter/free",
   "sources": [
     "https://outnow.gr/athina/mezedopoleia/",
@@ -10,43 +10,45 @@
   "changedIds": [],
   "addedIds": [],
   "warnings": [
-    "No new taverna proposals found in Athens or Thessaloniki matching the criteria for upcoming live shows or recurring programs. Existing listings remain unchanged.",
-    "The Facebook post for 'Μεζεδοπωλείο \"Το όνειρο\"' mentions live music but does not specify if it qualifies as a 'Live Taverna' under the defined rules (e.g., singers or musicians on site). Verification of performer details is required.",
-    "The 'Ίκαρος Ποντίκαρος – the Musical' event at Underdog Entertainment is a theatrical production, not a taverna or live music venue, and should not be included in the taverna feed.",
-    "The 'Φεστιβάλ Καφενείο' event is a music festival in May 2026, outside the 2026-27 season, and does not qualify as an upcoming live show.",
-    "The proposed area 'Peristeri' is not confirmed by any evidence; the venue's posts do not state a city or area, and the only Peristeri references belong to a different venue, ΜΠΟΕΜ. The proposed recurring days ['Sun', 'Fri'] are not confirmed as a weekly schedule; the evidence shows isolated past events on 2026-12-06 (Sun) and 2026-11-27 (Fri). The proposed price 'Not published' is not confirmed; no evidence states the price.",
-    "Μεζεδοπωλείο \"Το όνειρο\": proposal not corroborated; left unchanged.",
+    "The Thessaloniki Concert Hall (Μέγαρο Μουσικής Θεσσαλονίκης) is a concert venue, not a traditional taverna, but is included as it hosts live music performances with artists as specified in the source.",
+    "Ayla Restau-Bar: not researched; daily search limit reached.",
+    "Ταβέρνα ''Καρνάγιο μετά μουσικής'': not researched; daily search limit reached.",
+    "id 0: The proposed recurring Fri/Sat/Sun schedule is not supported; evidence only confirms a single 'Swinging Christmas' event with Glenn Miller Orchestra in the December 2026 holiday program, without a specific date or recurring days.",
+    "id 1: The proposed artists 'Yiorgos Panagiotou (guitar), Yiannis (guitar), Yiannis (guitar)' are not consistently confirmed; evidence shows varying performers (e.g., Γιώργος Παναγιωτου with Παναγιώτης, ΑΠΟΣΤΟΛΟΣ ΤΣΙΚΑΡΙΑΣ with ΓΙΩΡΓΟΣ ΤΖΙΝΛΗΣ, ΓΙΩΡΓΟ ΤΣΙΚΑΡΙΑ with ΑΠΟΣΤΟΛΟ ΤΣΙΚΑΡΙΑ) on different dates.",
+    "id 1: The proposed recurring Fri/Sat/Sun schedule is not supported; evidence lists isolated dates (6 Dec, 22 Nov, 27 Nov, 8 Nov) without a weekly pattern.",
+    "id 1: Only one independent site (Facebook) identifies the venue and performers; the Instagram evidence is for a different venue (@oinosxoleio), and TripAdvisor does not confirm live performers or dates.",
+    "Μέγαρο Μουσικής Θεσσαλονίκης: proposal not corroborated; left unchanged.",
     "Μεζεδοπωλείο \"Το όνειρο\": proposal not corroborated; left unchanged."
   ],
   "research": [
     {
-      "venue": "Μεζεδοπωλείο \"Το όνειρο\"",
-      "checked": "2026-12-17",
+      "venue": "Μέγαρο Μουσικής Θεσσαλονίκης",
+      "checked": "2026-12-20",
       "citations": []
     },
     {
       "venue": "Μεζεδοπωλείο \"Το όνειρο\"",
-      "checked": "2026-12-17",
+      "checked": "2026-12-20",
       "citations": []
     }
   ],
-  "dataSha256": "b727d13b2dedf56d4c2abd121c1ba005d49049a0fbb97f17577267b678f6db0b",
+  "dataSha256": "f1dcfb7eac6820986f4d2e8984d269226d0da0b1b19e3e11ef9de104c8ec447d",
   "socialSearch": {
     "query": "Θεσσαλονίκη μουσικά μεζεδοπωλεία ρεμπετάδικα ζωντανή μουσική πρόγραμμα 2026-12",
     "results": {
       "facebook.com": [
-        "https://www.facebook.com/underdogentertain",
-        "https://www.facebook.com/vitruvianthing",
+        "https://www.facebook.com/MegaroMousikisThessalonikis",
         "https://www.facebook.com/oneirosoufli",
-        "https://www.facebook.com/vedetas",
-        "https://www.facebook.com/MegaroMousikisThessalonikis"
+        "https://www.facebook.com/underdogentertain",
+        "https://www.facebook.com/aylarestaubar",
+        "https://www.facebook.com/Karnagiometamousikis"
       ],
       "instagram.com": [
-        "https://www.instagram.com/p/Dgpb0anAjqq",
-        "https://www.instagram.com/reel/Dg-M8xlI-Lk",
-        "https://www.instagram.com/p/DWQz_hECoGq",
-        "https://www.instagram.com/p/DYUv06Llxya",
-        "https://www.instagram.com/p/Dfh_azVRezo"
+        "https://www.instagram.com/oinosxoleio",
+        "https://www.instagram.com/epomenistasi.koinsep?hl=en",
+        "https://www.instagram.com/mpoemperisteri",
+        "https://www.instagram.com/acropolistravel",
+        "https://www.instagram.com/uchicollegium?hl=en"
       ]
     }
   }
