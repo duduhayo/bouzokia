@@ -1,12 +1,12 @@
 {
   "schema_version": "3.0",
   "dataset": "israel_live_greek_tavernas_and_performers",
-  "generated_at": "2026-12-19T12:06:52+02:00",
+  "generated_at": "2026-12-22T13:42:24+02:00",
   "language": "bilingual-he-en",
   "scope": "Operating Israeli tavernas and Greek live-music venues, with recurring schedules, performer identity when published, and a separate list of dated Greek live events.",
   "important_note": "Many tavernas publish the singer only in a weekly Instagram/Facebook story or booking post. Empty current_names means the venue is active but no dependable current performer name was found. previously_advertised_names must never be shown as the current lineup without a new dated post.",
   "venue_count": 15,
-  "upcoming_event_count": 2,
+  "upcoming_event_count": 1,
   "venues": [
     {
       "id": "il-live-tav-001",
@@ -643,22 +643,6 @@
   ],
   "upcoming_events": [
     {
-      "event_id": "il-gr-evt-2026-12-21-amir-schreiber",
-      "event_name": "Amir Schreiber and the Greek Groove",
-      "date": "2026-12-21",
-      "time": "20:00",
-      "venue": "Music Square",
-      "city": "Jerusalem",
-      "artists": [
-        "Amir Schreiber",
-        "Yuval Meiri",
-        "Nissan Levy"
-      ],
-      "event_type": "Greek and Gypsy live show",
-      "status": "scheduled",
-      "source_url": "https://www.makore.co.il/event/%D7%90%D7%9E%D7%99%D7%A8-%D7%A9%D7%A8%D7%99%D7%99%D7%91%D7%A8-%D7%95%D7%94%D7%92%D7%A8%D7%95%D7%91-%D7%91%D7%99%D7%95%D7%95%D7%A0%D7%99--7caec70d"
-    },
-    {
       "event_id": "il-gr-evt-2027-01-07-trio-athina",
       "event_name": "TRIO ATHINA – Greek-Israeli Taverna",
       "date": "2027-01-07",
@@ -792,6 +776,22 @@
       "event_type": "Greek and Gypsy live show",
       "status": "scheduled",
       "source_url": "https://livejlm.com/events/כיכר-המוזיקה-אמיר-שרייבר-והגרוב-ביווני-2026-12-18-1200"
+    },
+    {
+      "event_id": "il-gr-evt-2026-12-21-amir-schreiber",
+      "event_name": "Amir Schreiber and the Greek Groove",
+      "date": "2026-12-21",
+      "time": "20:00",
+      "venue": "Music Square",
+      "city": "Jerusalem",
+      "artists": [
+        "Amir Schreiber",
+        "Yuval Meiri",
+        "Nissan Levy"
+      ],
+      "event_type": "Greek and Gypsy live show",
+      "status": "scheduled",
+      "source_url": "https://www.makore.co.il/event/%D7%90%D7%9E%D7%99%D7%A8-%D7%A9%D7%A8%D7%99%D7%99%D7%91%D7%A8-%D7%95%D7%94%D7%92%D7%A8%D7%95%D7%91-%D7%91%D7%99%D7%95%D7%95%D7%A0%D7%99--7caec70d"
     }
   ],
   "seed_generated_at": "2026-11-30T16:01:00+02:00"
