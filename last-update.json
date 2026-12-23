@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "model": "openrouter/free",
   "sources": [
     "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
@@ -13,43 +13,39 @@
   "changedIds": [],
   "addedIds": [],
   "warnings": [
-    "Conflicting sources for North Live Stage (id 26) and Empati North Live Stage (id 28) - need direct venue confirmation",
-    "Conflicting sources for Can Can (id 41) and Cabana Live (id 45) - need direct venue confirmation",
-    "Conflicting sources for Vox Athens (id 44) - need direct venue confirmation",
-    "Conflicting sources for YTON (id 22) - need direct venue confirmation",
-    "Conflicting sources for Pyli Axiou (id 30) - need direct venue confirmation",
-    "Conflicting sources for Akanthus Summer Club (id 27) - need direct venue confirmation",
-    "Conflicting sources for Doors Live Art (id 32) - need direct venue confirmation",
-    "Conflicting sources for Cozmo Athens Club (id 33) - need direct venue confirmation",
-    "Conflicting sources for Banana Athens Club (id 34) - need direct venue confirmation",
-    "Conflicting sources for Boutique Night Club (id 35) - need direct venue confirmation",
-    "Conflicting sources for Blast Athens Club (id 36) - need direct venue confirmation",
-    "Conflicting sources for Harlem Athens Club (id 37) - need direct venue confirmation",
-    "Conflicting sources for Simion Live Peiraias (id 39) - need direct venue confirmation",
-    "Conflicting sources for Botox Live Stage (id 40) - need direct venue confirmation",
-    "Conflicting sources for COR Athens (id 43) - need direct venue confirmation",
-    "Conflicting sources for Vox Athens (id 44) - need direct venue confirmation",
-    "Conflicting sources for Cabana Live (id 45) - need direct venue confirmation",
-    "Conflicting sources for Lido Royal (new venue) - need to add to Athens directory",
-    "Conflicting sources for Ktima Thymeli (new venue) - need to add to Athens directory",
-    "Conflicting sources for Acropolis Tavern (new venue) - need to add to Athens directory",
-    "Conflicting sources for Underdog Entertainment GR (new venue) - need to add to Athens directory",
-    "Conflicting sources for Prigipessa (new venue) - need to add to Thessaloniki directory",
-    "Conflicting sources for Megharo Thessalonikis (new venue) - need to add to Thessaloniki directory",
-    "Conflicting sources for Epomeni Stasi (new venue) - need to add to Thessaloniki directory",
-    "Conflicting sources for Karvounotsimpimata (new venue) - need to add to Thessaloniki directory",
-    "Conflicting sources for YSTEROGRAFO NEWS (new venue) - need to add to Athens directory",
-    "Conflicting sources for Musicity (new venue) - need to add to Athens directory",
-    "Conflicting sources for Oinosxoleio (new venue) - need to add to Athens directory",
-    "Conflicting sources for Lidoroyal (new venue) - need to add to Athens directory",
-    "Conflicting sources for Technopolis City of Athens (new venue) - need to add to Athens directory",
-    "Conflicting sources for Athens Music Week (new venue) - need to add to Athens directory",
-    "Conflicting sources for Athens Arena (id 64) - need to verify type and status",
-    "Conflicting sources for VOX Stage (id 66) - need to verify type and status",
-    "No actionable proposals; no independent venue checks were run."
+    "Lido Royal and Ktima Thymeli Christmas dates may conflict with existing Athens venues; verify availability.",
+    "Underdog Entertainment GR event location uncertain; confirm if in Athens or Thessaloniki.",
+    "Acropolis Tavern program details incomplete; verify artist lineup and pricing.",
+    "No confirmation of Athens location for Underdog Entertainment GR event.",
+    "No confirmed changes for 2026-12-23. Evidence reviewed does not support proposed area, artists, or price changes for any venue with two independent dated sources.",
+    "Lido Royal: proposal not corroborated; left unchanged.",
+    "Ktima Thymeli: proposal not corroborated; left unchanged.",
+    "Acropolis Tavern: proposal not corroborated; left unchanged.",
+    "Underdog Entertainment GR: proposal not corroborated; left unchanged."
   ],
-  "research": [],
-  "dataSha256": "19326492c42fe69673dca8475b49c6c55441f43de8d891a3cc0fff1dec5eb55d",
+  "research": [
+    {
+      "venue": "Lido Royal",
+      "checked": "2026-12-23",
+      "citations": []
+    },
+    {
+      "venue": "Ktima Thymeli",
+      "checked": "2026-12-23",
+      "citations": []
+    },
+    {
+      "venue": "Acropolis Tavern",
+      "checked": "2026-12-23",
+      "citations": []
+    },
+    {
+      "venue": "Underdog Entertainment GR",
+      "checked": "2026-12-23",
+      "citations": []
+    }
+  ],
+  "dataSha256": "915d485ab5a2893cc44a441155b8df40a030fdeebeb70df83258fce8e29879dd",
   "socialSearches": [
     {
       "query": "Αθήνα μπουζούκια λαϊκές πίστες ζωντανή μουσική πρόγραμμα 2026-12",
@@ -57,16 +53,16 @@
         "facebook.com": [
           "https://www.facebook.com/lidoroyal",
           "https://www.facebook.com/ktimathymeli",
+          "https://www.facebook.com/thisisathenscityfestival",
           "https://www.facebook.com/athensmusicweek",
-          "https://www.facebook.com/technopoliscityofathens",
-          "https://www.facebook.com/Karvounotsimpimata"
+          "https://www.facebook.com/classicalmusicgr"
         ],
         "instagram.com": [
           "https://www.instagram.com/p/DgKO9wbCsFG",
           "https://www.instagram.com/ytonthemusicshow",
           "https://www.instagram.com/p/DhIYEepCsLK",
-          "https://www.instagram.com/oinosxoleio",
-          "https://www.instagram.com/reel/DU5o-EXE4pE"
+          "https://www.instagram.com/reel/DU5o-EXE4pE",
+          "https://www.instagram.com/oinosxoleio"
         ]
       }
     },
@@ -75,17 +71,17 @@
       "results": {
         "facebook.com": [
           "https://www.facebook.com/lidoroyal",
+          "https://www.facebook.com/aylarestaubar",
           "https://www.facebook.com/ktimathymeli",
           "https://www.facebook.com/acropolistavern",
-          "https://www.facebook.com/underdogentertain",
-          "https://www.facebook.com/TavernaToRema"
+          "https://www.facebook.com/underdogentertain"
         ],
         "instagram.com": [
           "https://www.instagram.com/epomenistasi.koinsep?hl=en",
           "https://www.instagram.com/megarothessalonikis",
           "https://www.instagram.com/acropolistravel",
-          "https://www.instagram.com/p/DbCLXemiG6V",
-          "https://www.instagram.com/reel/DU5o-EXE4pE"
+          "https://www.instagram.com/stou_nikola_",
+          "https://www.instagram.com/p/DbCLXemiG6V"
         ]
       }
     }
