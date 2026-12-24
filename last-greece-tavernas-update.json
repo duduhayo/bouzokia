@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-24",
   "model": "openrouter/free",
   "sources": [
     "https://outnow.gr/athina/mezedopoleia/",
@@ -8,50 +8,53 @@
   ],
   "sourceFailures": [],
   "changedIds": [],
-  "addedIds": [],
+  "addedIds": [
+    67
+  ],
   "warnings": [
-    "Kanella Piraeus (id 62): Venue Facebook post (2026-11-30) lists live music Friday and Saturday from 22:00; Kleise Trapezi guide lists Saturday and Sunday. Sunday status and time remain uncertain.",
-    "Bodega Live (id 63): Classified as 'Live Taverna' in existing data but Kleise Trapezi guide lists it under 'Live σκηνές' with bottle pricing (simple €150, special €200, premium €250), suggesting a rebetiko/live scene hybrid. Consider reviewing classification.",
-    "To Oneiro: Located in Soufli (Evros regional unit), outside the Athens/Thessaloniki/Piraeus coverage area. Included due to explicit live music announcements but may be out of scope.",
-    "Korona Grammata: New addition; verify spelling and exact location (Palamidiou 54, Piraeus).",
-    "Several venues from Kleise Trapezi 'Μουσικά μεζεδοπωλεία με πρόγραμμα 2026-27' table (Anefani, Epi to Laikoteron, Diplochordo Live, Gymnasio Mezedopoleio, Ta Pano Kato, To Kantaraki, Vyronos Politeia, Oinoscholeio, Krasopenies, Ellados Eikones, Korydallios, Mousiki Gonia, O Tentzeris kai to Kapaki, Arodou, I Klimataria, Etsi Apla, Diogenis Studio, Arodou) are not in existing data. They require individual verification before addition.",
-    "THEAMA and Ammos Live appear in Kleise Trapezi bouzoukia feed; per instructions, do not duplicate in taverna feed.",
-    "Watchlist venues (Geros tou Moria, Lyra, Kotili, Stou Korre, Nissos, Old Ithaki, Pame Psiri, Bricktris, Aristotel, Corona Grammata, To Kapilio, Agioneri Peristeri/Panormou) need verification; some may correspond to venues already listed (e.g., Korona Grammata = Corona Grammata, Agioneri = Agioneri Mezedotechneio).",
-    "To Oneiro: not researched; daily search limit reached.",
-    "Stou Thoma: No dated public Facebook or Instagram post from the venue, artist, or promoter was found to confirm an upcoming show date or active recurring schedule; only a general venue description from events.musicofourdesire.com was provided.",
-    "Korona Grammata: The proposed artists and days are supported by dated Facebook posts from the venue, but no second independent site identifies the same venue, performers, and schedule together; TripAdvisor confirms the venue and live music in Piraeus but not the specific lineup or recurring days.",
-    "Stou Thoma: proposal not corroborated; left unchanged.",
-    "Korona Grammata: proposal not corroborated; left unchanged."
+    "Item 0: The venue's area (Peristeri) and city (Athens) are supported by the venue's own Facebook posts, but no independent second site confirms the same venue, live performers, and upcoming show date or active recurring schedule. The proposed artists (Eleftheria Georgiou, Marina Azar, Thodoris Doulis) are not found in the evidence. The proposed days (Sat) are not confirmed as a recurring schedule; the evidence mentions specific dates (e.g., Sunday 13 December, Christmas Eve/Day, New Year's Eve) and live music, but not a weekly Saturday schedule. The type 'Live Taverna' is not explicitly confirmed; the venue describes itself as 'Μεζεδοπωλείο' (meze restaurant).",
+    "Item 1: The proposed days are ['Fri', 'Sat'], but the evidence confirms a recurring schedule of Friday, Saturday, and Sunday. The proposed area 'Piraeus' is confirmed by the venue's address and posts. The artists are not part of the proposed changes, so no translation is needed. The type 'Live Taverna' is not explicitly confirmed; the venue describes itself as 'Μουσικό Μεζεδοπωλείο' (music meze restaurant).",
+    "Μουριά: proposal not corroborated; left unchanged.",
+    "Κορώνα Γράμματα Μουσικό Μεζεδοπωλείο: incomplete Hebrew/Greek translations for area; using source text."
   ],
   "research": [
     {
-      "venue": "Stou Thoma",
-      "checked": "2026-12-22",
+      "venue": "Μουριά",
+      "checked": "2026-12-24",
       "citations": []
     },
     {
-      "venue": "Korona Grammata",
-      "checked": "2026-12-22",
-      "citations": []
+      "venue": "Κορώνα Γράμματα Μουσικό Μεζεδοπωλείο",
+      "checked": "2026-12-24",
+      "citations": [
+        {
+          "url": "https://www.instagram.com/koronagrammata_official",
+          "quote": "Κάθε Παρασκευή, Σάββατο & Κυριακή, το ΚΟΡΩΝΑ ΓΡΑΜΜΑΤΑ δίνει τον ρυθμό της διασκέδασης στον Πειραιά!"
+        },
+        {
+          "url": "https://www.facebook.com/koronagrammataofficial?locale=el_GR",
+          "quote": "Posted: 2026-12-03T20:36:23+00:00"
+        }
+      ]
     }
   ],
-  "dataSha256": "e191a95f7e0b24f333106721b1c0c3fe2bb5db7d07ebd7a72fd2837a110aea41",
+  "dataSha256": "4b20648f5a572f55a4d96cfc3bd09b0a8dcc8a86497c577d202e8178e76da376",
   "socialSearch": {
-    "query": "Πειραιάς μουσικά μεζεδοπωλεία ρεμπετάδικα ζωντανή μουσική πρόγραμμα 2026-12",
+    "query": "Αθήνα μουσικά μεζεδοπωλεία ρεμπετάδικα ζωντανή μουσική πρόγραμμα 2026-12",
     "results": {
       "facebook.com": [
-        "https://www.facebook.com/p/%CE%9A%CE%BF%CF%81%CF%8E%CE%BD%CE%B1-%CE%93%CF%81%CE%AC%CE%BC%CE%BC%CE%B1%CF%84%CE%B1-%CE%9C%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CF%8C-%CE%9C%CE%B5%CE%B6%CE%B5%CE%B4%CE%BF%CF%80%CF%89%CE%BB%CE%B5%CE%AF%CE%BF-61588421379558",
+        "https://www.facebook.com/diplohordo.laikoteron",
         "https://www.facebook.com/oneirosoufli",
-        "https://www.facebook.com/dimotikipinakothikipeiraia",
-        "https://www.facebook.com/kanella.piraeus",
-        "https://www.facebook.com/aeliospetra"
+        "https://www.facebook.com/cafeouzerimouria",
+        "https://www.facebook.com/people/Athenaeum-Conservatoire-%CE%91%CE%B8%CE%AE%CE%BD%CE%B1%CE%B9%CE%BF%CE%BD-%CE%A9%CE%B4%CE%B5%CE%AF%CE%BF/61565576935497",
+        "https://www.facebook.com/groups/1458832180882563"
       ],
       "instagram.com": [
-        "https://www.instagram.com/p/DUi-aHjDLkn",
-        "https://www.instagram.com/p/DgeivVOjAvs",
         "https://www.instagram.com/oinosxoleio",
-        "https://www.instagram.com/piraeus_municipal_art_gallery?hl=en",
-        "https://www.instagram.com/acropolistavern"
+        "https://www.instagram.com/p/DgKO9wbCsFG",
+        "https://www.instagram.com/ytonthemusicshow",
+        "https://www.instagram.com/reel/DfKASwXNhOJ",
+        "https://www.instagram.com/reel/DZ-EdSuEqWT"
       ]
     }
   }

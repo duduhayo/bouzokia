@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-24",
   "venues": [
     {
       "id": 55,
@@ -166,6 +166,26 @@
       "image": "",
       "price": "Not published",
       "id": 63
+    },
+    {
+      "city": "Athens",
+      "sourceUrl": "https://www.instagram.com/koronagrammata_official",
+      "confidence": "",
+      "price": "",
+      "artists": "",
+      "days": [
+        "Fri",
+        "Sat"
+      ],
+      "venue": "Κορώνα Γράμματα Μουσικό Μεζεδοπωλείο",
+      "note": "",
+      "status": "Open",
+      "image": "",
+      "sourceName": "instagram.com",
+      "area": "Piraeus",
+      "checked": "2026-12-24",
+      "type": "Live Taverna",
+      "id": 67
     }
   ]
 }
