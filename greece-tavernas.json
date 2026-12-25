@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "venues": [
     {
       "id": 55,
@@ -186,6 +186,27 @@
       "checked": "2026-12-24",
       "type": "Live Taverna",
       "id": 67
+    },
+    {
+      "days": [
+        "Fri",
+        "Sat",
+        "Sun"
+      ],
+      "sourceName": "facebook.com",
+      "venue": "Μεζεδοπωλείο \"Το όνειρο\"",
+      "artists": "Γιώργος Παναγιωτου, Αποστόλος Τσικαρίας, Γιώργος Τζινλής",
+      "sourceUrl": "https://www.facebook.com/oneirosoufli",
+      "checked": "2026-12-25",
+      "city": "Athens",
+      "image": "",
+      "confidence": "",
+      "note": "",
+      "price": "Not published",
+      "area": "Piraeus",
+      "type": "Live Taverna",
+      "status": "Open",
+      "id": 69
     }
   ]
 }

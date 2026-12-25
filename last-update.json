@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-25",
   "model": "openrouter/free",
   "sources": [
     "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
@@ -13,56 +13,31 @@
   "changedIds": [],
   "addedIds": [],
   "warnings": [
-    "Lido Royal and Ktima Thymeli Christmas dates may conflict with existing Athens venues; verify availability.",
-    "Underdog Entertainment GR event location uncertain; confirm if in Athens or Thessaloniki.",
-    "Acropolis Tavern program details incomplete; verify artist lineup and pricing.",
-    "No confirmation of Athens location for Underdog Entertainment GR event.",
-    "No confirmed changes for 2026-12-23. Evidence reviewed does not support proposed area, artists, or price changes for any venue with two independent dated sources.",
-    "Lido Royal: proposal not corroborated; left unchanged.",
-    "Ktima Thymeli: proposal not corroborated; left unchanged.",
-    "Acropolis Tavern: proposal not corroborated; left unchanged.",
-    "Underdog Entertainment GR: proposal not corroborated; left unchanged."
+    "Conflicting sources for VOX Athens: OutNow labels it 'Expected' while Kleise Trapezi has event entries. Call before relying on schedule.",
+    "Conflicting sources for Empati North Live Stage: OutNow places it in closed list, but detailed guides describe a current programme. Call before travel.",
+    "Conflicting sources for COR Athens: OutNow labels programme 'Expected' rather than open; listing preserved with status 'Expected'.",
+    "Conflicting sources for Can Can: OutNow lists closed, but events.musicofourdesire.com shows Open with upcoming dates. Requires human review.",
+    "No actionable proposals; no independent venue checks were run."
   ],
-  "research": [
-    {
-      "venue": "Lido Royal",
-      "checked": "2026-12-23",
-      "citations": []
-    },
-    {
-      "venue": "Ktima Thymeli",
-      "checked": "2026-12-23",
-      "citations": []
-    },
-    {
-      "venue": "Acropolis Tavern",
-      "checked": "2026-12-23",
-      "citations": []
-    },
-    {
-      "venue": "Underdog Entertainment GR",
-      "checked": "2026-12-23",
-      "citations": []
-    }
-  ],
-  "dataSha256": "915d485ab5a2893cc44a441155b8df40a030fdeebeb70df83258fce8e29879dd",
+  "research": [],
+  "dataSha256": "4b871567651f06f836f367a721f5207af2447e76febe6f8ad46d277218d7616c",
   "socialSearches": [
     {
       "query": "Αθήνα μπουζούκια λαϊκές πίστες ζωντανή μουσική πρόγραμμα 2026-12",
       "results": {
         "facebook.com": [
           "https://www.facebook.com/lidoroyal",
-          "https://www.facebook.com/ktimathymeli",
           "https://www.facebook.com/thisisathenscityfestival",
           "https://www.facebook.com/athensmusicweek",
+          "https://www.facebook.com/reminorevolos",
           "https://www.facebook.com/classicalmusicgr"
         ],
         "instagram.com": [
           "https://www.instagram.com/p/DgKO9wbCsFG",
           "https://www.instagram.com/ytonthemusicshow",
-          "https://www.instagram.com/p/DhIYEepCsLK",
           "https://www.instagram.com/reel/DU5o-EXE4pE",
-          "https://www.instagram.com/oinosxoleio"
+          "https://www.instagram.com/oinosxoleio",
+          "https://www.instagram.com/reel/DXuAXSsEWps"
         ]
       }
     },
@@ -72,8 +47,8 @@
         "facebook.com": [
           "https://www.facebook.com/lidoroyal",
           "https://www.facebook.com/aylarestaubar",
-          "https://www.facebook.com/ktimathymeli",
           "https://www.facebook.com/acropolistavern",
+          "https://www.facebook.com/culturemunicipalitythessaloniki",
           "https://www.facebook.com/underdogentertain"
         ],
         "instagram.com": [
