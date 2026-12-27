@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "model": "openrouter/free",
   "sources": [
     "https://outnow.gr/athina/mezedopoleia/",
@@ -10,44 +10,42 @@
   "changedIds": [],
   "addedIds": [],
   "warnings": [
-    "Existing id 69 (Το όνειρο) duplicates the same venue and source as a proposed addition; the existing record was patched with days only and no new entry was created.",
-    "Existing id 67 (Κορώνα Γράμματα Μουσικό Μεζεδοπωλείο) has empty artists, price, note, and confidence; Instagram reel dated 2026-10-31 confirms weekend live music but no specific artists or schedule, so it remains unchanged.",
-    "Watchlist leads Geros tou Moria, Stou Thoma, Lyra, Kotili, Stou Korre, Nissos, Old Ithaki, Pame Psiri, Bricktris, Aristotel, Korona Gramata, To Kapilio, and Agioneri Peristeri are not supported by dated announcements in SOURCE_TEXT beyond existing records; no changes proposed.",
-    "THEAMA and Ammos Live appear in the bouzoukia feed and are not duplicated here.",
-    "SOURCE_TEXT includes Thessaloniki venues (Ayla Restau-Bar, Epomeni Stasi) but these are outside the Athens/Piraeus/Thessaloniki taverna scope or lack taverna-specific confirmation; no Thessaloniki additions proposed.",
-    "Item 0: venue mismatch — evidence identifies ΜΠΟΕΜ Μουσικό μεζεδοπωλείο at Πελασγίας 7, Περιστέρι, not Μεζεδοπωλείο η Μουριά at Εγνατίας 42, Περιστέρι; no independent sources confirm the proposed venue, artists, or date. Item 1: venue mismatch — evidence identifies Κορώνα Γράμματα Μουσικό Μεζεδοπωλείο at Παλαμηδίου 54, Πειραιάς, not Μεζεδοπωλείο \"Το όνειρο\"; no independent sources confirm the proposed venue, artists, or date.",
-    "Μεζεδοπωλείο η Μουριά: proposal not corroborated; left unchanged.",
+    "Duplicate entries detected: 'Διπλοχορδο Live' and 'Μεζεδοπωλείο \"Το όνειρο\"' appear in multiple sources with overlapping details; verify exact schedule and artist lineups to avoid redundancy.",
+    "Unconfirmed days for 'Ποντίκι Κυψέλη' and 'Το κανταράκι' mentioned in source text; no specific days provided in source, so status remains 'Open' with 'TBA' for days until confirmed.",
+    "Price details for 'Διπλοχορδο Live' and 'Μεζεδοπωλείο \"Το όνειρο\"' not published in source; marked as 'Not published' pending verification.",
+    "No confirmed events found for 2026-12-27. The research data contains venue listings and general schedules but no specific upcoming performance dates for the target date. Facebook posts from Διπλοχορδο Live and Μεζεδοπωλείο \"Το όνειρο\" show recurring weekly schedules and past events, but no reservation or show announcements matching 2026-12-27. Instagram post from MPOEM references Christmas 2026 programming but does not confirm a specific date for 2026-12-27. No two independent sources identify the same venue, performers, and date for the target date.",
+    "Διπλοχορδο Live: proposal not corroborated; left unchanged.",
     "Μεζεδοπωλείο \"Το όνειρο\": proposal not corroborated; left unchanged."
   ],
   "research": [
     {
-      "venue": "Μεζεδοπωλείο η Μουριά",
-      "checked": "2026-12-26",
+      "venue": "Διπλοχορδο Live",
+      "checked": "2026-12-27",
       "citations": []
     },
     {
       "venue": "Μεζεδοπωλείο \"Το όνειρο\"",
-      "checked": "2026-12-26",
+      "checked": "2026-12-27",
       "citations": []
     }
   ],
-  "dataSha256": "3dec2a2a7ef32f1e189bdf5ed9f5f842bbda9beb84835368ef625af5c3a303d2",
+  "dataSha256": "a4f091a886aadc1c55b25260efacf35ab4c46d552f29476b756b2326b0a7cb5a",
   "socialSearch": {
-    "query": "Θεσσαλονίκη μουσικά μεζεδοπωλεία ρεμπετάδικα ζωντανή μουσική πρόγραμμα 2026-12",
+    "query": "Αθήνα μουσικά μεζεδοπωλεία ρεμπετάδικα ζωντανή μουσική πρόγραμμα 2026-12",
     "results": {
       "facebook.com": [
-        "https://www.facebook.com/MegaroMousikisThessalonikis",
+        "https://www.facebook.com/diplohordo.laikoteron",
         "https://www.facebook.com/oneirosoufli",
-        "https://www.facebook.com/underdogentertain",
-        "https://www.facebook.com/cafeouzerimouria",
-        "https://www.facebook.com/aylarestaubar"
+        "https://www.facebook.com/pmu.gr",
+        "https://www.facebook.com/classicalmusicgr",
+        "https://www.facebook.com/groups/1458832180882563"
       ],
       "instagram.com": [
-        "https://www.instagram.com/epomenistasi.koinsep?hl=en",
-        "https://www.instagram.com/reel/DfKASwXNhOJ",
-        "https://www.instagram.com/acropolistravel",
-        "https://www.instagram.com/megarothessalonikis",
-        "https://www.instagram.com/oinosxoleio"
+        "https://www.instagram.com/oinosxoleio",
+        "https://www.instagram.com/p/DgKO9wbCsFG",
+        "https://www.instagram.com/ytonthemusicshow",
+        "https://www.instagram.com/p/DhIYEepCsLK",
+        "https://www.instagram.com/reel/DZ-EdSuEqWT"
       ]
     }
   }

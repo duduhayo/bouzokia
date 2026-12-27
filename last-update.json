@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-27",
   "model": "openrouter/free",
   "sources": [
     "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
@@ -13,31 +13,37 @@
   "changedIds": [],
   "addedIds": [],
   "warnings": [
-    "Conflicting sources for VOX Athens: OutNow labels it 'Expected' while Kleise Trapezi has event entries. Call before relying on schedule.",
-    "Conflicting sources for Empati North Live Stage: OutNow places it in closed list, but detailed guides describe a current programme. Call before travel.",
-    "Conflicting sources for COR Athens: OutNow labels programme 'Expected' rather than open; listing preserved with status 'Expected'.",
-    "Conflicting sources for Can Can: OutNow lists closed, but events.musicofourdesire.com shows Open with upcoming dates. Requires human review.",
+    "Conflicting information about Hotel 130: existing data lists it as 'Hotel Music Hall' (id 8) in Pireos, but user leads mention 'Hotel 130' without confirming it's the same venue. Verify if they are identical before proposing changes.",
+    "Unverified status of 'North Live Stage' (id 26) and 'Akanthus Summer Club' (id 27) in Athens - existing data marks them as 'Needs confirmation' while user leads list them as potential new venues. Confirm current status before adding.",
+    "Potential duplicate or alias issue with 'Athinon Arena' in user leads - existing data lists 'Kentro Athinon' (id 23) in Pireos, but user notes may conflate 'Athinon Arena' with 'Kentro Athinon'. Verify venue identity.",
+    "Unconfirmed status of 'Doors' (user lead) and 'Doors Live Art' (id 32) in Athens - existing data shows 'Doors' as 'Needs confirmation' while 'Doors Live Art' has recent Facebook activity. Verify if they are the same venue or distinct.",
+    "Unclear status of 'Cox' (user lead) in Athens clubs - no matching venue in existing data. Check if this is a misspelling of another venue or a new entry.",
+    "Unconfirmed operating days for 'Pyli Axiou Thessaloniki' (id 30) - existing data marks it as 'Changed' but user leads list it as a club. Verify current schedule and status.",
+    "Potential conflict in 'YTON' (id 22) and 'YTON the music show' (source text) - existing data lists YTON as opening December 5, 2026, while source text mentions festive schedule including December 24-27, 2026. Confirm if these refer to the same venue and program.",
+    "Unclear status of 'Lido' (user lead) in Thessaloniki - existing data lists 'Lido Live Thessaloniki' (id 54) in Ladadika, but user lead may refer to a different venue or require confirmation of current operation.",
+    "Unverified information about 'Hotel 130' in user leads - existing data lists 'Hotel Music Hall' (id 8) as open in Pireos, but user note suggests possible confusion with 'Hotel Music Hall'. Confirm exact venue identity.",
+    "Potential mismatch between 'Athinon Arena' (user lead) and 'Kentro Athinon' (id 23) - existing data shows Centro Athinon in Pireos, but user lead may imply a different venue in Athens.",
     "No actionable proposals; no independent venue checks were run."
   ],
   "research": [],
-  "dataSha256": "4b871567651f06f836f367a721f5207af2447e76febe6f8ad46d277218d7616c",
+  "dataSha256": "42f1bc3e3f5dd1915038bca6ab672177cd8ef62e389031e889a913764fd0031d",
   "socialSearches": [
     {
       "query": "Αθήνα μπουζούκια λαϊκές πίστες ζωντανή μουσική πρόγραμμα 2026-12",
       "results": {
         "facebook.com": [
           "https://www.facebook.com/lidoroyal",
-          "https://www.facebook.com/thisisathenscityfestival",
           "https://www.facebook.com/athensmusicweek",
           "https://www.facebook.com/reminorevolos",
-          "https://www.facebook.com/classicalmusicgr"
+          "https://www.facebook.com/pmu.gr",
+          "https://www.facebook.com/technopoliscityofathens"
         ],
         "instagram.com": [
           "https://www.instagram.com/p/DgKO9wbCsFG",
           "https://www.instagram.com/ytonthemusicshow",
+          "https://www.instagram.com/p/DhIYEepCsLK",
           "https://www.instagram.com/reel/DU5o-EXE4pE",
-          "https://www.instagram.com/oinosxoleio",
-          "https://www.instagram.com/reel/DXuAXSsEWps"
+          "https://www.instagram.com/oinosxoleio"
         ]
       }
     },
@@ -46,16 +52,16 @@
       "results": {
         "facebook.com": [
           "https://www.facebook.com/lidoroyal",
-          "https://www.facebook.com/aylarestaubar",
+          "https://www.facebook.com/OlaKala.news",
           "https://www.facebook.com/acropolistavern",
           "https://www.facebook.com/culturemunicipalitythessaloniki",
           "https://www.facebook.com/underdogentertain"
         ],
         "instagram.com": [
+          "https://www.instagram.com/popular/bouzoukia-thessaloniki",
           "https://www.instagram.com/epomenistasi.koinsep?hl=en",
           "https://www.instagram.com/megarothessalonikis",
           "https://www.instagram.com/acropolistravel",
-          "https://www.instagram.com/stou_nikola_",
           "https://www.instagram.com/p/DbCLXemiG6V"
         ]
       }
