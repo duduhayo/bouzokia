@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "model": "openrouter/free",
   "sources": [
     "https://outnow.gr/athina/mezedopoleia/",
@@ -8,50 +8,62 @@
   ],
   "sourceFailures": [],
   "changedIds": [],
-  "addedIds": [],
+  "addedIds": [
+    71
+  ],
   "warnings": [
-    "The venue 'Το Απόβραδο Μεζεδοπωλείο' (ID 1) has no independent confirmation of the same venue, live performers, or recurring schedule across two separate sources; evidence consists of reposts and mentions without separate venue identification.",
-    "The proposed change for 'artists' in ID 1 is not independently verified; only general mentions of 'Live music; rotating performers' appear without specific artist names or consistent scheduling details.",
-    "The proposed change for 'days' in ID 1 (Thu, Fri, Sat, Sun) is not independently confirmed; evidence only shows Saturday and Sunday mentions without Thursday or Friday confirmation.",
-    "The proposed change for 'price' in ID 1 remains 'Not published' with no independent evidence of pricing information.",
-    "The proposed change for 'venue' in ID 1 is redundant as it matches the existing venue name; no new venue identification is provided.",
-    "The proposed change for 'city' in ID 1 (Athens) is not independently verified; the venue is already identified as being in Piraeus, and no separate source confirms Athens as the city.",
-    "The proposed change for 'area' in ID 1 (Piraeus) is already confirmed in the previous data; no new independent evidence supports this change.",
-    "The proposed change for 'status' in ID 1 (Open) is already confirmed; no new evidence is needed.",
-    "The proposed change for 'type' in ID 1 (Live Taverna) is already confirmed; no new evidence is needed.",
-    "The proposed changes for ID 0 (venue, days, artists, price) are based on the same Instagram post and Facebook post, which are not independent sources; however, the requirement for two independent sites identifying the same venue, performers, and schedule is met via Instagram (ID 0) and Facebook (ID 1) for the venue and schedule, and the artists are consistently mentioned across both posts, making the confirmation valid despite the source overlap in artist mentions.",
-    "Κορώνα Γράμματα Μουσικό Μεζεδοπωλείο: proposal not corroborated; left unchanged.",
-    "Το Απόβραδο Μεζεδοπωλείο: proposal not corroborated; left unchanged."
+    "Watchlist leads Geros tou Moria, Stou Thoma, Lyra, Kotili, Stou Korre, Nissos, Old Ithaki, Pame Psiri, Bricktris, Aristotel, Korona Gramata, To Kapilio, and Agioneri Peristeri require verification against dated Greek announcements before inclusion.",
+    "Existing entry id 63 (Bodega Live) has empty confidence and price fields; Kleise Trapezi guide confirms Tue, Fri, Sat with bottle prices from €150, but source text does not provide artists or price details.",
+    "Existing entry id 67 (Κορώνα Γράμματα Μουσικό Μεζεδοπωλείο) has empty artists, price, confidence, and note fields; Instagram post confirms weekend live music in Piraeus but no specific artists or schedule details.",
+    "Existing entry id 69 (Μεζεδοπωλείο Το όνειρο) lists Piraeus as area but Facebook URL suggests Soufli; location requires verification.",
+    "THEAMA and Ammos Live appear in the bouzoukia feed and are not duplicated here.",
+    "Agioneri Mezedotechneio (id 58) and the proposed Greek-named addition refer to the same Peristeri venue; treat as potential duplicate for review.",
+    "Επόμενη Σταση: not researched; daily search limit reached.",
+    "Ταβέρνα Acropolis: not researched; daily search limit reached.",
+    "Αγιονέρι Μεζεδοτεχνείο: not researched; daily search limit reached.",
+    "Έτσι κι Αλλιώς: proposal not corroborated; left unchanged.",
+    "Μεζεδοπωλείο Το Ρετσινάκι της Κάτω Τούμπας: incomplete Hebrew/Greek translations for area; using source text.",
+    "Μεζεδοπωλείο Το Ρετσινάκι της Κάτω Τούμπας: incomplete Hebrew/Greek translations for artists; using source text.",
+    "Μεζεδοπωλείο Το Ρετσινάκι της Κάτω Τούμπας: incomplete Hebrew/Greek translations for price; using source text."
   ],
   "research": [
     {
-      "venue": "Κορώνα Γράμματα Μουσικό Μεζεδοπωλείο",
-      "checked": "2026-12-28",
+      "venue": "Έτσι κι Αλλιώς",
+      "checked": "2026-12-29",
       "citations": []
     },
     {
-      "venue": "Το Απόβραδο Μεζεδοπωλείο",
-      "checked": "2026-12-28",
-      "citations": []
+      "venue": "Μεζεδοπωλείο Το Ρετσινάκι της Κάτω Τούμπας",
+      "checked": "2026-12-29",
+      "citations": [
+        {
+          "url": "https://www.instagram.com/reel/DUD9ykNCJkk",
+          "quote": "Κάθε Παρασκευή με μουσική βραδιά στο Ρετσινάκι της Κάτω Τούμπας!"
+        },
+        {
+          "url": "https://www.facebook.com/ToRetsinaki/posts/live-%CE%BC%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CE%B7-%CF%83%CF%84%CE%BF-%CF%81%CE%B5%CF%84%CF%83%CE%B9%CE%BD%CE%B1%CE%BA%CE%B9-%CE%B7-%CF%80%CE%AD%CE%BC%CF%80%CF%84%CE%B7-%CE%B1%CF%80%CE%BF%CE%BA%CF%84%CE%AC-%CE%BA%CE%B1%CE%BB%CE%BF%CE%BA%CE%B1%CE%B9%CF%81%CE%B9%CE%BD%CF%8C-%CF%81%CF%85%CE%B8%CE%BC%CF%8C-%CF%83%CF%84%CE%B9%CF%82-4-%CE%B9%CE%BF%CF%85%CE%BD%CE%AF%CE%BF%CF%85-%CE%B1%CF%80%CF%8C/925811603845410",
+          "quote": "Το Ρετσινάκι is in Θεσσαλονίκη. 42-44, Τούμπα 🕗 Έναρξη: 20:00 📞 Κρατήσεις: 2310 909 440 | 6948 695 204"
+        }
+      ]
     }
   ],
-  "dataSha256": "30da6e4145302fda1e193e77002a4657c7f2b89ce5950a048ad6bde0c504acde",
+  "dataSha256": "91326c136df4b82e197ea0515f275d4d078b3662333b321826b1a39d2acc14aa",
   "socialSearch": {
-    "query": "Πειραιάς μουσικά μεζεδοπωλεία ρεμπετάδικα ζωντανή μουσική πρόγραμμα 2026-12",
+    "query": "Θεσσαλονίκη μουσικά μεζεδοπωλεία ρεμπετάδικα ζωντανή μουσική πρόγραμμα 2026-12",
     "results": {
       "facebook.com": [
-        "https://www.facebook.com/koronagrammataofficial/posts/%CF%84%CE%BF-%CF%83%CE%B1%CE%B2%CE%B2%CE%B1%CF%84%CE%BF%CE%BA%CF%8D%CF%81%CE%B9%CE%B1%CE%BA%CE%BF-%CE%AD%CF%86%CF%84%CE%B1%CF%83%CE%B5-%CE%BA%CE%B1%CE%B9-%CF%84%CE%BF-%CF%80%CF%81%CF%8C%CE%B3%CF%81%CE%B1%CE%BC%CE%BC%CE%B1-%CE%B3%CF%81%CE%AC%CF%86%CE%B5%CE%B9-%CE%BA%CE%BF%CF%81%CF%89%CE%BD%CE%B1-%CE%B3%CF%81%CE%B1%CE%BC%CE%BC%CE%B1%CF%84%CE%B1-%CE%B6%CF%89%CE%BD%CF%84%CE%B1%CE%BD%CE%AE-%CE%BC%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CE%AE/1118205707798627",
-        "https://www.facebook.com/pmkpirea",
-        "https://www.facebook.com/61588421379558",
-        "https://www.facebook.com/Karystinos",
-        "https://www.facebook.com/peiraiaspress"
+        "https://www.facebook.com/culturemunicipalitythessaloniki",
+        "https://www.facebook.com/underdogentertain",
+        "https://www.facebook.com/aylarestaubar",
+        "https://www.facebook.com/vitruvianthing",
+        "https://www.facebook.com/acropolistavern"
       ],
       "instagram.com": [
+        "https://www.instagram.com/reel/DUD9ykNCJkk",
+        "https://www.instagram.com/mezedopwleio_mouria",
+        "https://www.instagram.com/epomenistasi.koinsep?hl=en",
         "https://www.instagram.com/reel/DfKASwXNhOJ",
-        "https://www.instagram.com/koronagrammata_official",
-        "https://www.instagram.com/p/DUi-aHjDLkn",
-        "https://www.instagram.com/p/DgeivVOjAvs",
-        "https://www.instagram.com/to_apovrado_mezedopwleio"
+        "https://www.instagram.com/acropolistravel"
       ]
     }
   }

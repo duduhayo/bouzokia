@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "venues": [
     {
       "id": 55,
@@ -207,6 +207,25 @@
       "type": "Live Taverna",
       "status": "Open",
       "id": 69
+    },
+    {
+      "days": [
+        "Fri"
+      ],
+      "confidence": "",
+      "note": "",
+      "venue": "Μεζεδοπωλείο Το Ρετσινάκι της Κάτω Τούμπας",
+      "type": "Live Taverna",
+      "sourceName": "instagram.com",
+      "artists": "Live music",
+      "price": "Not published",
+      "status": "Open",
+      "sourceUrl": "https://www.instagram.com/reel/DUD9ykNCJkk",
+      "checked": "2026-12-29",
+      "city": "Thessaloniki",
+      "area": "Κάτω Τούμπα",
+      "image": "",
+      "id": 71
     }
   ]
 }
