@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-30",
   "model": "openrouter/free",
   "sources": [
     "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
@@ -10,40 +10,106 @@
     "https://kleisetrapezi.gr/en/poli/thessaloniki/bouzoukia/"
   ],
   "sourceFailures": [],
-  "changedIds": [],
+  "changedIds": [
+    28
+  ],
   "addedIds": [],
   "warnings": [
-    "Conflicting information about Hotel 130: existing data lists it as 'Hotel Music Hall' (id 8) in Pireos, but user leads mention 'Hotel 130' without confirming it's the same venue. Verify if they are identical before proposing changes.",
-    "Unverified status of 'North Live Stage' (id 26) and 'Akanthus Summer Club' (id 27) in Athens - existing data marks them as 'Needs confirmation' while user leads list them as potential new venues. Confirm current status before adding.",
-    "Potential duplicate or alias issue with 'Athinon Arena' in user leads - existing data lists 'Kentro Athinon' (id 23) in Pireos, but user notes may conflate 'Athinon Arena' with 'Kentro Athinon'. Verify venue identity.",
-    "Unconfirmed status of 'Doors' (user lead) and 'Doors Live Art' (id 32) in Athens - existing data shows 'Doors' as 'Needs confirmation' while 'Doors Live Art' has recent Facebook activity. Verify if they are the same venue or distinct.",
-    "Unclear status of 'Cox' (user lead) in Athens clubs - no matching venue in existing data. Check if this is a misspelling of another venue or a new entry.",
-    "Unconfirmed operating days for 'Pyli Axiou Thessaloniki' (id 30) - existing data marks it as 'Changed' but user leads list it as a club. Verify current schedule and status.",
-    "Potential conflict in 'YTON' (id 22) and 'YTON the music show' (source text) - existing data lists YTON as opening December 5, 2026, while source text mentions festive schedule including December 24-27, 2026. Confirm if these refer to the same venue and program.",
-    "Unclear status of 'Lido' (user lead) in Thessaloniki - existing data lists 'Lido Live Thessaloniki' (id 54) in Ladadika, but user lead may refer to a different venue or require confirmation of current operation.",
-    "Unverified information about 'Hotel 130' in user leads - existing data lists 'Hotel Music Hall' (id 8) as open in Pireos, but user note suggests possible confusion with 'Hotel Music Hall'. Confirm exact venue identity.",
-    "Potential mismatch between 'Athinon Arena' (user lead) and 'Kentro Athinon' (id 23) - existing data shows Centro Athinon in Pireos, but user lead may imply a different venue in Athens.",
-    "No actionable proposals; no independent venue checks were run."
+    "OutNow and Kleise Trapezi conflict on 13 venues (IDs 26,27,28,29,32,33,34,35,36,37,39,40,42,43,44,45): some listed as unverified/closed, others as open/programme. Human review required.",
+    "Empati North Live Stage (ID 28): OutNow marks closed; Kleise Trapezi describes current programme. Do not silently choose one source.",
+    "COR Athens (ID 43): OutNow labels Expected; Kleise Trapezi lists Open with confirmed programme. Verify before updating status.",
+    "VOX Athens (ID 44): OutNow labels Expected; Kleise Trapezi has event entries. Verify rollout status before updating.",
+    "Doors Kolonaki (ID 32): Retained from earlier directory; no current programme found in either source. Confirm before action.",
+    "North Live Stage (ID 26): Retained from earlier directory; no current programme found. Confirm before action.",
+    "Akanthus Summer Club (ID 27): Retained from earlier directory; no current programme found. Confirm before action.",
+    "Medusa Athens (ID 29): Retained from earlier directory; no current programme found. Confirm before action.",
+    "Banana Athens Club (ID 34): Retained from earlier directory; no current programme found. Confirm before action.",
+    "Boutique Night Club (ID 35): Retained from earlier directory; no current programme found. Confirm before action.",
+    "Blast Athens Club (ID 36): Retained from earlier directory; no current programme found. Confirm before action.",
+    "Harlem Athens Club (ID 37): Retained from earlier directory; no current programme found. Confirm before action.",
+    "Simion Live Peiraias (ID 39): Retained from earlier directory; no current programme found. Confirm before action.",
+    "Botox Live Stage (ID 40): Retained from earlier directory; no current programme found. Confirm before action.",
+    "Voodoo Club (ID 42): Retained from earlier directory; no current programme found. Confirm before action.",
+    "Cabana Live (ID 45): Retained from earlier directory; no current programme found. Confirm before action.",
+    "Banana Athens Club: not researched; daily search limit reached.",
+    "Boutique Night Club: not researched; daily search limit reached.",
+    "Blast Athens Club: not researched; daily search limit reached.",
+    "Harlem Athens Club: not researched; daily search limit reached.",
+    "Simion Live Peiraias: not researched; daily search limit reached.",
+    "Botox Live Stage: not researched; daily search limit reached.",
+    "Voodoo Club: not researched; daily search limit reached.",
+    "COR Athens: not researched; daily search limit reached.",
+    "Vox Athens: not researched; daily search limit reached.",
+    "Cabana Live: not researched; daily search limit reached.",
+    "Venue 1 (Akanthus Summer Club): No current dated evidence from two independent sources confirming schedule, artists, or price for the 2026-27 season. Evidence shows 2025 summer events and general venue info only.",
+    "Venue 3 (Medusa Athens): Evidence shows specific holiday events (Dec 24, 31) and a Sunday 16:00 program with George Theofanous, but no confirmation of the previous Thu/Sun schedule or 'Call venue' price from two independent sources.",
+    "Venue 4 (Doors Kolonaki): Evidence confirms Fri/Sat/Sun schedule with different artists per night (Papoutsaki/Jerome Fri, Dimas/Pieridi/Kayne Sat, Nikaki Sun), conflicting with previous Sun-only 'Lena Papoutsaki & Dimas' listing. No second independent source confirms price 'From €150 / 4'.",
+    "Venue 5 (Cozmo Athens Club): Evidence shows club/DJ events (Muzik Savez, Liva K) but no confirmation of 'Resident DJs & live club nights' as a recurring Fri/Sat program with price 'From €130 / 5' from two independent sources.",
+    "North Live Stage: proposal not corroborated; left unchanged.",
+    "Akanthus Summer Club: proposal not corroborated; left unchanged.",
+    "Medusa Athens: proposal not corroborated; left unchanged.",
+    "Doors Kolonaki: proposal not corroborated; left unchanged.",
+    "Cozmo Athens Club: proposal not corroborated; left unchanged."
   ],
-  "research": [],
-  "dataSha256": "42f1bc3e3f5dd1915038bca6ab672177cd8ef62e389031e889a913764fd0031d",
+  "research": [
+    {
+      "venue": "North Live Stage",
+      "checked": "2026-12-30",
+      "citations": []
+    },
+    {
+      "venue": "Akanthus Summer Club",
+      "checked": "2026-12-30",
+      "citations": []
+    },
+    {
+      "venue": "Empati North Live Stage",
+      "checked": "2026-12-30",
+      "citations": [
+        {
+          "url": "https://www.facebook.com/empatinorth",
+          "quote": "Κάθε Παρασκευή & Σάββατο"
+        },
+        {
+          "url": "https://greeknights.net/en/%CE-38",
+          "quote": "Days of operation: Friday, Saturday"
+        }
+      ]
+    },
+    {
+      "venue": "Medusa Athens",
+      "checked": "2026-12-30",
+      "citations": []
+    },
+    {
+      "venue": "Doors Kolonaki",
+      "checked": "2026-12-30",
+      "citations": []
+    },
+    {
+      "venue": "Cozmo Athens Club",
+      "checked": "2026-12-30",
+      "citations": []
+    }
+  ],
+  "dataSha256": "7af5134cc396ed1775bb2048a1ea3bcf68770e7894692d11f858dfcc1f1b3efb",
   "socialSearches": [
     {
       "query": "Αθήνα μπουζούκια λαϊκές πίστες ζωντανή μουσική πρόγραμμα 2026-12",
       "results": {
         "facebook.com": [
           "https://www.facebook.com/lidoroyal",
-          "https://www.facebook.com/athensmusicweek",
+          "https://www.facebook.com/ioraiaellas",
+          "https://www.facebook.com/estiarakadiko",
           "https://www.facebook.com/reminorevolos",
-          "https://www.facebook.com/pmu.gr",
-          "https://www.facebook.com/technopoliscityofathens"
+          "https://www.facebook.com/Karystinos"
         ],
         "instagram.com": [
           "https://www.instagram.com/p/DgKO9wbCsFG",
+          "https://www.instagram.com/oraiahellas",
           "https://www.instagram.com/ytonthemusicshow",
           "https://www.instagram.com/p/DhIYEepCsLK",
-          "https://www.instagram.com/reel/DU5o-EXE4pE",
-          "https://www.instagram.com/oinosxoleio"
+          "https://www.instagram.com/reel/DU5o-EXE4pE"
         ]
       }
     },
@@ -52,17 +118,17 @@
       "results": {
         "facebook.com": [
           "https://www.facebook.com/lidoroyal",
-          "https://www.facebook.com/OlaKala.news",
-          "https://www.facebook.com/acropolistavern",
-          "https://www.facebook.com/culturemunicipalitythessaloniki",
-          "https://www.facebook.com/underdogentertain"
+          "https://www.facebook.com/MegaroMousikisThessalonikis",
+          "https://www.facebook.com/aylarestaubar",
+          "https://www.facebook.com/olakala.news",
+          "https://www.facebook.com/acropolistavern"
         ],
         "instagram.com": [
-          "https://www.instagram.com/popular/bouzoukia-thessaloniki",
+          "https://www.instagram.com/p/DhX1gOehwbA",
+          "https://www.instagram.com/reel/Dhc9NRSges_",
+          "https://www.instagram.com/reel/Dhc2pwFhKCb",
           "https://www.instagram.com/epomenistasi.koinsep?hl=en",
-          "https://www.instagram.com/megarothessalonikis",
-          "https://www.instagram.com/acropolistravel",
-          "https://www.instagram.com/p/DbCLXemiG6V"
+          "https://www.instagram.com/acropolistravel"
         ]
       }
     }

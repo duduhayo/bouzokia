@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-30",
   "venues": [
     {
       "id": 1,
@@ -554,14 +554,14 @@
         "Sat"
       ],
       "price": "From €150 / 4",
-      "status": "Needs confirmation",
+      "status": "Open",
       "note": "Detailed guides describe a current programme, but OutNow also places Empati North in its closed list. Call before travel.",
       "confidence": "Conflicting current sources",
       "type": "Bouzoukia / Live Stage",
       "image": "",
-      "sourceName": "OutNow + Kleise Trapezi",
-      "sourceUrl": "https://outnow.gr/mpouzoukia-evdomadiaio-programma/",
-      "checked": "29 Nov 2026"
+      "sourceName": "facebook.com",
+      "sourceUrl": "https://www.facebook.com/empatinorth",
+      "checked": "2026-12-30"
     },
     {
       "id": 29,

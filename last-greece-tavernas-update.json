@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "model": "openrouter/free",
   "sources": [
     "https://outnow.gr/athina/mezedopoleia/",
@@ -8,62 +8,66 @@
   ],
   "sourceFailures": [],
   "changedIds": [],
-  "addedIds": [
-    71
-  ],
+  "addedIds": [],
   "warnings": [
-    "Watchlist leads Geros tou Moria, Stou Thoma, Lyra, Kotili, Stou Korre, Nissos, Old Ithaki, Pame Psiri, Bricktris, Aristotel, Korona Gramata, To Kapilio, and Agioneri Peristeri require verification against dated Greek announcements before inclusion.",
-    "Existing entry id 63 (Bodega Live) has empty confidence and price fields; Kleise Trapezi guide confirms Tue, Fri, Sat with bottle prices from €150, but source text does not provide artists or price details.",
-    "Existing entry id 67 (Κορώνα Γράμματα Μουσικό Μεζεδοπωλείο) has empty artists, price, confidence, and note fields; Instagram post confirms weekend live music in Piraeus but no specific artists or schedule details.",
-    "Existing entry id 69 (Μεζεδοπωλείο Το όνειρο) lists Piraeus as area but Facebook URL suggests Soufli; location requires verification.",
-    "THEAMA and Ammos Live appear in the bouzoukia feed and are not duplicated here.",
-    "Agioneri Mezedotechneio (id 58) and the proposed Greek-named addition refer to the same Peristeri venue; treat as potential duplicate for review.",
-    "Επόμενη Σταση: not researched; daily search limit reached.",
-    "Ταβέρνα Acropolis: not researched; daily search limit reached.",
-    "Αγιονέρι Μεζεδοτεχνείο: not researched; daily search limit reached.",
-    "Έτσι κι Αλλιώς: proposal not corroborated; left unchanged.",
-    "Μεζεδοπωλείο Το Ρετσινάκι της Κάτω Τούμπας: incomplete Hebrew/Greek translations for area; using source text.",
-    "Μεζεδοπωλείο Το Ρετσινάκι της Κάτω Τούμπας: incomplete Hebrew/Greek translations for artists; using source text.",
-    "Μεζεδοπωλείο Το Ρετσινάκι της Κάτω Τούμπας: incomplete Hebrew/Greek translations for price; using source text."
+    "Η Ωραία Ελλάς (Monastiraki) advertises live music but is a kafeneio/cafe rather than a taverna or mezedopoleio; not added.",
+    "YTON the music show announces live shows on Saturdays and Sundays after the holidays, but no venue type or location is confirmed in the source; not added.",
+    "Ρεμπετάδικο του Ψυρρή, Αυτό Μας Έλειπε and Ποντίκι are listed as rebetadika with bottle service; not added as tavernas.",
+    "Doors Live Art and Bodega Live are live music stages; Bodega Live is already listed (id 63).",
+    "Διπλόχορδο Live's Facebook page gives an address at L. Galatsiou & Ag. Lavras 13, while the guide lists Patisia; verify the exact location before publishing.",
+    "Κορυδ..αλλιώς appears with an abbreviated name in the guide; confirm the full venue name and spelling.",
+    "Κρεσέντο's Sunday programme is described as a party; confirm that it features live musicians on site.",
+    "Μεζεδοπωλείο Η Μουριά and ΕΣΤΙΑ have only holiday-period live music announcements; recurring weekly days are not confirmed.",
+    "The watchlist leads (Geros tou Moria, Lyra, Pame Psiri, Nissos, Old Ithaki, Aristotle, To Tefteri Tou Vyrona, Peran, Archdiacon, Eliott, Agioneri Panormou, Mayor Kolonaki) were not verified in the supplied sources and were not added.",
+    "Ανεφάνη Athens: not researched; daily search limit reached.",
+    "Επί τω λαϊκότερον: not researched; daily search limit reached.",
+    "Διπλόχορδο Live: not researched; daily search limit reached.",
+    "Γυμνάσιο Μεζεδοπωλείο: not researched; daily search limit reached.",
+    "Τα πάνω κάτω: not researched; daily search limit reached.",
+    "Το κανταράκι: not researched; daily search limit reached.",
+    "Βύρωνος Πολιτεία: not researched; daily search limit reached.",
+    "Οινοσχολείο: not researched; daily search limit reached.",
+    "Κρασοπενιές: not researched; daily search limit reached.",
+    "Ελλάδος εικόνες: not researched; daily search limit reached.",
+    "Κορυδ..αλλιώς: not researched; daily search limit reached.",
+    "Μουσική Γωνιά: not researched; daily search limit reached.",
+    "Κρεσέντο: not researched; daily search limit reached.",
+    "Μεζεδοπωλείο Η Μουριά: not researched; daily search limit reached.",
+    "ΕΣΤΙΑ: not researched; daily search limit reached.",
+    "Item 0: The proposed change adding Sunday to the recurring schedule is not confirmed. The venue's Facebook posts show a Sunday event on 2026-10-31 and a Wednesday event on 2026-11-04, but no independent second site confirms the same recurring Friday–Sunday schedule. The Instagram profile snippet does not include a dated post with the relevant schedule, and the events.musicofourdesire.com page lists opening hours rather than a recurring live-performance schedule. A single Sunday event cannot be turned into a weekly schedule.",
+    "Item 1: The proposed artist lineup is not confirmed. The Instagram reel dated 2026-10-31 lists Foteini Kyriakidou, Spiros Gianniotis, Elena Metaxa, N. Vatistas, and Elena Harami for a Friday–Sunday weekend program, but the only other source is the same venue's Instagram profile, which is not an independent site. The Facebook page does not provide a matching dated post identifying the same artists and schedule. The December 2026 posts mention different lineups and do not independently confirm the proposed artist list.",
+    "Madam Pelazie: proposal not corroborated; left unchanged.",
+    "Κορώνα Γράμματα Μουσικό Μεζεδοπωλείο: proposal not corroborated; left unchanged."
   ],
   "research": [
     {
-      "venue": "Έτσι κι Αλλιώς",
-      "checked": "2026-12-29",
+      "venue": "Madam Pelazie",
+      "checked": "2026-12-30",
       "citations": []
     },
     {
-      "venue": "Μεζεδοπωλείο Το Ρετσινάκι της Κάτω Τούμπας",
-      "checked": "2026-12-29",
-      "citations": [
-        {
-          "url": "https://www.instagram.com/reel/DUD9ykNCJkk",
-          "quote": "Κάθε Παρασκευή με μουσική βραδιά στο Ρετσινάκι της Κάτω Τούμπας!"
-        },
-        {
-          "url": "https://www.facebook.com/ToRetsinaki/posts/live-%CE%BC%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CE%B7-%CF%83%CF%84%CE%BF-%CF%81%CE%B5%CF%84%CF%83%CE%B9%CE%BD%CE%B1%CE%BA%CE%B9-%CE%B7-%CF%80%CE%AD%CE%BC%CF%80%CF%84%CE%B7-%CE%B1%CF%80%CE%BF%CE%BA%CF%84%CE%AC-%CE%BA%CE%B1%CE%BB%CE%BF%CE%BA%CE%B1%CE%B9%CF%81%CE%B9%CE%BD%CF%8C-%CF%81%CF%85%CE%B8%CE%BC%CF%8C-%CF%83%CF%84%CE%B9%CF%82-4-%CE%B9%CE%BF%CF%85%CE%BD%CE%AF%CE%BF%CF%85-%CE%B1%CF%80%CF%8C/925811603845410",
-          "quote": "Το Ρετσινάκι is in Θεσσαλονίκη. 42-44, Τούμπα 🕗 Έναρξη: 20:00 📞 Κρατήσεις: 2310 909 440 | 6948 695 204"
-        }
-      ]
+      "venue": "Κορώνα Γράμματα Μουσικό Μεζεδοπωλείο",
+      "checked": "2026-12-30",
+      "citations": []
     }
   ],
-  "dataSha256": "91326c136df4b82e197ea0515f275d4d078b3662333b321826b1a39d2acc14aa",
+  "dataSha256": "479b5897c9e0ce088c2b93962de4c9dd4a41901d652105d55d6d6765fe2849e6",
   "socialSearch": {
-    "query": "Θεσσαλονίκη μουσικά μεζεδοπωλεία ρεμπετάδικα ζωντανή μουσική πρόγραμμα 2026-12",
+    "query": "Αθήνα μουσικά μεζεδοπωλεία ρεμπετάδικα ζωντανή μουσική πρόγραμμα 2026-12",
     "results": {
       "facebook.com": [
-        "https://www.facebook.com/culturemunicipalitythessaloniki",
-        "https://www.facebook.com/underdogentertain",
-        "https://www.facebook.com/aylarestaubar",
-        "https://www.facebook.com/vitruvianthing",
-        "https://www.facebook.com/acropolistavern"
+        "https://www.facebook.com/diplohordo.laikoteron",
+        "https://www.facebook.com/estiarakadiko",
+        "https://www.facebook.com/ioraiaellas",
+        "https://www.facebook.com/pmu.gr",
+        "https://www.facebook.com/etoliko"
       ],
       "instagram.com": [
-        "https://www.instagram.com/reel/DUD9ykNCJkk",
+        "https://www.instagram.com/oinosxoleio",
+        "https://www.instagram.com/p/DgKO9wbCsFG",
         "https://www.instagram.com/mezedopwleio_mouria",
-        "https://www.instagram.com/epomenistasi.koinsep?hl=en",
-        "https://www.instagram.com/reel/DfKASwXNhOJ",
-        "https://www.instagram.com/acropolistravel"
+        "https://www.instagram.com/ytonthemusicshow",
+        "https://www.instagram.com/reel/DfKASwXNhOJ"
       ]
     }
   }
