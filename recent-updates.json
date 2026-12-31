@@ -1,5 +1,11 @@
 [
   {
+    "section": "tavernas",
+    "id": 67,
+    "date": "2026-12-31",
+    "label": "updateChanged"
+  },
+  {
     "section": "all",
     "id": 28,
     "date": "2026-12-30",

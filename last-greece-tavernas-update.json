@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "model": "openrouter/free",
   "sources": [
     "https://outnow.gr/athina/mezedopoleia/",
@@ -7,67 +7,52 @@
     "https://kleisetrapezi.gr/en/poli/athina/zontani-mousiki/"
   ],
   "sourceFailures": [],
-  "changedIds": [],
+  "changedIds": [
+    67
+  ],
   "addedIds": [],
   "warnings": [
-    "Η Ωραία Ελλάς (Monastiraki) advertises live music but is a kafeneio/cafe rather than a taverna or mezedopoleio; not added.",
-    "YTON the music show announces live shows on Saturdays and Sundays after the holidays, but no venue type or location is confirmed in the source; not added.",
-    "Ρεμπετάδικο του Ψυρρή, Αυτό Μας Έλειπε and Ποντίκι are listed as rebetadika with bottle service; not added as tavernas.",
-    "Doors Live Art and Bodega Live are live music stages; Bodega Live is already listed (id 63).",
-    "Διπλόχορδο Live's Facebook page gives an address at L. Galatsiou & Ag. Lavras 13, while the guide lists Patisia; verify the exact location before publishing.",
-    "Κορυδ..αλλιώς appears with an abbreviated name in the guide; confirm the full venue name and spelling.",
-    "Κρεσέντο's Sunday programme is described as a party; confirm that it features live musicians on site.",
-    "Μεζεδοπωλείο Η Μουριά and ΕΣΤΙΑ have only holiday-period live music announcements; recurring weekly days are not confirmed.",
-    "The watchlist leads (Geros tou Moria, Lyra, Pame Psiri, Nissos, Old Ithaki, Aristotle, To Tefteri Tou Vyrona, Peran, Archdiacon, Eliott, Agioneri Panormou, Mayor Kolonaki) were not verified in the supplied sources and were not added.",
-    "Ανεφάνη Athens: not researched; daily search limit reached.",
-    "Επί τω λαϊκότερον: not researched; daily search limit reached.",
-    "Διπλόχορδο Live: not researched; daily search limit reached.",
-    "Γυμνάσιο Μεζεδοπωλείο: not researched; daily search limit reached.",
-    "Τα πάνω κάτω: not researched; daily search limit reached.",
-    "Το κανταράκι: not researched; daily search limit reached.",
-    "Βύρωνος Πολιτεία: not researched; daily search limit reached.",
-    "Οινοσχολείο: not researched; daily search limit reached.",
-    "Κρασοπενιές: not researched; daily search limit reached.",
-    "Ελλάδος εικόνες: not researched; daily search limit reached.",
-    "Κορυδ..αλλιώς: not researched; daily search limit reached.",
-    "Μουσική Γωνιά: not researched; daily search limit reached.",
-    "Κρεσέντο: not researched; daily search limit reached.",
-    "Μεζεδοπωλείο Η Μουριά: not researched; daily search limit reached.",
-    "ΕΣΤΙΑ: not researched; daily search limit reached.",
-    "Item 0: The proposed change adding Sunday to the recurring schedule is not confirmed. The venue's Facebook posts show a Sunday event on 2026-10-31 and a Wednesday event on 2026-11-04, but no independent second site confirms the same recurring Friday–Sunday schedule. The Instagram profile snippet does not include a dated post with the relevant schedule, and the events.musicofourdesire.com page lists opening hours rather than a recurring live-performance schedule. A single Sunday event cannot be turned into a weekly schedule.",
-    "Item 1: The proposed artist lineup is not confirmed. The Instagram reel dated 2026-10-31 lists Foteini Kyriakidou, Spiros Gianniotis, Elena Metaxa, N. Vatistas, and Elena Harami for a Friday–Sunday weekend program, but the only other source is the same venue's Instagram profile, which is not an independent site. The Facebook page does not provide a matching dated post identifying the same artists and schedule. The December 2026 posts mention different lineups and do not independently confirm the proposed artist list.",
-    "Madam Pelazie: proposal not corroborated; left unchanged.",
-    "Κορώνα Γράμματα Μουσικό Μεζεδοπωλείο: proposal not corroborated; left unchanged."
+    "Item 1 (Το Απόβραδο Μεζεδοπωλείο): Only one independent source (the venue's own Facebook page) confirms the Thursday–Sunday schedule; Instagram posts are from the same publisher and do not count as independent. No second independent site (e.g., press, third-party listings) was found confirming the recurring Thursday–Sunday live music schedule.",
+    "Το Απόβραδο Μεζεδοπωλείο: proposal not corroborated; left unchanged."
   ],
   "research": [
     {
-      "venue": "Madam Pelazie",
-      "checked": "2026-12-30",
-      "citations": []
+      "venue": "Κορώνα Γράμματα Μουσικό Μεζεδοπωλείο",
+      "checked": "2026-12-31",
+      "citations": [
+        {
+          "url": "https://www.instagram.com/reel/DfKASwXNhOJ",
+          "quote": "Παρασκευή, Σάββατο και Κυριακή δίνουμε ραντεβού στον Πειραιά!"
+        },
+        {
+          "url": "https://www.facebook.com/koronagrammataofficial?locale=el_GR",
+          "quote": "🎄 ΕΟΡΤΑΣΤΙΚΟ ΠΡΟΓΡΑΜΜΑ\n\n▪️ 24/12 | Βράδυ\n▪️ 25/12 | Μεσημέρι & Βράδυ\n▪️ 26/12 | Βράδυ\n▪️ 27/12 | Μεσημέρι\n▪️ 31/12 | Βράδυ\n▪️ 01/01 | Βράδυ\n▪️ 02/01 | Βράδυ\n▪️ 03/01 | Μεσημέρι"
+        }
+      ]
     },
     {
-      "venue": "Κορώνα Γράμματα Μουσικό Μεζεδοπωλείο",
-      "checked": "2026-12-30",
+      "venue": "Το Απόβραδο Μεζεδοπωλείο",
+      "checked": "2026-12-31",
       "citations": []
     }
   ],
-  "dataSha256": "479b5897c9e0ce088c2b93962de4c9dd4a41901d652105d55d6d6765fe2849e6",
+  "dataSha256": "37ce449154218f1b314a435728668cf3b63e98c119315370c931b3e3637c1342",
   "socialSearch": {
-    "query": "Αθήνα μουσικά μεζεδοπωλεία ρεμπετάδικα ζωντανή μουσική πρόγραμμα 2026-12",
+    "query": "Πειραιάς μουσικά μεζεδοπωλεία ρεμπετάδικα ζωντανή μουσική πρόγραμμα 2026-12",
     "results": {
       "facebook.com": [
-        "https://www.facebook.com/diplohordo.laikoteron",
-        "https://www.facebook.com/estiarakadiko",
-        "https://www.facebook.com/ioraiaellas",
-        "https://www.facebook.com/pmu.gr",
-        "https://www.facebook.com/etoliko"
+        "https://www.facebook.com/koronagrammataofficial/posts/%CF%84%CE%BF-%CF%83%CE%B1%CE%B2%CE%B2%CE%B1%CF%84%CE%BF%CE%BA%CF%8D%CF%81%CE%B9%CE%B1%CE%BA%CE%BF-%CE%AD%CF%86%CF%84%CE%B1%CF%83%CE%B5-%CE%BA%CE%B1%CE%B9-%CF%84%CE%BF-%CF%80%CF%81%CF%8C%CE%B3%CF%81%CE%B1%CE%BC%CE%BC%CE%B1-%CE%B3%CF%81%CE%AC%CF%86%CE%B5%CE%B9-%CE%BA%CE%BF%CF%81%CF%89%CE%BD%CE%B1-%CE%B3%CF%81%CE%B1%CE%BC%CE%BC%CE%B1%CF%84%CE%B1-%CE%B6%CF%89%CE%BD%CF%84%CE%B1%CE%BD%CE%AE-%CE%BC%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CE%AE/1118205707798627",
+        "https://www.facebook.com/pmkpirea",
+        "https://www.facebook.com/61588421379558",
+        "https://www.facebook.com/Karystinos",
+        "https://www.facebook.com/peiraiaspress"
       ],
       "instagram.com": [
-        "https://www.instagram.com/oinosxoleio",
-        "https://www.instagram.com/p/DgKO9wbCsFG",
-        "https://www.instagram.com/mezedopwleio_mouria",
-        "https://www.instagram.com/ytonthemusicshow",
-        "https://www.instagram.com/reel/DfKASwXNhOJ"
+        "https://www.instagram.com/reel/DfKASwXNhOJ",
+        "https://www.instagram.com/p/DUi-aHjDLkn",
+        "https://www.instagram.com/koronagrammata_official",
+        "https://www.instagram.com/p/DgeivVOjAvs",
+        "https://www.instagram.com/to_apovrado_mezedopwleio"
       ]
     }
   }
